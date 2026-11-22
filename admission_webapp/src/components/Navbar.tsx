@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   GraduationCap,
+  Flame,
   Sun,
   Moon,
   LogOut,
@@ -215,6 +216,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="sm:hidden text-[11px]">মেডি</span>
             </button>
           </div>
+
+          <button
+            onClick={() => (onNavigate ? onNavigate('/do-or-die') : onSelectMode('do_or_die'))}
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
+              currentMode === 'do_or_die'
+                ? 'bg-gradient-to-r from-orange-600 to-rose-600 text-white border-orange-500 shadow-md shadow-orange-600/30'
+                : 'bg-gradient-to-r from-orange-500/15 to-rose-500/15 text-orange-700 dark:text-orange-300 border-orange-400/50 dark:border-orange-500/40 hover:from-orange-500/25 hover:to-rose-500/25'
+            }`}
+            title="🔥 DO OR DIE — ১৬ দিনের ফাইনাল স্প্রিন্ট (৪১৫ MCQ/দিন)"
+          >
+            <Flame className="w-3.5 h-3.5 fill-current" />
+            <span>DO OR DIE</span>
+          </button>
 
           <button
             onClick={() => (onNavigate ? onNavigate('/matcher') : onSelectMode('decks'))}

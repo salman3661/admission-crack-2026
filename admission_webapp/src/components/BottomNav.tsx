@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   LayoutDashboard,
+  Flame,
   Calendar,
   FileText,
   Layers,
@@ -30,6 +31,13 @@ const NAV_ITEMS: BottomNavItem[] = [
     mode: 'decks',
     label: 'হোম',
     icon: <LayoutDashboard className="w-[19px] h-[19px]" />,
+  },
+  {
+    id: 'do_or_die',
+    path: '/do-or-die',
+    mode: 'do_or_die',
+    label: '🔥 DO OR DIE',
+    icon: <Flame className="w-[19px] h-[19px]" />,
   },
   {
     id: 'weekly',

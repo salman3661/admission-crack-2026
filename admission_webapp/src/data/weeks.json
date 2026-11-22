@@ -9,12 +9,10 @@
       "Chemistry",
       "Higher Math",
       "Biology",
-      "Bangla",
       "English",
-      "GK",
-      "ICT"
+      "GK"
     ],
-    "total_mcqs": 127,
+    "total_mcqs": 115,
     "total_slides": 14,
     "total_flashcards": 65
   },
@@ -28,12 +26,10 @@
       "Chemistry",
       "Higher Math",
       "Biology",
-      "Bangla",
       "English",
-      "GK",
-      "ICT"
+      "GK"
     ],
-    "total_mcqs": 123,
+    "total_mcqs": 115,
     "total_slides": 14,
     "total_flashcards": 65
   },
@@ -47,12 +43,10 @@
       "Chemistry",
       "Higher Math",
       "Biology",
-      "Bangla",
       "English",
-      "GK",
-      "ICT"
+      "GK"
     ],
-    "total_mcqs": 205,
+    "total_mcqs": 200,
     "total_slides": 14,
     "total_flashcards": 70
   },
@@ -66,12 +60,10 @@
       "Chemistry",
       "Higher Math",
       "Biology",
-      "Bangla",
       "English",
-      "GK",
-      "ICT"
+      "GK"
     ],
-    "total_mcqs": 75,
+    "total_mcqs": 96,
     "total_slides": 16,
     "total_flashcards": 64
   },
@@ -85,12 +77,10 @@
       "Chemistry",
       "Higher Math",
       "Biology",
-      "Bangla",
       "English",
-      "GK",
-      "ICT"
+      "GK"
     ],
-    "total_mcqs": 92,
+    "total_mcqs": 96,
     "total_slides": 16,
     "total_flashcards": 65
   },
@@ -104,12 +94,10 @@
       "Chemistry",
       "Higher Math",
       "Biology",
-      "Bangla",
       "English",
-      "GK",
-      "ICT"
+      "GK"
     ],
-    "total_mcqs": 101,
+    "total_mcqs": 96,
     "total_slides": 16,
     "total_flashcards": 60
   },
@@ -123,12 +111,10 @@
       "Chemistry",
       "Higher Math",
       "Biology",
-      "Bangla",
       "English",
-      "GK",
-      "ICT"
+      "GK"
     ],
-    "total_mcqs": 53,
+    "total_mcqs": 84,
     "total_slides": 14,
     "total_flashcards": 70
   },
@@ -141,13 +127,9 @@
       "Physics",
       "Chemistry",
       "Higher Math",
-      "Biology",
-      "Bangla",
-      "English",
-      "GK",
-      "ICT"
+      "Biology"
     ],
-    "total_mcqs": 175,
+    "total_mcqs": 120,
     "total_slides": 14,
     "total_flashcards": 70
   },
@@ -160,13 +142,24 @@
       "Physics",
       "Chemistry",
       "Higher Math",
-      "Biology",
-      "Bangla",
-      "English",
-      "GK",
-      "ICT"
+      "Biology"
     ],
-    "total_mcqs": 71,
+    "total_mcqs": 76,
+    "total_slides": 0,
+    "total_flashcards": 0
+  },
+  {
+    "id": "week_10",
+    "name": "Week 10",
+    "badge": "জ্যামিতিক ও ভৌত আলোকবিজ্ঞান, জৈব রসায়ন (কার্বনিল-অ্যামিন-পলিমার-IR), ভেক্টর-ফাংশন-গতিবিদ্যা, জীবপ্রযুক্তি ও চলন-প্রজনন",
+    "description": "উইক ১০ সলভ শিট মাস্টার (ডেইলি + উইকলি সেট A–D ডিডুপ্লিকেটেড ফুল পুল): লেন্স-প্রিজম-ব্যতিচার-অপবর্তন, অ্যালডিহাইড-কিটোন-অ্যামিন-IR-পলিমার, ভেক্টর-ডোমেন-প্রক্ষেপক, টিস্যু কালচার-কঙ্কাল-মানব প্রজনন।",
+    "subjects": [
+      "Physics",
+      "Chemistry",
+      "Higher Math",
+      "Biology"
+    ],
+    "total_mcqs": 427,
     "total_slides": 0,
     "total_flashcards": 0
   }

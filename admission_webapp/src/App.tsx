@@ -68,10 +68,12 @@ const AnalyticsView = lazy(() => import('./components/AnalyticsView').then((m) =
 const QuestionMatcherView = lazy(() => import('./components/QuestionMatcherView').then((m) => ({ default: m.QuestionMatcherView })));
 const BookmarksView = lazy(() => import('./components/BookmarksView').then((m) => ({ default: m.BookmarksView })));
 const AccountCornerView = lazy(() => import('./components/AccountCornerView').then((m) => ({ default: m.AccountCornerView })));
+const DoOrDieView = lazy(() => import('./components/DoOrDieView').then((m) => ({ default: m.DoOrDieView })));
 const NotFoundView = lazy(() => import('./components/NotFoundView').then((m) => ({ default: m.NotFoundView })));
 
 const MODE_TO_PATH: Record<AppMode, string> = {
   decks: '/',
+  do_or_die: '/do-or-die',
   weekly: '/weekly',
   paper_final: '/paper-final',
   subject_final: '/subject-final',
@@ -94,6 +96,7 @@ function normalizePath(rawPath: string): string {
 function pathToMode(path: string): AppMode {
   const p = normalizePath(path);
   if (p === '/') return 'decks';
+  if (p === '/do-or-die' || p === '/do_or_die') return 'do_or_die';
   if (p === '/weekly') return 'weekly';
   if (p === '/paper-final') return 'paper_final';
   if (p === '/subject-final') return 'subject_final';
@@ -111,6 +114,8 @@ function pathToMode(path: string): AppMode {
 
 const KNOWN_PATHS = new Set([
   '/',
+  '/do-or-die',
+  '/do_or_die',
   '/weekly',
   '/paper-final',
   '/subject-final',
@@ -332,6 +337,13 @@ export function App() {
         return <HomeHubView activeTrack={activeTrack} onNavigate={navigate} />;
       case '/simulator':
         return <RealExamSimulator activeTrack={activeTrack} onOpenMockTracker={() => navigate('/mock-tracker')} />;
+      case '/do-or-die':
+      case '/do_or_die':
+        return (
+          <div className="max-w-6xl mx-auto px-3 sm:px-4 pt-4">
+            <DoOrDieView />
+          </div>
+        );
       case '/full-mock':
         return <FullMockView activeTrack={activeTrack} />;
       case '/master-set':

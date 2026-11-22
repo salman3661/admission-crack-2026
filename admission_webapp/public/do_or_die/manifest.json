@@ -1,0 +1,3212 @@
+{
+  "title": "🔥 DO OR DIE — 16-Day Final Admission Sprint (2026)",
+  "start_date": "2026-11-23",
+  "end_date": "2026-12-08",
+  "total_days": 16,
+  "mcqs_per_day": 415,
+  "sets_per_day": 21,
+  "total_unique_mcqs": 6640,
+  "engineering_twist_ratio": 15.9,
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-11-23",
+      "label_en": "Day 01: 23 Nov",
+      "label_bn": "দিন 01 • 23 নভেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_01.json",
+      "sets_meta": [
+        {
+          "set_id": "d01_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d01_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-11-24",
+      "label_en": "Day 02: 24 Nov",
+      "label_bn": "দিন 02 • 24 নভেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_02.json",
+      "sets_meta": [
+        {
+          "set_id": "d02_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d02_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-11-25",
+      "label_en": "Day 03: 25 Nov",
+      "label_bn": "দিন 03 • 25 নভেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_03.json",
+      "sets_meta": [
+        {
+          "set_id": "d03_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d03_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2026-11-26",
+      "label_en": "Day 04: 26 Nov",
+      "label_bn": "দিন 04 • 26 নভেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_04.json",
+      "sets_meta": [
+        {
+          "set_id": "d04_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d04_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-11-27",
+      "label_en": "Day 05: 27 Nov",
+      "label_bn": "দিন 05 • 27 নভেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_05.json",
+      "sets_meta": [
+        {
+          "set_id": "d05_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d05_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "date": "2026-11-28",
+      "label_en": "Day 06: 28 Nov",
+      "label_bn": "দিন 06 • 28 নভেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_06.json",
+      "sets_meta": [
+        {
+          "set_id": "d06_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d06_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "date": "2026-11-29",
+      "label_en": "Day 07: 29 Nov",
+      "label_bn": "দিন 07 • 29 নভেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_07.json",
+      "sets_meta": [
+        {
+          "set_id": "d07_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d07_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "date": "2026-11-30",
+      "label_en": "Day 08: 30 Nov",
+      "label_bn": "দিন 08 • 30 নভেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_08.json",
+      "sets_meta": [
+        {
+          "set_id": "d08_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d08_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "date": "2026-12-01",
+      "label_en": "Day 09: 01 Dec",
+      "label_bn": "দিন 09 • 1 ডিসেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_09.json",
+      "sets_meta": [
+        {
+          "set_id": "d09_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d09_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "date": "2026-12-02",
+      "label_en": "Day 10: 02 Dec",
+      "label_bn": "দিন 10 • 2 ডিসেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_10.json",
+      "sets_meta": [
+        {
+          "set_id": "d10_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d10_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "date": "2026-12-03",
+      "label_en": "Day 11: 03 Dec",
+      "label_bn": "দিন 11 • 3 ডিসেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_11.json",
+      "sets_meta": [
+        {
+          "set_id": "d11_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d11_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "date": "2026-12-04",
+      "label_en": "Day 12: 04 Dec",
+      "label_bn": "দিন 12 • 4 ডিসেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_12.json",
+      "sets_meta": [
+        {
+          "set_id": "d12_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d12_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "date": "2026-12-05",
+      "label_en": "Day 13: 05 Dec",
+      "label_bn": "দিন 13 • 5 ডিসেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_13.json",
+      "sets_meta": [
+        {
+          "set_id": "d13_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d13_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "date": "2026-12-06",
+      "label_en": "Day 14: 06 Dec",
+      "label_bn": "দিন 14 • 6 ডিসেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_14.json",
+      "sets_meta": [
+        {
+          "set_id": "d14_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d14_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "date": "2026-12-07",
+      "label_en": "Day 15: 07 Dec",
+      "label_bn": "দিন 15 • 7 ডিসেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_15.json",
+      "sets_meta": [
+        {
+          "set_id": "d15_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d15_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "date": "2026-12-08",
+      "label_en": "Day 16: 08 Dec",
+      "label_bn": "দিন 16 • 8 ডিসেম্বর",
+      "total_mcqs": 415,
+      "total_sets": 21,
+      "file": "/do_or_die/day_16.json",
+      "sets_meta": [
+        {
+          "set_id": "d16_phy_s1",
+          "set_number": 1,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_phy_s2",
+          "set_number": 2,
+          "subject": "Physics",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_phy_s3",
+          "set_number": 3,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_phy_s4",
+          "set_number": 4,
+          "subject": "Physics",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_phy_s5",
+          "set_number": 5,
+          "subject": "Physics",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 4
+        },
+        {
+          "set_id": "d16_chem_s1",
+          "set_number": 6,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_chem_s2",
+          "set_number": 7,
+          "subject": "Chemistry",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 8
+        },
+        {
+          "set_id": "d16_chem_s3",
+          "set_number": 8,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 20
+        },
+        {
+          "set_id": "d16_chem_s4",
+          "set_number": 9,
+          "subject": "Chemistry",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 20
+        },
+        {
+          "set_id": "d16_chem_s5",
+          "set_number": 10,
+          "subject": "Chemistry",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 20
+        },
+        {
+          "set_id": "d16_math_s1",
+          "set_number": 11,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_math_s2",
+          "set_number": 12,
+          "subject": "Higher Math",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_math_s3",
+          "set_number": 13,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_math_s4",
+          "set_number": 14,
+          "subject": "Higher Math",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_math_s5",
+          "set_number": 15,
+          "subject": "Higher Math",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_bio_s1",
+          "set_number": 16,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 1",
+          "subtitle": "DU PYQ + Core Predictable + 15% Engineering Twist",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_bio_s2",
+          "set_number": 17,
+          "subject": "Biology",
+          "title": "🎯 DU Special — Part 2",
+          "subtitle": "100% Predictable 2026 Variations + Engineering Special",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_bio_s3",
+          "set_number": 18,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 1",
+          "subtitle": "Medical Theory, Textbook Lines & Exception Traps",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_bio_s4",
+          "set_number": 19,
+          "subject": "Biology",
+          "title": "🩺 MAT Special — Part 2",
+          "subtitle": "Medical Memory-Matrix & Conceptual Theory",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_bio_s5",
+          "set_number": 20,
+          "subject": "Biology",
+          "title": "🏛️ Other Varsity Mix",
+          "subtitle": "JU, JnU, RU, CU, GST & Agri Guccho Pattern",
+          "total_mcqs": 20,
+          "engineering_count": 3
+        },
+        {
+          "set_id": "d16_mix_s21",
+          "set_number": 21,
+          "subject": "Bangla + English + GK",
+          "title": "🌐 Bangla + English + GK Special",
+          "subtitle": "5 Bangla + 5 English + 5 GK High-Yield Daily Drill",
+          "total_mcqs": 15,
+          "engineering_count": 0
+        }
+      ]
+    }
+  ]
+}
