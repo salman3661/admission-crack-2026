@@ -300,9 +300,9 @@ export const DoOrDieView: React.FC = () => {
     );
 
     return (
-      <div className="space-y-4 pb-10">
+      <div className="space-y-3 sm:space-y-4 pb-10">
         {/* Sticky Set Runner Header */}
-        <div className="sticky top-14 z-30 backdrop-blur-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm">
+        <div className="sticky top-0 sm:top-14 z-30 backdrop-blur-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               onClick={() => setActiveSetId(null)}
@@ -575,9 +575,9 @@ export const DoOrDieView: React.FC = () => {
   const dayPct = Math.round((selectedDayStats.completedMcqs / selectedDayMeta.total_mcqs) * 100);
 
   return (
-    <div className="space-y-5 pb-10">
+    <div className="space-y-4 sm:space-y-5 pb-10">
       {/* 1. HERO PROGRESS HEADER */}
-      <div className="relative overflow-hidden rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-slate-900 via-rose-950 to-orange-950 text-white shadow-xl border border-orange-500/30">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-slate-900 via-rose-950 to-orange-950 text-white shadow-xl border border-orange-500/30">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-black bg-orange-500/20 text-orange-300 border border-orange-400/30">

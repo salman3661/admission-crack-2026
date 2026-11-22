@@ -162,9 +162,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200">
+    <header className="sticky top-0 mt-0 pt-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200">
       {/* 1. TOP BAR */}
-      <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-1.5 sm:gap-2">
+      <div className="max-w-6xl mx-auto px-2.5 sm:px-4 h-12 sm:h-14 flex items-center justify-between gap-1 sm:gap-2 overflow-x-hidden">
         {/* Logo */}
         <div
           onClick={() => onSelectMode('decks')}
@@ -219,7 +219,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => (onNavigate ? onNavigate('/do-or-die') : onSelectMode('do_or_die'))}
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
+            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
               currentMode === 'do_or_die'
                 ? 'bg-gradient-to-r from-orange-600 to-rose-600 text-white border-orange-500 shadow-md shadow-orange-600/30'
                 : 'bg-gradient-to-r from-orange-500/15 to-rose-500/15 text-orange-700 dark:text-orange-300 border-orange-400/50 dark:border-orange-500/40 hover:from-orange-500/25 hover:to-rose-500/25'
@@ -436,8 +436,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* 1.5. 4-TIER ADMISSION ARCHITECTURE NAVIGATION STRIP (Fix 4: dynamic counts, no false hardcoded badges) */}
       <div className="bg-slate-50/90 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800/80">
-        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="max-w-6xl mx-auto px-2.5 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {[
+            {
+              id: 'do_or_die' as AppMode,
+              label: '🔥 DO OR DIE',
+              count: 415,
+              activeCls: 'bg-gradient-to-r from-orange-600 to-rose-600 text-white shadow-xs',
+            },
             {
               id: 'weekly' as AppMode,
               label: 'Tier 1: Weekly Mode',

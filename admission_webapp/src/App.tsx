@@ -340,7 +340,7 @@ export function App() {
       case '/do-or-die':
       case '/do_or_die':
         return (
-          <div className="max-w-6xl mx-auto px-3 sm:px-4 pt-4">
+          <div className="max-w-6xl mx-auto px-3 sm:px-4 pt-2 sm:pt-4">
             <DoOrDieView />
           </div>
         );
