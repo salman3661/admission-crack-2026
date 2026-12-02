@@ -30,7 +30,7 @@ const NAV_ITEMS: BottomNavItem[] = [
     id: 'sure_shot',
     path: '/sure-shot',
     mode: 'sure_shot',
-    label: '👑 FINAL SET',
+    label: '👑 SURE-SHOT 5',
     vip: true,
     icon: <Crown className="w-[19px] h-[19px]" />,
   },

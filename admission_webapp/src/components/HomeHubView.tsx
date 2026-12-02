@@ -162,17 +162,17 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({ activeTrack, onNavigat
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-amber-300">
-              👑 DU FINAL 1 MASTER SET (60 MCQ + 16 Written)
+              👑 DU SURE-SHOT FINAL 5 (300 MCQ + 80 Written)
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              ৪টি DU Mastery PDF (Physics, Chemistry, Higher Math, Biology) ও ভেরিফায়েড ব্যাংক থেকে বাছাইকৃত সবচেয়ে বেশি রিপিট হওয়া ৭৬টি আসল প্রশ্ন — প্রতিটি প্রশ্নে 📚 Ref, ⚡ ৫-সেকেন্ড ট্রিক ও ⚠️ ট্র্যাপসহ।
+              ৪টি DU Mastery PDF (Physics, Chemistry, Higher Math, Biology) ও ভেরিফায়েড ব্যাংক থেকে সংকলিত ৫টি পূর্ণাঙ্গ সেট (৫×৬০ MCQ + ৫×১৬ লিখিত, ০ ডুপ্লিকেট) — প্রতিটি প্রশ্নে 📚 Ref, ⚡ ৫-সেকেন্ড ট্রিক ও ⚠️ ট্র্যাপসহ।
             </p>
           </div>
 
           <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
             <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200/90">
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">15×4 MCQ</span>
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">4×4 Written</span>
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">5×60 MCQ</span>
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">5×16 Written</span>
             </div>
             <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg group-hover:translate-x-0.5 transition-transform">
               War-Room শুরু করো <ArrowRight className="w-4 h-4" />

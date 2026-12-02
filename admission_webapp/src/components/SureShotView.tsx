@@ -50,23 +50,31 @@ interface SureShotWritten {
   trap: string;
 }
 
+interface SureShotSet {
+  id: string;
+  index: number;
+  title: string;
+  subtitle: string;
+  mcqs: SureShotMCQ[];
+  written: SureShotWritten[];
+}
+
 interface SureShotDataset {
   meta: {
     id: string;
     title: string;
     subtitle: string;
+    total_sets: number;
     total_mcqs: number;
     total_written: number;
-    mcq_marks: number;
-    written_marks: number;
-    total_marks: number;
+    mcq_per_set: number;
+    written_per_set: number;
     mcq_duration_minutes: number;
     written_duration_minutes: number;
     negative_marking: number;
     sources: string[];
   };
-  mcqs: SureShotMCQ[];
-  written: SureShotWritten[];
+  sets: SureShotSet[];
 }
 
 const DATA = rawData as SureShotDataset;
@@ -97,7 +105,7 @@ const SUBJ_META: Record<string, { bn: string; icon: string; badge: string }> = {
 };
 
 const OPT_LABELS = ['ক', 'খ', 'গ', 'ঘ'];
-const BEST_SCORE_KEY = 'ac_du_sure_shot_best_v1';
+const BEST_SCORES_KEY = 'ac_du_sure_shot_5_bests_v1';
 
 function formatTimer(sec: number): string {
   const m = Math.floor(sec / 60);
@@ -107,66 +115,86 @@ function formatTimer(sec: number): string {
 
 export const SureShotView: React.FC = () => {
   useSEO({
-    title: "👑 DU Final 1 Master Set (60 MCQ + 16 Written) | Admission Crack 2026",
+    title: "👑 DU Sure-Shot Final 5 (300 MCQ + 80 Written) | Admission Crack 2026",
     description:
-      "১০০% রিয়েল DU Mastery PDF ও ভেরিফায়েড ব্যাংক থেকে সংকলিত ঢাবি 'ক' ইউনিটের চূড়ান্ত মাস্টার সেট — ৬০ MCQ + ১৬ লিখিত, রেফারেন্স, ৫-সেকেন্ড ট্রিক ও ট্র্যাপসহ।",
+      "১০০% রিয়েল ৪টি DU Mastery PDF ও ভেরিফায়েড ব্যাংক থেকে সংকলিত ৫টি পূর্ণাঙ্গ সেট — ৩০০টি ইউনিক MCQ + ৮০টি লিখিত, প্রতিটি প্রশ্নে 📚 Ref, ⚡ ৫-সেকেন্ড ট্রিক ও ⚠️ ট্র্যাপসহ।",
     path: '/sure-shot',
   });
 
+  const [selectedSetId, setSelectedSetId] = useState<string>(DATA.sets[0].id);
   const [activeTab, setActiveTab] = useState<'mcq' | 'written'>('mcq');
   const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>('All');
   const [runnerMode, setRunnerMode] = useState<'practice' | 'exam'>('practice');
 
-  // MCQ Runner state
-  const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [submitted, setSubmitted] = useState(false);
-  const [examStarted, setExamStarted] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(DATA.meta.mcq_duration_minutes * 60);
-  const [attemptCount, setAttemptCount] = useState(1);
-  const [bestScore, setBestScore] = useState<number | null>(() => {
+  // Per-set MCQ runner state
+  const [answersBySet, setAnswersBySet] = useState<Record<string, Record<string, number>>>({});
+  const [submittedBySet, setSubmittedBySet] = useState<Record<string, boolean>>({});
+  const [examStartedBySet, setExamStartedBySet] = useState<Record<string, boolean>>({});
+  const [secondsLeftBySet, setSecondsLeftBySet] = useState<Record<string, number>>(() =>
+    Object.fromEntries(DATA.sets.map((s) => [s.id, DATA.meta.mcq_duration_minutes * 60]))
+  );
+  const [attemptBySet, setAttemptBySet] = useState<Record<string, number>>(() =>
+    Object.fromEntries(DATA.sets.map((s) => [s.id, 1]))
+  );
+  const [bestScores, setBestScores] = useState<Record<string, number>>(() => {
     try {
-      const v = localStorage.getItem(BEST_SCORE_KEY);
-      return v !== null ? Number(v) : null;
+      const raw = localStorage.getItem(BEST_SCORES_KEY);
+      return raw ? (JSON.parse(raw) as Record<string, number>) : {};
     } catch {
-      return null;
+      return {};
     }
   });
 
-  // Written section state
+  // Written state (keyed by written question id)
   const [revealedWritten, setRevealedWritten] = useState<Record<string, boolean>>({});
   const [writtenDrafts, setWrittenDrafts] = useState<Record<string, string>>({});
   const [writtenChecked, setWrittenChecked] = useState<Record<string, boolean>>({});
 
-  // Countdown timer for Exam Mode
+  const currentSet = useMemo(
+    () => DATA.sets.find((s) => s.id === selectedSetId) || DATA.sets[0],
+    [selectedSetId]
+  );
+
+  const answers = answersBySet[currentSet.id] || {};
+  const submitted = Boolean(submittedBySet[currentSet.id]);
+  const examStarted = Boolean(examStartedBySet[currentSet.id]);
+  const secondsLeft =
+    secondsLeftBySet[currentSet.id] ?? DATA.meta.mcq_duration_minutes * 60;
+  const attemptCount = attemptBySet[currentSet.id] ?? 1;
+
+  // Countdown timer for active set in Exam Mode
   useEffect(() => {
     if (runnerMode !== 'exam' || !examStarted || submitted) return;
     if (secondsLeft <= 0) {
-      setSubmitted(true);
+      setSubmittedBySet((prev) => ({ ...prev, [currentSet.id]: true }));
       return;
     }
     const id = window.setInterval(() => {
-      setSecondsLeft((prev) => (prev <= 1 ? 0 : prev - 1));
+      setSecondsLeftBySet((prev) => ({
+        ...prev,
+        [currentSet.id]: Math.max(0, (prev[currentSet.id] ?? 0) - 1),
+      }));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [runnerMode, examStarted, submitted, secondsLeft]);
+  }, [runnerMode, examStarted, submitted, secondsLeft, currentSet.id]);
 
   const filteredMcqs = useMemo(
     () =>
       subjectFilter === 'All'
-        ? DATA.mcqs
-        : DATA.mcqs.filter((q) => q.subject === subjectFilter),
-    [subjectFilter]
+        ? currentSet.mcqs
+        : currentSet.mcqs.filter((q) => q.subject === subjectFilter),
+    [currentSet.mcqs, subjectFilter]
   );
 
   const filteredWritten = useMemo(
     () =>
       subjectFilter === 'All'
-        ? DATA.written
-        : DATA.written.filter((w) => w.subject === subjectFilter),
-    [subjectFilter]
+        ? currentSet.written
+        : currentSet.written.filter((w) => w.subject === subjectFilter),
+    [currentSet.written, subjectFilter]
   );
 
-  // Live MCQ scoring (DU 'Ka' exact: +1 correct, -0.25 wrong)
+  // Live MCQ scoring for current set (+1 correct, -0.25 wrong)
   const scoreStats = useMemo(() => {
     let correct = 0;
     let wrong = 0;
@@ -177,7 +205,7 @@ export const SureShotView: React.FC = () => {
       Biology: { correct: 0, wrong: 0, total: 15 },
     };
 
-    for (const q of DATA.mcqs) {
+    for (const q of currentSet.mcqs) {
       const picked = answers[q.id];
       if (picked === undefined) continue;
       if (picked === q.ans) {
@@ -191,54 +219,79 @@ export const SureShotView: React.FC = () => {
     const attempted = correct + wrong;
     const net = Number((correct - wrong * DATA.meta.negative_marking).toFixed(2));
     const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-    return { correct, wrong, attempted, unanswered: DATA.mcqs.length - attempted, net, accuracy, bySubj };
-  }, [answers]);
+    return {
+      correct,
+      wrong,
+      attempted,
+      unanswered: currentSet.mcqs.length - attempted,
+      net,
+      accuracy,
+      bySubj,
+    };
+  }, [answers, currentSet.mcqs]);
 
-  // Persist best score when submitted or all 60 answered in practice mode
+  // Persist best score per set
   useEffect(() => {
-    if (submitted || scoreStats.attempted === DATA.mcqs.length) {
-      setBestScore((prev) => {
-        const next = prev === null ? scoreStats.net : Math.max(prev, scoreStats.net);
+    if (submitted || scoreStats.attempted === currentSet.mcqs.length) {
+      setBestScores((prev) => {
+        const curBest = prev[currentSet.id];
+        const nextBest = curBest === undefined ? scoreStats.net : Math.max(curBest, scoreStats.net);
+        if (nextBest === curBest) return prev;
+        const updated = { ...prev, [currentSet.id]: nextBest };
         try {
-          localStorage.setItem(BEST_SCORE_KEY, String(next));
+          localStorage.setItem(BEST_SCORES_KEY, JSON.stringify(updated));
         } catch {
           // ignore
         }
-        return next;
+        return updated;
       });
     }
-  }, [submitted, scoreStats.attempted, scoreStats.net]);
+  }, [submitted, scoreStats.attempted, scoreStats.net, currentSet.id, currentSet.mcqs.length]);
 
   const handleSelectOption = (qId: string, optIdx: number) => {
     if (runnerMode === 'practice') {
       if (answers[qId] !== undefined) return;
-      setAnswers((prev) => ({ ...prev, [qId]: optIdx }));
+      setAnswersBySet((prev) => ({
+        ...prev,
+        [currentSet.id]: { ...(prev[currentSet.id] || {}), [qId]: optIdx },
+      }));
     } else {
       if (submitted) return;
-      if (!examStarted) setExamStarted(true);
-      setAnswers((prev) => ({ ...prev, [qId]: optIdx }));
+      if (!examStarted) {
+        setExamStartedBySet((prev) => ({ ...prev, [currentSet.id]: true }));
+      }
+      setAnswersBySet((prev) => ({
+        ...prev,
+        [currentSet.id]: { ...(prev[currentSet.id] || {}), [qId]: optIdx },
+      }));
     }
   };
 
-  const handleRetake = () => {
-    setAnswers({});
-    setSubmitted(false);
-    setExamStarted(false);
-    setSecondsLeft(DATA.meta.mcq_duration_minutes * 60);
-    setAttemptCount((c) => c + 1);
+  const handleRetakeCurrentSet = () => {
+    setAnswersBySet((prev) => ({ ...prev, [currentSet.id]: {} }));
+    setSubmittedBySet((prev) => ({ ...prev, [currentSet.id]: false }));
+    setExamStartedBySet((prev) => ({ ...prev, [currentSet.id]: false }));
+    setSecondsLeftBySet((prev) => ({
+      ...prev,
+      [currentSet.id]: DATA.meta.mcq_duration_minutes * 60,
+    }));
+    setAttemptBySet((prev) => ({ ...prev, [currentSet.id]: (prev[currentSet.id] ?? 1) + 1 }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSwitchRunnerMode = (nextMode: 'practice' | 'exam') => {
     if (nextMode === runnerMode) return;
     setRunnerMode(nextMode);
-    setAnswers({});
-    setSubmitted(false);
-    setExamStarted(false);
-    setSecondsLeft(DATA.meta.mcq_duration_minutes * 60);
+    setAnswersBySet((prev) => ({ ...prev, [currentSet.id]: {} }));
+    setSubmittedBySet((prev) => ({ ...prev, [currentSet.id]: false }));
+    setExamStartedBySet((prev) => ({ ...prev, [currentSet.id]: false }));
+    setSecondsLeftBySet((prev) => ({
+      ...prev,
+      [currentSet.id]: DATA.meta.mcq_duration_minutes * 60,
+    }));
   };
 
-  const writtenDoneCount = Object.values(writtenChecked).filter(Boolean).length;
+  const writtenDoneCount = currentSet.written.filter((w) => writtenChecked[w.id]).length;
   const writtenEstimatedMarks = Number((writtenDoneCount * 2.5).toFixed(1));
 
   return (
@@ -253,11 +306,11 @@ export const SureShotView: React.FC = () => {
               <div className="inline-flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-[11px] font-black tracking-wide shadow-sm">
                   <Crown className="w-3.5 h-3.5 fill-current" />
-                  FLAGSHIP VIP WAR-ROOM
+                  FLAGSHIP VIP WAR-ROOM • FINAL 5 SETS
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  100% Real PDF + Bank • 0 Fake
+                  100% Real PDF + Bank • 0 Duplicates
                 </span>
               </div>
 
@@ -272,18 +325,20 @@ export const SureShotView: React.FC = () => {
             {/* Key Blueprint Stats */}
             <div className="grid grid-cols-3 gap-2 sm:gap-2.5 shrink-0">
               <div className="rounded-2xl bg-slate-900/90 border border-amber-500/25 px-3 py-2.5 text-center">
-                <div className="text-lg sm:text-xl font-black text-amber-300">60</div>
-                <div className="text-[10px] font-bold text-slate-400">MCQ (15×4)</div>
+                <div className="text-lg sm:text-xl font-black text-amber-300">300</div>
+                <div className="text-[10px] font-bold text-slate-400">5×60 MCQ</div>
               </div>
               <div className="rounded-2xl bg-slate-900/90 border border-amber-500/25 px-3 py-2.5 text-center">
-                <div className="text-lg sm:text-xl font-black text-amber-300">16</div>
-                <div className="text-[10px] font-bold text-slate-400">Written (4×4)</div>
+                <div className="text-lg sm:text-xl font-black text-amber-300">80</div>
+                <div className="text-[10px] font-bold text-slate-400">5×16 Written</div>
               </div>
               <div className="rounded-2xl bg-slate-900/90 border border-amber-500/25 px-3 py-2.5 text-center">
                 <div className="text-lg sm:text-xl font-black text-emerald-400">
-                  {bestScore !== null ? bestScore : '—'}
+                  {bestScores[currentSet.id] !== undefined ? bestScores[currentSet.id] : '—'}
                 </div>
-                <div className="text-[10px] font-bold text-slate-400">Best / 60</div>
+                <div className="text-[10px] font-bold text-slate-400">
+                  Set {currentSet.index} Best
+                </div>
               </div>
             </div>
           </div>
@@ -304,10 +359,67 @@ export const SureShotView: React.FC = () => {
               DU Bio Masterbook (2026-27)
             </span>
             <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
-              Varsity + Paper Final Banks
+              Varsity + Weekly + Paper Final Banks
             </span>
           </div>
         </section>
+
+        {/* 5-SET WAR-ROOM SELECTOR */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          {DATA.sets.map((s) => {
+            const isSelected = s.id === currentSet.id;
+            const sAttempted = Object.keys(answersBySet[s.id] || {}).length;
+            const sBest = bestScores[s.id];
+            return (
+              <button
+                key={s.id}
+                onClick={() => {
+                  setSelectedSetId(s.id);
+                  setSubjectFilter('All');
+                }}
+                className={`text-left p-3 rounded-2xl border transition-all cursor-pointer active:scale-[0.98] ${
+                  isSelected
+                    ? 'bg-gradient-to-br from-amber-500/25 via-amber-500/15 to-yellow-500/10 border-amber-400 shadow-lg shadow-amber-500/15'
+                    : 'bg-slate-900/90 border-slate-800 hover:border-amber-500/40'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span
+                    className={`text-xs font-black ${
+                      isSelected ? 'text-amber-300' : 'text-slate-200'
+                    }`}
+                  >
+                    👑 SET 0{s.index}
+                  </span>
+                  {sBest !== undefined && (
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-black">
+                      {sBest}/60
+                    </span>
+                  )}
+                </div>
+                <div className="text-[10px] text-slate-400 mt-1 line-clamp-1">
+                  {s.title.replace(/^SET 0\d • /, '')}
+                </div>
+                <div className="text-[10px] font-bold text-amber-400/80 mt-1">
+                  {sAttempted}/60 MCQ • 16 Wr
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* ACTIVE SET BANNER */}
+        <div className="rounded-2xl bg-slate-900/80 border border-amber-500/25 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="text-xs sm:text-sm font-black text-amber-300">
+              {currentSet.title}
+            </div>
+            <div className="text-[11px] text-slate-400">{currentSet.subtitle}</div>
+          </div>
+          <div className="text-[11px] font-bold text-slate-300">
+            Exact DU Blueprint: 15 Physics • 15 Chemistry • 15 Math • 15 Bio (+ 4×4 Written)
+          </div>
+        </div>
 
         {/* PRIMARY SECTION TABS: 60 MCQ vs 16 WRITTEN */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -363,12 +475,12 @@ export const SureShotView: React.FC = () => {
               </div>
 
               <button
-                onClick={handleRetake}
+                onClick={handleRetakeCurrentSet}
                 className="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-black flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all"
-                title="Unlimited Retake"
+                title="Unlimited Retake for this Set"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Retake #{attemptCount + 1}</span>
+                <span>Retake Set {currentSet.index} (#{attemptCount + 1})</span>
               </button>
             </div>
           )}
@@ -417,6 +529,7 @@ export const SureShotView: React.FC = () => {
             {/* STICKY LIVE SCOREBOARD BAR */}
             <div className="sticky top-14 z-30 rounded-2xl bg-slate-900/95 backdrop-blur-md border border-amber-500/30 p-3 sm:p-4 shadow-xl flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-xs">
+                <div className="font-black text-amber-300">SET 0{currentSet.index}</div>
                 <div>
                   <span className="text-slate-400">Attempted: </span>
                   <span className="font-black text-white">{scoreStats.attempted}/60</span>
@@ -447,7 +560,9 @@ export const SureShotView: React.FC = () => {
 
                   {!examStarted && !submitted && (
                     <button
-                      onClick={() => setExamStarted(true)}
+                      onClick={() =>
+                        setExamStartedBySet((prev) => ({ ...prev, [currentSet.id]: true }))
+                      }
                       className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1 cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" /> Start Timer
@@ -456,10 +571,12 @@ export const SureShotView: React.FC = () => {
 
                   {!submitted && (
                     <button
-                      onClick={() => setSubmitted(true)}
+                      onClick={() =>
+                        setSubmittedBySet((prev) => ({ ...prev, [currentSet.id]: true }))
+                      }
                       className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-xs font-black flex items-center gap-1 cursor-pointer"
                     >
-                      <Flag className="w-3.5 h-3.5" /> Submit Exam
+                      <Flag className="w-3.5 h-3.5" /> Submit Set {currentSet.index}
                     </button>
                   )}
                 </div>
@@ -476,7 +593,7 @@ export const SureShotView: React.FC = () => {
                     </div>
                     <div>
                       <h2 className="text-lg font-black text-amber-300">
-                        DU Final Master Set Scorecard (Attempt #{attemptCount})
+                        {currentSet.title} Scorecard (Attempt #{attemptCount})
                       </h2>
                       <p className="text-xs text-slate-300">
                         নেগেটিভ মার্কিং (−০.২৫) বাদে তোমার চূড়ান্ত MCQ স্কোর
@@ -545,7 +662,7 @@ export const SureShotView: React.FC = () => {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-black">
-                            Q{String(q.num).padStart(2, '0')}
+                            S{currentSet.index}-Q{String(q.num).padStart(2, '0')}
                           </span>
                           <span
                             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border ${sMeta.badge}`}
@@ -679,15 +796,15 @@ export const SureShotView: React.FC = () => {
             <div className="rounded-2xl bg-slate-900 border border-amber-500/30 p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm sm:text-base font-black text-amber-300">
-                  ✍️ DU 'Ka' Unit Written Section — ১৬টি প্রশ্ন × ২.৫ = ৪০ নম্বর (৪৫ মিনিট)
+                  ✍️ SET 0{currentSet.index} DU Written — ১৬টি প্রশ্ন × ২.৫ = ৪০ নম্বর (৪৫ মিনিট)
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  প্রতিটি বিষয় থেকে ৪টি করে (Physics 4 + Chemistry 4 + Higher Math 4 + Biology 4)। কোনো প্রশ্ন খালি রেখো না!
+                  প্রতিটি বিষয় থেকে ৪টি করে (Physics 4 + Chemistry 4 + Higher Math 4 + Biology 4)। কোনো প্রশ্ন খালি রেখো না!
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <span className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-black">
-                  Completed: {writtenDoneCount}/16 (~{writtenEstimatedMarks} / 40 marks)
+                  Mastered: {writtenDoneCount}/16 (~{writtenEstimatedMarks} / 40 marks)
                 </span>
                 <button
                   onClick={() => {
@@ -725,7 +842,7 @@ export const SureShotView: React.FC = () => {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-black">
-                            W{String(w.num).padStart(2, '0')} • {w.marks} Marks
+                            S{currentSet.index}-W{String(w.num).padStart(2, '0')} • {w.marks} Marks
                           </span>
                           <span
                             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border ${sMeta.badge}`}
