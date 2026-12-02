@@ -69,9 +69,11 @@ const QuestionMatcherView = lazy(() => import('./components/QuestionMatcherView'
 const BookmarksView = lazy(() => import('./components/BookmarksView').then((m) => ({ default: m.BookmarksView })));
 const AccountCornerView = lazy(() => import('./components/AccountCornerView').then((m) => ({ default: m.AccountCornerView })));
 const DoOrDieView = lazy(() => import('./components/DoOrDieView').then((m) => ({ default: m.DoOrDieView })));
+const SureShotView = lazy(() => import('./components/SureShotView').then((m) => ({ default: m.SureShotView })));
 const NotFoundView = lazy(() => import('./components/NotFoundView').then((m) => ({ default: m.NotFoundView })));
 
 const MODE_TO_PATH: Record<AppMode, string> = {
+  sure_shot: '/sure-shot',
   decks: '/',
   do_or_die: '/do-or-die',
   weekly: '/weekly',
@@ -95,6 +97,7 @@ function normalizePath(rawPath: string): string {
 
 function pathToMode(path: string): AppMode {
   const p = normalizePath(path);
+  if (p === '/sure-shot' || p === '/sure_shot') return 'sure_shot';
   if (p === '/') return 'decks';
   if (p === '/do-or-die' || p === '/do_or_die') return 'do_or_die';
   if (p === '/weekly') return 'weekly';
@@ -114,6 +117,8 @@ function pathToMode(path: string): AppMode {
 
 const KNOWN_PATHS = new Set([
   '/',
+  '/sure-shot',
+  '/sure_shot',
   '/do-or-die',
   '/do_or_die',
   '/weekly',
@@ -335,6 +340,9 @@ export function App() {
     switch (currentPath) {
       case '/':
         return <HomeHubView activeTrack={activeTrack} onNavigate={navigate} />;
+      case '/sure-shot':
+      case '/sure_shot':
+        return <SureShotView />;
       case '/simulator':
         return <RealExamSimulator activeTrack={activeTrack} onOpenMockTracker={() => navigate('/mock-tracker')} />;
       case '/do-or-die':

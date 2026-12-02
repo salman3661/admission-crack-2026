@@ -1,10 +1,10 @@
 import React from 'react';
 import {
+  Crown,
   LayoutDashboard,
   Flame,
   Calendar,
   FileText,
-  Layers,
   User,
 } from 'lucide-react';
 import type { AppMode } from '../types';
@@ -21,16 +21,18 @@ interface BottomNavItem {
   path: string;
   mode?: AppMode;
   label: string;
+  vip?: boolean;
   icon: React.ReactNode;
 }
 
 const NAV_ITEMS: BottomNavItem[] = [
   {
-    id: 'home',
-    path: '/',
-    mode: 'decks',
-    label: 'হোম',
-    icon: <LayoutDashboard className="w-[19px] h-[19px]" />,
+    id: 'sure_shot',
+    path: '/sure-shot',
+    mode: 'sure_shot',
+    label: '👑 FINAL SET',
+    vip: true,
+    icon: <Crown className="w-[19px] h-[19px]" />,
   },
   {
     id: 'do_or_die',
@@ -38,6 +40,13 @@ const NAV_ITEMS: BottomNavItem[] = [
     mode: 'do_or_die',
     label: '🔥 DO OR DIE',
     icon: <Flame className="w-[19px] h-[19px]" />,
+  },
+  {
+    id: 'home',
+    path: '/',
+    mode: 'decks',
+    label: 'হোম',
+    icon: <LayoutDashboard className="w-[19px] h-[19px]" />,
   },
   {
     id: 'weekly',
@@ -52,13 +61,6 @@ const NAV_ITEMS: BottomNavItem[] = [
     mode: 'paper_final',
     label: 'Paper Final',
     icon: <FileText className="w-[19px] h-[19px]" />,
-  },
-  {
-    id: 'chapters',
-    path: '/chapters',
-    mode: 'blueprint',
-    label: 'অধ্যায়',
-    icon: <Layers className="w-[19px] h-[19px]" />,
   },
   {
     id: 'account',
@@ -95,17 +97,39 @@ const BottomNavComponent: React.FC<BottomNavProps> = ({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className={`flex-1 py-1.5 px-1 flex flex-col items-center justify-center rounded-xl transition-all duration-150 relative active:scale-95 cursor-pointer group ${
-                  isActive
-                    ? 'text-emerald-700 dark:text-emerald-400 font-extrabold'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  item.vip
+                    ? isActive
+                      ? 'text-amber-700 dark:text-amber-300 font-black'
+                      : 'text-amber-600 dark:text-amber-400 font-extrabold'
+                    : isActive
+                      ? 'text-emerald-700 dark:text-emerald-400 font-extrabold'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
                 aria-label={item.label}
               >
-                {isActive && (
-                  <span className="absolute inset-0 bg-emerald-500/10 dark:bg-emerald-500/20 ring-1 ring-emerald-500/25 dark:ring-emerald-400/25 rounded-xl -z-10" />
+                {item.vip ? (
+                  <span
+                    className={`absolute inset-0 rounded-xl -z-10 ${
+                      isActive
+                        ? 'bg-gradient-to-b from-amber-400/25 to-yellow-500/20 ring-1 ring-amber-400/70'
+                        : 'bg-amber-500/10 ring-1 ring-amber-400/35'
+                    }`}
+                  />
+                ) : (
+                  isActive && (
+                    <span className="absolute inset-0 bg-emerald-500/10 dark:bg-emerald-500/20 ring-1 ring-emerald-500/25 dark:ring-emerald-400/25 rounded-xl -z-10" />
+                  )
                 )}
 
-                <div className={`transition-transform duration-150 ${isActive ? 'scale-110 text-emerald-600 dark:text-emerald-400' : 'group-hover:scale-105'}`}>
+                <div
+                  className={`transition-transform duration-150 ${
+                    item.vip
+                      ? 'scale-110 text-amber-500 dark:text-amber-300'
+                      : isActive
+                        ? 'scale-110 text-emerald-600 dark:text-emerald-400'
+                        : 'group-hover:scale-105'
+                  }`}
+                >
                   {item.icon}
                 </div>
 

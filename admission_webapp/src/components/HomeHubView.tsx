@@ -1,5 +1,7 @@
 import React from 'react';
 import {
+  Crown,
+  ShieldCheck,
   Target,
   Sparkles,
   BookX,
@@ -141,6 +143,44 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({ activeTrack, onNavigat
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+      {/* FLAGSHIP VIP LAUNCH CARD: DU FINAL 1 MASTER SET */}
+      <button
+        onClick={() => onNavigate('/sure-shot')}
+        className="w-full text-left relative overflow-hidden rounded-3xl border-2 border-amber-400/70 bg-gradient-to-br from-slate-950 via-zinc-900 to-amber-950/60 text-white p-5 sm:p-7 shadow-2xl shadow-amber-900/25 hover:scale-[1.005] active:scale-[0.995] transition-all cursor-pointer group"
+      >
+        <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-amber-400/15 blur-3xl pointer-events-none" />
+        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-[11px] font-black">
+                <Crown className="w-3.5 h-3.5 fill-current" />
+                FLAGSHIP VIP • FINAL 4 DAYS
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                100% Real PDF + Bank
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-amber-300">
+              👑 DU FINAL 1 MASTER SET (60 MCQ + 16 Written)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+              ৪টি DU Mastery PDF (Physics, Chemistry, Higher Math, Biology) ও ভেরিফায়েড ব্যাংক থেকে বাছাইকৃত সবচেয়ে বেশি রিপিট হওয়া ৭৬টি আসল প্রশ্ন — প্রতিটি প্রশ্নে 📚 Ref, ⚡ ৫-সেকেন্ড ট্রিক ও ⚠️ ট্র্যাপসহ।
+            </p>
+          </div>
+
+          <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200/90">
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">15×4 MCQ</span>
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">4×4 Written</span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg group-hover:translate-x-0.5 transition-transform">
+              War-Room শুরু করো <ArrowRight className="w-4 h-4" />
+            </span>
+          </div>
+        </div>
+      </button>
+
       {/* Hero Banner */}
       <div className="rounded-3xl bg-gradient-to-br from-[#056839] via-[#047857] to-[#0d9488] text-white p-6 sm:p-8 shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-4">

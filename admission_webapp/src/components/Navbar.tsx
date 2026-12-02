@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
+  Crown,
   GraduationCap,
   Flame,
   Sun,
@@ -216,6 +217,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="sm:hidden text-[11px]">মেডি</span>
             </button>
           </div>
+
+          <button
+            onClick={() => (onNavigate ? onNavigate('/sure-shot') : onSelectMode('sure_shot'))}
+            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
+              currentMode === 'sure_shot'
+                ? 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/35'
+                : 'bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-800 dark:text-amber-300 border-amber-400/70 dark:border-amber-500/50 hover:from-amber-500/30 hover:to-yellow-500/30'
+            }`}
+            title="👑 DU FINAL 1 MASTER SET (60 MCQ + 16 Written · 100% Real PDF + Bank)"
+          >
+            <Crown className="w-3.5 h-3.5 fill-current" />
+            <span>👑 FINAL SET</span>
+          </button>
 
           <button
             onClick={() => (onNavigate ? onNavigate('/do-or-die') : onSelectMode('do_or_die'))}
@@ -439,33 +453,45 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-6xl mx-auto px-2.5 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {[
             {
+              id: 'sure_shot' as AppMode,
+              label: '👑 FINAL SET',
+              count: 76,
+              vip: true,
+              activeCls: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 shadow-sm shadow-amber-500/30 ring-1 ring-amber-300',
+            },
+            {
               id: 'do_or_die' as AppMode,
               label: '🔥 DO OR DIE',
               count: 415,
+              vip: false,
               activeCls: 'bg-gradient-to-r from-orange-600 to-rose-600 text-white shadow-xs',
             },
             {
               id: 'weekly' as AppMode,
               label: 'Tier 1: Weekly Mode',
               count: weeklyCount,
+              vip: false,
               activeCls: 'bg-emerald-600 text-white shadow-xs',
             },
             {
               id: 'paper_final' as AppMode,
               label: 'Tier 2: Paper Final',
               count: pfCount,
+              vip: false,
               activeCls: 'bg-indigo-600 text-white shadow-xs',
             },
             {
               id: 'subject_final' as AppMode,
               label: 'Tier 3: Subject Final',
               count: sfCount,
+              vip: false,
               activeCls: 'bg-teal-600 text-white shadow-xs',
             },
             {
               id: 'full_mock' as AppMode,
               label: 'Tier 4: Final Model Test',
               count: mtCount,
+              vip: false,
               activeCls: 'bg-rose-600 text-white shadow-xs',
             },
           ].map((tier) => {
@@ -477,7 +503,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer active:scale-95 ${
                   isActive
                     ? tier.activeCls
-                    : 'bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 ring-1 ring-slate-200/80 dark:ring-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+                    : tier.vip
+                      ? 'bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-800 dark:text-amber-300 ring-1 ring-amber-400/70 dark:ring-amber-500/50 hover:from-amber-500/30 hover:to-yellow-500/30 font-black'
+                      : 'bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 ring-1 ring-slate-200/80 dark:ring-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               >
                 <span>{tier.label}</span>
@@ -485,8 +513,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span
                     className={`px-1.5 py-0.5 rounded-md text-[10px] font-black ${
                       isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                        ? tier.vip
+                          ? 'bg-slate-950/20 text-slate-950'
+                          : 'bg-white/20 text-white'
+                        : tier.vip
+                          ? 'bg-amber-500/25 text-amber-900 dark:text-amber-200'
+                          : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                     }`}
                   >
                     {tier.count}
