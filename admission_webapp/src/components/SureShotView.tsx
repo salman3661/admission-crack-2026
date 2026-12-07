@@ -107,6 +107,179 @@ const SUBJ_META: Record<string, { bn: string; icon: string; badge: string }> = {
 const OPT_LABELS = ['ক', 'খ', 'গ', 'ঘ'];
 const BEST_SCORES_KEY = 'ac_du_sure_shot_5_bests_v1';
 
+interface CheatRow {
+  chapter: string;
+  formula: string;
+  trap: string;
+}
+
+const LAST_NIGHT_FORMULAS: Record<'Physics' | 'Chemistry' | 'Higher Math', CheatRow[]> = {
+  Physics: [
+    {
+      chapter: 'Thermodynamics (21 DU)',
+      formula: 'সমোষ্ণ কাজ: $W = nRT\\ln\\frac{V_2}{V_1}$ • কার্নো দক্ষতা: $\\eta = 1 - \\frac{T_2}{T_1}$ • এন্ট্রপি: $\\Delta S = \\frac{dQ}{T}$ (একক: $\\text{J K}^{-1}$)',
+      trap: '$T_1, T_2$ অবশ্যই Kelvin-এ বসাতে হবে ($^\\circ\\text{C} + 273$)',
+    },
+    {
+      chapter: 'Current Electricity (20 DU)',
+      formula: 'শান্ট: $S = \\frac{G}{n-1}$ • তার টেনে $n$ গুণ লম্বা করলে $R\' = n^2 R$ • শ্রেণি সমবায়ে কম ওয়াটের বাল্ব বেশি উজ্জ্বল ($P = I^2R$)',
+      trap: 'প্রবাহ $50\\%$ বাড়লে $P \\propto I^2 \\implies (1.5)^2 = 2.25$ অর্থাৎ $125\\%$ বৃদ্ধি ($50\\%$ নয়!)',
+    },
+    {
+      chapter: 'Newtonian Mechanics (20 DU)',
+      formula: 'বন্দুকের পশ্চাৎ বেগ: $V = -\\frac{mv}{M}$ • ব্যাংকিং: $\\tan\\theta = \\frac{v^2}{rg}$ • নিরেট গোলক: $I = \\frac{2}{5}MR^2$',
+      trap: 'গুলির ভর gram থেকে kg-তে নিতে ভুল হয়',
+    },
+    {
+      chapter: 'Modern Physics (17 DU)',
+      formula: '$E = \\gamma m_0 c^2$, $K = (\\gamma - 1)m_0 c^2$ • ডি-ব্রগলি: $\\lambda \\propto \\frac{1}{\\sqrt{K}}$ • ফটোতড়িৎ প্রবাহ $\\propto$ তীব্রতা',
+      trap: 'মোট শক্তি $E = \\gamma m_0c^2$, কিন্তু গতিশক্তি $K = (\\gamma - 1)m_0c^2$',
+    },
+    {
+      chapter: 'Periodic Motion (17 DU)',
+      formula: '$T = 2\\pi\\sqrt{\\frac{L}{g}}$ • $L$ $44\\%$ বাড়লে $T$ বাড়বে $20\\%$ • সেকেন্ড দোলক: $T = 2\\text{ s}, L \\approx 0.993\\text{ m}$',
+      trap: 'দোলনকাল ভরের উপর নির্ভর করে না',
+    },
+    {
+      chapter: 'Optics (24 DU)',
+      formula: '$P = P_1 + P_2$ (অভিসারী $+$, অপসারী $-$) • আপাত গভীরতা $= \\frac{\\text{প্রকৃত গভীরতা}}{\\mu}$ • অপটিক্যাল ফাইবার = পূর্ণ অভ্যন্তরীণ প্রতিফলন',
+      trap: 'উত্তল লেন্সের $f, P$ ধনাত্মক; অবতলের ঋণাত্মক',
+    },
+    {
+      chapter: 'Vector & Kinematics (27 DU)',
+      formula: 'লম্ব শর্ত: $\\vec{A}\\cdot\\vec{B} = 0$ • প্রাস: $H_{\\max} = \\frac{R_{\\max}}{2}$ • সংরক্ষণশীল বল: $\\nabla \\times \\vec{F} = \\vec{0}$',
+      trap: 'সামান্তরিকের দুটি কর্ণই হয়: $\\vec{A}+\\vec{B}$ এবং $\\vec{A}-\\vec{B}$',
+    },
+  ],
+  Chemistry: [
+    {
+      chapter: 'Organic Chemistry (68 DU!)',
+      formula: 'অর্থো-প্যারা (সক্রিয়কারী): $-\\text{OH}, -\\text{NH}_2, -\\text{CH}_3$ • মেটা (নিষ্ক্রিয়কারী): $-\\text{NO}_2, -\\text{CHO}, -\\text{COOH}, -\\text{CN}$ • সালফোনেশন ইলেকট্রোফাইল: $\\text{SO}_3$',
+      trap: 'হ্যালোজেন ($-\\text{Cl}, -\\text{Br}$) অর্থো-প্যারা নির্দেশক কিন্তু বলয় নিষ্ক্রিয়কারী!',
+    },
+    {
+      chapter: 'Periodic & Bonding (44 DU)',
+      formula: 'সংকরায়ন: $H = \\frac{1}{2}(V + M - C + A)$ • বন্ধন কোণ: $\\text{CH}_4 (109.5^\\circ) > \\text{NH}_3 (107^\\circ) > \\text{H}_2\\text{O} (104.5^\\circ)$ • প্রথম IE: $\\text{N} > \\text{O}$, $\\text{Be} > \\text{B}$',
+      trap: '$\\text{Zn}, \\text{Sc}$ d-ব্লক মৌল হলেও অবস্থান্তর মৌল নয়',
+    },
+    {
+      chapter: 'Chemical Changes (36 DU)',
+      formula: '$K_p = K_c(RT)^{\\Delta n}$ • বাফার $\\text{pH} = pK_a + \\log\\frac{[\\text{Salt}]}{[\\text{Acid}]}$ • প্রথম ক্রম $k$-এর একক: $\\text{s}^{-1}$',
+      trap: '$\\Delta n =$ উৎপাদের গ্যাস মোল $-$ বিক্রিয়কের গ্যাস মোল (কঠিন/তরল বাদ!)',
+    },
+    {
+      chapter: 'Qualitative Chemistry (33 DU)',
+      formula: '$K_{ip} > K_{sp} \\implies$ অধঃক্ষেপ • কৌণিক নোড $= l$, রেডিয়াল নোড $= n - l - 1$ • শিখা: $\\text{Na}$ (সোনালি হলুদ), $\\text{K}$ (বেগুনি), $\\text{Ca}$ (ইটের লাল)',
+      trap: 'সমআয়তন ২টি দ্রবণ মেশালে প্রতিটি আয়নের ঘনমাত্রা অর্ধেক হয়',
+    },
+    {
+      chapter: 'Quantitative Chemistry (21 DU)',
+      formula: '$S = \\frac{10 \\times \\%(w/v)}{M}$ • অম্লীয় মাধ্যমে $1\\text{ mol }\\text{K}_2\\text{Cr}_2\\text{O}_7 \\equiv 6e^-$; $1\\text{ mol }\\text{KMnO}_4 \\equiv 5e^-$',
+      trap: '$\\text{K}_2\\text{Cr}_2\\text{O}_7$-এ ২টি $\\text{Cr}$ (+6 থেকে +3) $\\implies 2 \\times 3 = 6e^-$',
+    },
+    {
+      chapter: 'Electrochemistry (13 DU)',
+      formula: '$W = \\frac{M \\cdot Q}{n \\cdot F}$ • $1\\text{ mol }\\text{Al}^{3+} = 3\\text{ F}$, $\\text{Cu}^{2+} = 2\\text{ F}$, $\\text{Ag}^+ = 1\\text{ F}$ • $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$',
+      trap: 'ক্যাথোডে আগে চার্জমুক্ত হয় যার বিজারণ বিভব বেশি ($\\text{Au}^{3+} > \\text{Ag}^+ > \\text{Cu}^{2+} > \\text{H}^+$)',
+    },
+  ],
+  'Higher Math': [
+    {
+      chapter: 'Integration (29 DU!)',
+      formula: '$\\int_0^1 x e^x\\,dx = 1$ • $\\int_0^{\\pi/2}\\frac{\\sin^n x}{\\sin^n x + \\cos^n x}\\,dx = \\frac{\\pi}{4}$ • $y^2=4ax, y=mx \\implies \\frac{8a^2}{3m^3}$ • $y^2=4ax, x^2=4by \\implies \\frac{16ab}{3}$',
+      trap: '$\\int_{-a}^{a} f(x)\\,dx = 0$ যদি $f(-x) = -f(x)$ (বিজোড় ফাংশন) হয়!',
+    },
+    {
+      chapter: 'Differentiation (28 DU!)',
+      formula: '$\\lim_{x\\to 0}\\frac{e^{ax}-1}{\\sin bx} = \\frac{a}{b}$ • $a\\sin\\theta + b\\cos\\theta + c$ এর মান $= c \\pm \\sqrt{a^2+b^2}$ • $\\frac{\\ln x}{x}$-এর গুরুমান $= \\frac{1}{e}$',
+      trap: 'লিখিতে $f\'\'(x) < 0$ বা $> 0$ না দেখালে পূর্ণ নম্বর কাটা যায়',
+    },
+    {
+      chapter: 'Straight Line (19 DU)',
+      formula: '$\\frac{x}{a} + \\frac{y}{b} = 1$ ও অক্ষদ্বয়ের ত্রিভুজ $= \\frac{1}{2}|ab|$ • সমান্তরাল: $ax + by + k = 0$ • লম্ব: $bx - ay + k = 0$',
+      trap: 'ভরকেন্দ্র $G$, লম্ববিন্দু $H$ ও পরিকেন্দ্র $O$-কে ২:১ অনুপাতে অন্তর্বিভক্ত করে',
+    },
+    {
+      chapter: 'Inverse Trig & Trig (32 DU)',
+      formula: '$\\cos 20^\\circ\\cos 40^\\circ\\cos 80^\\circ = \\frac{1}{8}$ • $\\tan 20^\\circ\\tan 40^\\circ\\tan 80^\\circ = \\sqrt{3}$ • $\\sin^2 10^\\circ + \\dots + \\sin^2 80^\\circ = 4$',
+      trap: '$\\tan^{-1}x + \\tan^{-1}y$ সূত্রে $xy > 1$ হলে $\\pi$ যোগ হয়',
+    },
+    {
+      chapter: 'Conics (16 DU)',
+      formula: '$y^2 = 4ax$: উপকেন্দ্র $(a,0)$, লম্ব $= 4a$ • উপবৃত্ত: $e = \\sqrt{1 - \\frac{b^2}{a^2}}$ • অনুবন্ধী অধিবৃত্ত: $\\frac{1}{e_1^2} + \\frac{1}{e_2^2} = 1$',
+      trap: '$xy = c^2$ হলো আয়তাকার অধিবৃত্ত ($e = \\sqrt{2}$)',
+    },
+    {
+      chapter: 'Circle & Polynomials (29 DU)',
+      formula: 'কেন্দ্র $(-g,-f)$, ব্যাসার্ধ $\\sqrt{g^2+f^2-c}$ • মূল সমান $\\iff b^2-4ac=0$ • $\\alpha^3+\\beta^3 = (\\alpha+\\beta)^3 - 3\\alpha\\beta(\\alpha+\\beta)$',
+      trap: '$2x^2 + 2y^2 + \\dots = 0$ থাকলে আগে $2$ দিয়ে ভাগ করে $x^2, y^2$-এর সহগ $1$ করবে!',
+    },
+  ],
+};
+
+const BIO_FINISHER_NUMBERS = [
+  'DNA: ব্যাস 20 Å, ১ পূর্ণ প্যাঁচ 34 Å (১০ বেসজোড়), ২ ধাপের দূরত্ব 3.4 Å • রাইবোসোম 70S (আদিকোষ) ও 80S (প্রকৃতকোষ)',
+  'অটোক্লেভ: 121°C, 15 lb চাপ, 20 মিনিট • এনজাইম অপটিমাম: 35–40°C, pH 6–9',
+  'গ্লাইকোলাইসিস: একমুখী ধাপ ৩টি (১, ৩, ৯), নিট ATP = ২টি (সবাত শ্বসনে মোট ৩৬টি)',
+  'ভ্রূণথলি (Polygonum): ৭ কোষ, ৮ নিউক্লিয়াস • লাইকেন: শৈবাল 5–10%, ছত্রাক 90–95%',
+  'ঘাসফড়িং: ওমাটিডিয়া ≈ 2000, স্পাইরাকল ১০ জোড়া (২০টি)',
+  'রক্ত: pH 7.35–7.45, প্লাজমা 55%, আয়তন ৪–৬ লি. • RBC আয়ুষ্কাল ১২০ দিন, রক্ত তঞ্চনকাল ৩–৮ মিনিট',
+  'কার্ডিয়াক চক্র: মোট 0.8 s (অলিন্দ সিস্টোল 0.1 s + ডায়াস্টোল 0.7 s; নিলয় সিস্টোল 0.3 s + ডায়াস্টোল 0.5 s)',
+  'ফুসফুস ব্রঙ্কোপালমোনারি সেগমেন্ট: ডান ১০টি, বাম ৮টি • অ্যালভিওলাসে $P_{\\text{O}_2} = 104\\text{ mmHg}$',
+  'জিনতত্ত্ব অনুপাত: ১ম সূত্র 3:1, ২য় সূত্র 9:3:3:1, অসম্পূর্ণ প্রকটতা 1:2:1, দ্বৈত প্রচ্ছন্ন এপিস্ট্যাসিস 9:7, প্রকট এপিস্ট্যাসিস 13:3',
+  'স্টপ কোডন: UAA, UAG, UGA (সূচনা কোডন AUG — মেথিওনিন) • চার্গাফের নিয়ম: A=T, G=C (G=30% ⇒ A=20%)',
+];
+
+const WRITTEN_SURE_SHOT_LIST: { subject: string; icon: string; items: string[] }[] = [
+  {
+    subject: 'Physics (৪টি × ২.৫ = ১০)',
+    icon: '⚛️',
+    items: [
+      'Thermodynamics: বরফ → পানি → বাষ্পের মোট এন্ট্রপি পরিবর্তন ($\\Delta S = \\frac{mL}{T} + ms\\ln\\frac{T_2}{T_1}$)',
+      'Current Electricity: কার্শফের সূত্র / তুল্য রোধ / শান্ট বা জুল হিটিং ($H = I^2Rt$)',
+      'Kinematics / Waves: প্রাসের পাল্লা-উচ্চতা অথবা অগ্রগামী তরঙ্গ $y = A\\sin(\\omega t - kx)$ থেকে $f, \\lambda, v$',
+      'Modern Physics / Optics: আপেক্ষিক ভর-শক্তি ($E = \\gamma m_0c^2$) অথবা যুক্ত লেন্সের ক্ষমতা ও ফোকাস দূরত্ব',
+    ],
+  },
+  {
+    subject: 'Chemistry (৪টি × ২.৫ = ১০)',
+    icon: '🧪',
+    items: [
+      'Organic Chemistry: $\\text{C}_4\\text{H}_{10}\\text{O}$ ইথার/অ্যালকোহল সমাণু + IUPAC নাম, অথবা বেনজিন রূপান্তর',
+      'Qualitative / Quantitative: $K_{ip}$ vs $K_{sp}$ অধঃক্ষেপণ অঙ্ক, অথবা কোয়ান্টাম সংখ্যার পূর্ণ টেবিল ($n=3$)',
+      'Chemical Changes: হেসের সূত্র দিয়ে গঠন এনথালপি ($\\Delta H_f$) অথবা বাফার দ্রবণের pH ও লা শাতেলিয়ার নীতি',
+      'Periodic Properties: $HCHO, XeF_4, IF_7, [Cu(NH_3)_4]^{2+}$ এর সংকরায়ন ও জ্যামিতিক আকৃতি (মুক্তজোড়সহ)',
+    ],
+  },
+  {
+    subject: 'Higher Math (৪টি × ২.৫ = ১০)',
+    icon: '📐',
+    items: [
+      'Integration (Area): $x = y^2$ ও $y = x - 2$ অথবা $y = x^2$ ও $x = y^2$ দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল (টানা ৫ বছর!)',
+      'Differentiation: $(\\cos x)^y = (\\sin y)^x \\implies \\frac{dy}{dx}$ অথবা $f(x) = \\frac{\\ln x}{x}$ এর গুরুমান $\\frac{1}{e}$ প্রমাণ',
+      'Circle / Straight Line: বৃত্তের যে বিন্দুতে স্পর্শক $x$-অক্ষের সমান্তরাল তার স্থানাঙ্ক অথবা কোণের সমদ্বিখণ্ডক',
+      'Polynomials / Inverse Trig: $\\alpha^3 + \\beta^3$ বা প্রতিসম রাশির মান অথবা $\\tan^{-1}$ সমীকরণ সমাধান',
+    ],
+  },
+  {
+    subject: 'Biology (২ উদ্ভিদ + ২ প্রাণী = ১০)',
+    icon: '🧬',
+    items: [
+      'উদ্ভিদবিজ্ঞান ১: DNA ডাবল হেলিক্সের ৩টি বৈশিষ্ট্য / মাইটোসিস মেটাফেজের ৩টি বৈশিষ্ট্য / স্টার্চ বনাম সেলুলোজ ছক',
+      'উদ্ভিদবিজ্ঞান ২: Malvaceae বা Poaceae গোত্রের ৫টি শনাক্তকারী বৈশিষ্ট্য + উদাহরণ (বৈজ্ঞানিক নামের নিচে আলাদা দাগ!)',
+      'প্রাণিবিজ্ঞান ১: কার্ডিয়াক চক্রের ৪টি পর্যায়ের সময়সহ বর্ণনা / SAN–AVN পেসমেকার / পাকস্থলীর গ্যাস্ট্রিক গ্রন্থি',
+      'প্রাণিবিজ্ঞান ২: সেরিব্রাম বনাম সেরিবেলাম (৫টি পার্থক্য ছক) / প্রতিবর্তী চক্রের (Reflex Arc) ৫টি অংশ / ৩টি প্রতিরক্ষা স্তর',
+    ],
+  },
+];
+
+const EXAM_HALL_RULES = [
+  'প্রথম ৪৫ মিনিট (৬০ MCQ): রাউন্ড-১ এ যেগুলো ৩০ সেকেন্ডে পারো সব দাগাও (লক্ষ্য: ৪২–৪৮টি); রাউন্ড-২ এ ২টা অপশন বাদ দেওয়া প্রশ্নগুলো দাগাও।',
+  'দ্বিতীয় ৪৫ মিনিট (১৬ Written): প্রতি প্রশ্নে গড়ে ২.৫ মিনিট। কোনো প্রশ্নই খালি রাখবে না—সূত্র, ছক, পয়েন্ট ও একক স্পষ্ট লিখবে।',
+  'বায়োলজি লিখিতে ভূমিকা বাদ দিয়ে সরাসরি পয়েন্ট + ছক লিখবে এবং বৈজ্ঞানিক নামের গণ ও প্রজাতির নিচে আলাদা দাগ দেবে।',
+  'শেষ ৩ দিনে নতুন কোনো বই ধরবে না—শুধু 👑 SURE-SHOT 5-এর ৫টি সেট ও ভুল প্রশ্নগুলো রিভিশন দিয়ে পর্যাপ্ত ঘুম দেবে।',
+];
+
 function formatTimer(sec: number): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
@@ -122,9 +295,10 @@ export const SureShotView: React.FC = () => {
   });
 
   const [selectedSetId, setSelectedSetId] = useState<string>(DATA.sets[0].id);
-  const [activeTab, setActiveTab] = useState<'mcq' | 'written'>('mcq');
+  const [activeTab, setActiveTab] = useState<'mcq' | 'written' | 'checklist'>('mcq');
   const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>('All');
   const [runnerMode, setRunnerMode] = useState<'practice' | 'exam'>('practice');
+  const [checkedRules, setCheckedRules] = useState<Record<number, boolean>>({});
 
   // Per-set MCQ runner state
   const [answersBySet, setAnswersBySet] = useState<Record<string, Record<string, number>>>({});
@@ -427,30 +601,41 @@ export const SureShotView: React.FC = () => {
           </div>
         </div>
 
-        {/* PRIMARY SECTION TABS: 60 MCQ vs 16 WRITTEN */}
+        {/* PRIMARY SECTION TABS: 60 MCQ vs 16 WRITTEN vs LAST-NIGHT CHECKLIST */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
+          <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
             <button
               onClick={() => setActiveTab('mcq')}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'mcq'
                   ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md shadow-amber-500/20'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
               }`}
             >
-              <Zap className="w-4 h-4" />
-              <span>🎯 60 MCQs ({scoreStats.attempted}/60)</span>
+              <Zap className="w-4 h-4 shrink-0" />
+              <span className="truncate">🎯 60 MCQ ({scoreStats.attempted}/60)</span>
             </button>
             <button
               onClick={() => setActiveTab('written')}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'written'
                   ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md shadow-amber-500/20'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
               }`}
             >
-              <PenTool className="w-4 h-4" />
-              <span>✍️ DU Written ({writtenDoneCount}/16)</span>
+              <PenTool className="w-4 h-4 shrink-0" />
+              <span className="truncate">✍️ Written ({writtenDoneCount}/16)</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('checklist')}
+              className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                activeTab === 'checklist'
+                  ? 'bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-md shadow-emerald-500/20'
+                  : 'text-emerald-300 hover:text-white hover:bg-slate-800/80'
+              }`}
+            >
+              <BookOpen className="w-4 h-4 shrink-0" />
+              <span className="truncate">⚡ শেষ রাতের চেকলিস্ট</span>
             </button>
           </div>
 
@@ -507,6 +692,7 @@ export const SureShotView: React.FC = () => {
         </div>
 
         {/* SUBJECT FILTER STRIP */}
+        {activeTab !== 'checklist' && (
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
           {SUBJECTS.map((subj) => {
             const isActive = subjectFilter === subj;
@@ -542,6 +728,7 @@ export const SureShotView: React.FC = () => {
             );
           })}
         </div>
+        )}
 
         {/* ==================== TAB 1: 60-MCQ WAR-ROOM RUNNER ==================== */}
         {activeTab === 'mcq' && (
@@ -978,6 +1165,146 @@ export const SureShotView: React.FC = () => {
                 );
               })}
             </div>
+          </div>
+        )}
+
+        {/* ==================== TAB 3: LAST-NIGHT SUPER-FORMULA & WRITTEN CHECKLIST ==================== */}
+        {activeTab === 'checklist' && (
+          <div className="space-y-5">
+            {/* Full Syllabus 2026-27 Alert Banner */}
+            <div className="rounded-3xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-emerald-950/40 border border-amber-400/40 p-5 space-y-2">
+              <div className="text-sm sm:text-base font-black text-amber-300 flex items-center gap-2">
+                <Crown className="w-4 h-4 fill-current" />
+                DU &apos;Ka&apos; Unit 2026–27 — শেষ রাতের সুপার-ফর্মুলা ও লিখিত চেকলিস্ট (Full Syllabus)
+              </div>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                ২১–২৫ সেশন শর্ট সিলেবাসে হওয়ায় যেসব অধ্যায় বাদ ছিল (উদ্ভিদ ২, ৩, ৫, ৬, ১০, ১২ এবং প্রাণী ৫, ৬, ৭, ৯, ১০; পদার্থ ও রসায়নের পূর্ণ অধ্যায়), এবার সেগুলো থেকেও প্রশ্ন আসবে। ৪টি DU Mastery PDF (2015–26) থেকে বাছাইকৃত সর্বাধিক রিপিটেড সূত্র ও ১৬টি লিখিত হটস্পট নিচে একসাথে দেওয়া হলো।
+              </p>
+            </div>
+
+            {/* Physics, Chemistry, Higher Math Master Formula Cards */}
+            {(['Physics', 'Chemistry', 'Higher Math'] as const).map((subj) => {
+              const meta = SUBJ_META[subj];
+              return (
+                <section
+                  key={subj}
+                  className="rounded-3xl bg-slate-900/95 border border-slate-800 p-4 sm:p-6 space-y-3"
+                >
+                  <h2 className="text-sm sm:text-base font-black text-amber-300 flex items-center gap-2">
+                    <span>{meta.icon}</span>
+                    <span>
+                      {subj} ({meta.bn}) — ৫-সেকেন্ড মাস্টার ফর্মুলা ★★★★★
+                    </span>
+                  </h2>
+                  <div className="grid gap-2.5">
+                    {LAST_NIGHT_FORMULAS[subj].map((row, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-2xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-1.5 text-xs sm:text-sm"
+                      >
+                        <div className="font-black text-amber-300">{row.chapter}</div>
+                        <div className="text-slate-100 leading-relaxed">
+                          <MathText text={row.formula} />
+                        </div>
+                        <div className="text-rose-300/95 text-xs flex items-start gap-1.5 pt-1">
+                          <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>
+                            <strong>Trap: </strong>
+                            <MathText text={row.trap} />
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+
+            {/* Biology 25/25 Finisher Numbers */}
+            <section className="rounded-3xl bg-slate-900/95 border border-rose-500/30 p-4 sm:p-6 space-y-3">
+              <h2 className="text-sm sm:text-base font-black text-rose-300 flex items-center gap-2">
+                <span>🧬</span>
+                <span>Biology — DU Bio Masterbook (P.18) ২৫/২৫ ফিনিশার নিশ্চিত সংখ্যা</span>
+              </h2>
+              <div className="grid sm:grid-cols-2 gap-2.5">
+                {BIO_FINISHER_NUMBERS.map((line, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 text-xs sm:text-sm text-slate-200 leading-relaxed flex items-start gap-2"
+                  >
+                    <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-black text-[10px] shrink-0 mt-0.5">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>
+                      <MathText text={line} />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 16 Written Sure-Shot Topics */}
+            <section className="rounded-3xl bg-slate-900/95 border border-amber-500/35 p-4 sm:p-6 space-y-3">
+              <h2 className="text-sm sm:text-base font-black text-amber-300 flex items-center gap-2">
+                <PenTool className="w-4 h-4" />
+                <span>✍️ ১৬টি নিশ্চিত লিখিত হটস্পট (৪ × ৪ = ৪০ নম্বর)</span>
+              </h2>
+              <div className="grid sm:grid-cols-2 gap-3">
+                {WRITTEN_SURE_SHOT_LIST.map((grp) => (
+                  <div
+                    key={grp.subject}
+                    className="rounded-2xl bg-slate-950/80 border border-slate-800 p-4 space-y-2"
+                  >
+                    <div className="text-xs sm:text-sm font-black text-emerald-300">
+                      {grp.icon} {grp.subject}
+                    </div>
+                    <ul className="space-y-1.5 text-xs text-slate-200 leading-relaxed">
+                      {grp.items.map((it, i) => (
+                        <li key={i} className="flex items-start gap-1.5">
+                          <span className="text-amber-400 font-black">{i + 1}.</span>
+                          <span>
+                            <MathText text={it} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Interactive 90-Minute Exam-Hall Checklist */}
+            <section className="rounded-3xl bg-gradient-to-br from-emerald-950/50 via-slate-900 to-slate-950 border border-emerald-500/35 p-4 sm:p-6 space-y-3">
+              <h2 className="text-sm sm:text-base font-black text-emerald-300 flex items-center gap-2">
+                <Clock className="w-4 h-4" />
+                <span>⏱️ পরীক্ষার হলের চূড়ান্ত চেকলিস্ট (৯০ মিনিট)</span>
+              </h2>
+              <div className="space-y-2">
+                {EXAM_HALL_RULES.map((rule, idx) => {
+                  const done = Boolean(checkedRules[idx]);
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() =>
+                        setCheckedRules((prev) => ({ ...prev, [idx]: !prev[idx] }))
+                      }
+                      className={`w-full text-left p-3.5 rounded-2xl border flex items-start gap-3 text-xs sm:text-sm transition-all cursor-pointer ${
+                        done
+                          ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-100'
+                          : 'bg-slate-950/70 border-slate-800 text-slate-200 hover:border-amber-400/40'
+                      }`}
+                    >
+                      <CheckCircle2
+                        className={`w-4 h-4 shrink-0 mt-0.5 ${
+                          done ? 'text-emerald-400' : 'text-slate-600'
+                        }`}
+                      />
+                      <span className={done ? 'line-through opacity-80' : ''}>{rule}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
           </div>
         )}
       </div>
