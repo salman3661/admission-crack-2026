@@ -130,6 +130,8 @@ export const SureShotView: React.FC = () => {
   const [answersBySet, setAnswersBySet] = useState<Record<string, Record<string, number>>>({});
   const [submittedBySet, setSubmittedBySet] = useState<Record<string, boolean>>({});
   const [examStartedBySet, setExamStartedBySet] = useState<Record<string, boolean>>({});
+  const [showAllAnswers, setShowAllAnswers] = useState<boolean>(false);
+  const [revealedMcqs, setRevealedMcqs] = useState<Record<string, boolean>>({});
   const [secondsLeftBySet, setSecondsLeftBySet] = useState<Record<string, number>>(() =>
     Object.fromEntries(DATA.sets.map((s) => [s.id, DATA.meta.mcq_duration_minutes * 60]))
   );
@@ -271,6 +273,8 @@ export const SureShotView: React.FC = () => {
     setAnswersBySet((prev) => ({ ...prev, [currentSet.id]: {} }));
     setSubmittedBySet((prev) => ({ ...prev, [currentSet.id]: false }));
     setExamStartedBySet((prev) => ({ ...prev, [currentSet.id]: false }));
+    setShowAllAnswers(false);
+    setRevealedMcqs({});
     setSecondsLeftBySet((prev) => ({
       ...prev,
       [currentSet.id]: DATA.meta.mcq_duration_minutes * 60,
@@ -282,6 +286,8 @@ export const SureShotView: React.FC = () => {
   const handleSwitchRunnerMode = (nextMode: 'practice' | 'exam') => {
     if (nextMode === runnerMode) return;
     setRunnerMode(nextMode);
+    setShowAllAnswers(false);
+    setRevealedMcqs({});
     setAnswersBySet((prev) => ({ ...prev, [currentSet.id]: {} }));
     setSubmittedBySet((prev) => ({ ...prev, [currentSet.id]: false }));
     setExamStartedBySet((prev) => ({ ...prev, [currentSet.id]: false }));
@@ -482,6 +488,20 @@ export const SureShotView: React.FC = () => {
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Retake Set {currentSet.index} (#{attemptCount + 1})</span>
               </button>
+
+              {runnerMode === 'practice' && (
+                <button
+                  onClick={() => setShowAllAnswers((prev) => !prev)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all border ${
+                    showAllAnswers
+                      ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-sm'
+                      : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/40'
+                  }`}
+                >
+                  {showAllAnswers ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  <span>{showAllAnswers ? 'সব উত্তর লুকাও' : '👁 সব উত্তর দেখো (Answer Sheet)'}</span>
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -638,8 +658,9 @@ export const SureShotView: React.FC = () => {
               {filteredMcqs.map((q) => {
                 const picked = answers[q.id];
                 const isAnswered = picked !== undefined;
+                const isPeeked = Boolean(revealedMcqs[q.id]);
                 const showFeedback =
-                  (runnerMode === 'practice' && isAnswered) ||
+                  (runnerMode === 'practice' && (isAnswered || showAllAnswers || isPeeked)) ||
                   (runnerMode === 'exam' && submitted);
                 const isCorrect = picked === q.ans;
                 const sMeta = SUBJ_META[q.subject];
@@ -670,7 +691,7 @@ export const SureShotView: React.FC = () => {
                             {sMeta.icon} {q.subject} • {q.topic}
                           </span>
                         </div>
-                        {showFeedback && (
+                        {showFeedback ? (
                           <span
                             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black ${
                               isCorrect
@@ -689,9 +710,22 @@ export const SureShotView: React.FC = () => {
                                 <XCircle className="w-3.5 h-3.5" /> ভুল (−0.25)
                               </>
                             ) : (
-                              'অনুত্তরিত (0.00)'
+                              <>
+                                <Eye className="w-3.5 h-3.5" /> উত্তর: ({OPT_LABELS[q.ans]})
+                              </>
                             )}
                           </span>
+                        ) : (
+                          runnerMode === 'practice' && (
+                            <button
+                              onClick={() =>
+                                setRevealedMcqs((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                              }
+                              className="px-2.5 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer transition-all"
+                            >
+                              <Eye className="w-3 h-3" /> উত্তর দেখো
+                            </button>
+                          )
                         )}
                       </div>
 
@@ -751,9 +785,18 @@ export const SureShotView: React.FC = () => {
                       })}
                     </div>
 
-                    {/* 3-PART EXAM BREAKDOWN (Trick + Solution + Trap) */}
+                    {/* 3-PART EXAM BREAKDOWN (Answer + Trick + Solution + Trap) */}
                     {showFeedback && (
                       <div className="pt-3 border-t border-slate-800 grid gap-2.5 text-xs sm:text-sm">
+                        <div className="rounded-2xl bg-emerald-500/15 border border-emerald-400/50 px-3.5 py-2.5 flex flex-wrap items-center gap-2">
+                          <span className="font-black text-emerald-300">
+                            ✅ সঠিক উত্তর: ({OPT_LABELS[q.ans]})
+                          </span>
+                          <span className="font-bold text-white">
+                            <MathText text={q.opts[q.ans]} />
+                          </span>
+                        </div>
+
                         <div className="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3.5">
                           <div className="font-black text-amber-300 flex items-center gap-1.5 mb-1">
                             <Zap className="w-4 h-4" /> ⚡ 5-Sec Option Trick
