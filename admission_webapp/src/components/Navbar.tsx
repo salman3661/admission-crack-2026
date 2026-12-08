@@ -225,10 +225,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/35'
                 : 'bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-800 dark:text-amber-300 border-amber-400/70 dark:border-amber-500/50 hover:from-amber-500/30 hover:to-yellow-500/30'
             }`}
-            title="👑 DU SURE-SHOT FINAL 5 (5 Sets × 60 MCQ + 16 Written · 100% Real PDF + Bank)"
+            title="👑 DU FINAL 1 MASTER SET (60 MCQ + 16 Written · New Mastery PDFs + All Real Banks)"
           >
             <Crown className="w-3.5 h-3.5 fill-current" />
-            <span>👑 SURE-SHOT 5</span>
+            <span>👑 FINAL SET</span>
           </button>
 
           <button
@@ -454,8 +454,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           {[
             {
               id: 'sure_shot' as AppMode,
-              label: '👑 SURE-SHOT 5',
-              count: 380,
+              label: '👑 FINAL SET',
+              count: 76,
               vip: true,
               activeCls: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 shadow-sm shadow-amber-500/30 ring-1 ring-amber-300',
             },

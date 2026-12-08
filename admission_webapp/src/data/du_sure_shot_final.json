@@ -1,8 +1,8 @@
 {
   "meta": {
-    "id": "du_sure_shot_final_5",
-    "title": "👑 DU SURE-SHOT FINAL 5 (100% REAL PDF + BANK)",
-    "subtitle": "ঢাবি 'ক' ইউনিট চূড়ান্ত ৫ সেট ওয়ার-রুম — ৩০০টি যাচাইকৃত MCQ + ৮০টি লিখিত (৫ × ৬০ MCQ + ৫ × ১৬ লিখিত)",
+    "id": "du_final_1_master_set",
+    "title": "👑 DU FINAL 1 MASTER SET (NEW MASTERY PDFs + ALL EXISTING BANKS)",
+    "subtitle": "ঢাবি 'ক' ইউনিট চূড়ান্ত মাস্টার সেট (৬০টি যাচাইকৃত MCQ + ১৬টি লিখিত) — নতুন Higher Math 1st & 2nd Paper Mastery PDF [DU 25-26], Physics, Chemistry, Biology Mastery PDF ও সব ভেরিফায়েড ব্যাংক (+ বোনাস সেট ২–৫)",
     "total_sets": 5,
     "total_mcqs": 300,
     "total_written": 80,
@@ -12,9 +12,10 @@
     "written_duration_minutes": 45,
     "negative_marking": 0.25,
     "sources": [
+      "NEW: DU A Unit Higher Math 1st Paper Mastery PDF (2014-15 to 2025-26)",
+      "NEW: DU A Unit Higher Math 2nd Paper Mastery PDF (2014-15 to 2025-26)",
       "DU A Unit Admission Mastery — Physics (NeoGen Academy, 2015-16 to 2025-26)",
       "DU A Unit Admission Mastery — Chemistry (NeoGen Academy, 2015-16 to 2025-26)",
-      "DU A Unit Admission Mastery — Higher Math (NeoGen Academy, 2015-16 to 2025-26)",
       "DU Biology Masterbook 2026-27 (Grind with Gourab)",
       "Verified Real Banks: varsity_bank.json, weekly_exams.json, paper_final_bank.json, medical_bank.json"
     ]
@@ -23,8 +24,8 @@
     {
       "id": "set_1",
       "index": 1,
-      "title": "SET 01 • ULTIMATE CORE",
-      "subtitle": "সর্বোচ্চ রিপিটেড ★★★★★ DU টাইপ + ফাইনাল প্রেডিকশন",
+      "title": "👑 FINAL 1 MASTER SET",
+      "subtitle": "NEW MASTERY PDFs [DU 25-26] + ALL REAL BANKS • 60 MCQ + 16 Written",
       "mcqs": [
         {
           "id": "ss_mcq_01",
@@ -627,304 +628,304 @@
           "trap": "পর্যায়ে বাম থেকে ডানে সাধারণত বাড়লেও অর্ধপূর্ণ অরবিটালের কারণে $N > O$ এবং পূর্ণ $2s^2$ এর কারণে $Be > B$ ব্যতিক্রমী হটস্পট।"
         },
         {
-          "id": "ss_mcq_31",
+          "id": "S1_M31",
           "num": 31,
-          "source_id": "du_rep_math_03",
-          "source_bank": "varsity_bank",
+          "source_id": "du_hm1_ch1_2526",
+          "source_bank": "higher_math_1st_mastery_pdf",
           "subject": "Higher Math",
-          "topic": "Differentiation",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 9 (Differentiation) • Type-04 ★★★★★ [DU 22-23]",
-          "q": "$\\lim_{x \\to 0} \\frac{e^{3x} - 1}{\\sin 2x}$ এর মান কত?",
+          "topic": "ম্যাট্রিক্স ও নির্ণায়ক",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 1 (Matrix & Determinant) • Type-02 ★★★★★ [DU 25-26]",
+          "q": "$A = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix}$ ম্যাট্রিক্সের ক্ষেত্রে $kA$ ম্যাট্রিক্সের নির্ণায়ক কোনটি, যেখানে $k$ একটি স্কেলার?",
           "opts": [
-            "$\\frac{3}{2}$",
-            "$\\frac{2}{3}$",
-            "$1$",
-            "$3$"
-          ],
-          "ans": 0,
-          "trick": "$\\lim_{x \\to 0} \\frac{e^{ax} - 1}{\\sin bx} = \\frac{a}{b}$ শর্টকাটে সরাসরি $x$-এর সহগদ্বয়ের অনুপাত $\\frac{3}{2}$।",
-          "solution": "ল'হসপিটাল রুল অনুসারে লব ও হরকে অন্তরীকরণ করে: $\\lim_{x \\to 0} \\frac{3e^{3x}}{2\\cos 2x} = \\frac{3e^0}{2\\cos 0} = \\frac{3(1)}{2(1)} = \\frac{3}{2}$।",
-          "trap": "সরাসরি $x = 0$ বসিয়ে $\\frac{0}{0}$ দেখে থমকে যাওয়া অথবা সহগের অনুপাত উল্টে $\\frac{2}{3}$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_32",
-          "num": 32,
-          "source_id": "w2_hig_q21",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Differentiation",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 9 (Differentiation) • Type-09 ★★★★★ [DU 21-22]",
-          "q": "$3\\sin\\theta + 4\\cos\\theta + 5$ রাশিটির সর্বোচ্চ ও সর্বনিম্ন মান যথাক্রমে কত?",
-          "opts": [
-            "$5$ ও $-5$",
-            "$10$ ও $0$",
-            "$12$ ও $-2$",
-            "$7$ ও $3$"
-          ],
-          "ans": 1,
-          "trick": "$A\\sin\\theta + B\\cos\\theta + C$-এর চরম মান $C \\pm \\sqrt{A^2+B^2} = 5 \\pm 5$, অর্থাৎ সর্বোচ্চ $10$ ও সর্বনিম্ন $0$।",
-          "solution": "সর্বোচ্চ মান $= 5 + \\sqrt{3^2 + 4^2} = 5 + 5 = 10$ এবং সর্বনিম্ন মান $= 5 - 5 = 0$।",
-          "trap": "ধ্রুবক $+5$ যোগ করতে ভুলে কেবল $3\\sin\\theta + 4\\cos\\theta$-এর চরম মান $5$ ও $-5$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_33",
-          "num": 33,
-          "source_id": "w8_mat_005",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Integration",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 10 (Integration) • Type-01 ★★★★★ [DU 22-23]",
-          "q": "মান নির্ণয় কর: $\\int \\frac{dx}{e^x + e^{-x}}$",
-          "opts": [
-            "$\\tan^{-1}(e^x) + c$",
-            "$\\ln|e^x + e^{-x}| + c$",
-            "$e^x - e^{-x} + c$",
-            "$\\cot^{-1}(e^x) + c$"
-          ],
-          "ans": 0,
-          "trick": "$\\frac{1}{e^x + e^{-x}} = \\frac{e^x}{(e^x)^2 + 1}$ হলো সরাসরি $\\tan^{-1}(e^x) + c$ এর আদর্শ ছাঁচ।",
-          "solution": "লব ও হরকে $e^x$ দ্বারা গুণ করে: $\\int \\frac{e^x}{e^{2x} + 1} dx = \\int \\frac{e^x}{(e^x)^2 + 1} dx$। ধরি $e^x = z \\implies e^x dx = dz$। সুতরাং $\\int \\frac{dz}{z^2 + 1} = \\tan^{-1}(z) + c = \\tan^{-1}(e^x) + c$। [প্রফেসর কেতাব উদ্দীন (১ম পত্র, অধ্যায় ১০.৩)]",
-          "trap": "হরের অন্তরজ লবে আছে মনে করে ভুলবশত $\\ln|e^x + e^{-x}| + c$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_34",
-          "num": 34,
-          "source_id": "w8_mat_009",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Integration",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 10 (Integration) • Type-05 ★★★★★ [DU 21-22]",
-          "q": "মান নির্ণয় কর: $\\int_0^1 x e^x dx$",
-          "opts": [
-            "$1$",
-            "$e - 1$",
-            "$e$",
-            "$e - 2$"
-          ],
-          "ans": 0,
-          "trick": "$\\int_0^1 x e^x dx = [e^x(x-1)]_0^1 = 0 - (-1) = 1$ (ডিরেক্ট মুখস্থ রেজাল্ট $= 1$)।",
-          "solution": "অংশায়ন সূত্র: $\\int x e^x dx = x e^x - \\int 1 \\cdot e^x dx = [x e^x - e^x]_0^1 = (1 \\cdot e - e) - (0 - 1) = 0 - (-1) = 1$। [প্রফেসর কেতাব উদ্দীন (১ম পত্র, অধ্যায় ১০.৬)]",
-          "trap": "নিম্নসীমা $x=0$ তে $e^0(0-1) = -1$ এর বদলে $0$ ধরে উত্তর $e-1$ বা $0$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_35",
-          "num": 35,
-          "source_id": "w8_mat_014",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Integration",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 10 (Integration) • Type-07 ★★★★★ [DU 20-21]",
-          "q": "$y^2 = 4x$ পরাবৃত্ত এবং $y = x$ সরলরেখা দ্বারা সীমাবদ্ধ অঞ্চলের ক্ষেত্রফল কত?",
-          "opts": [
-            "$\\frac{16}{3}$",
-            "$\\frac{8}{3}$",
-            "$\\frac{4}{3}$",
-            "$4$"
-          ],
-          "ans": 1,
-          "trick": "$y^2 = 4ax$ ও $y = mx$ এর ক্ষেত্রফল $= \\frac{8a^2}{3m^3}$; এখানে $a=1, m=1$ বসালেই ২ সেকেন্ডে $\\frac{8}{3}$!",
-          "solution": "শর্টকাট সূত্র: $y^2 = 4ax$ এবং $y = mx$ দ্বারা সীমাবদ্ধ ক্ষেত্রফল $= \\frac{8a^2}{3m^3}$। এখানে $4a = 4 \\implies a = 1$ এবং $m = 1$। অতএব ক্ষেত্রফল $= \\frac{8(1)^2}{3(1)^3} = \\frac{8}{3}$ বর্গ একক। [প্রফেসর কেতাব উদ্দীন (১ম পত্র, অধ্যায় ১০.৭)]",
-          "trap": "সূত্রে $\\frac{16a^2}{3m^3}$ (দুই পরাবৃত্তের সূত্র) বসিয়ে $\\frac{16}{3}$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_36",
-          "num": 36,
-          "source_id": "du_rep_math_01",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Straight Line",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 3 (Straight Line) • Type-04 ★★★★★ [DU 22-23]",
-          "q": "$(1, 2)$ বিন্দুগামী এবং $3x - 4y + 7 = 0$ রেখার সমান্তরাল সরলরেখার সমীকরণ কোনটি?",
-          "opts": [
-            "$3x - 4y + 5 = 0$",
-            "$3x - 4y - 5 = 0$",
-            "$4x + 3y - 10 = 0$",
-            "$3x + 4y - 11 = 0$"
-          ],
-          "ans": 0,
-          "trick": "সমান্তরাল রেখায় $3x - 4y$ অপরিবর্তিত রেখে $(1, 2)$ বসালে $3(1) - 4(2) = -5 \\implies 3x - 4y + 5 = 0$।",
-          "solution": "সমান্তরাল রেখার ৩ সেকেন্ড সোয়াপ রুল: $3x - 4y = 3(1) - 4(2) \\implies 3x - 4y = 3 - 8 = -5 \\implies 3x - 4y + 5 = 0$।",
-          "trap": "পক্ষান্তর করার সময় $-5$-কে বামপাশে এনে $+5$ না করে $3x - 4y - 5 = 0$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_37",
-          "num": 37,
-          "source_id": "w1_mat_q15",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Straight Line",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 3 (Straight Line) • Type-03 ★★★★★ [DU 21-22]",
-          "q": "$\\frac{x}{6} + \\frac{y}{5} = 1$ সরলরেখাটি অক্ষদ্বয়ের সাথে যে ত্রিভুজ গঠন করে তার ক্ষেত্রফল কত?",
-          "opts": [
-            "$30$",
-            "$15$",
-            "$60$",
-            "$7.5$"
-          ],
-          "ans": 1,
-          "trick": "ছেদক আকারের রেখার অক্ষদ্বয়ের খণ্ডিতাংশ $a = 6, b = 5$ হলে ত্রিভুজের ক্ষেত্রফল সরাসরি $\\frac{1}{2}|ab| = \\frac{1}{2}(30) = 15$।",
-          "solution": "ক্ষেত্রফল $= \\frac{1}{2} \\times 6 \\times 5 = 15$ বর্গ একক।",
-          "trap": "ত্রিভুজের ক্ষেত্রফলের সূত্রে $\\frac{1}{2}$ গুণ করতে ভুলে সরাসরি $6 \\times 5 = 30$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_38",
-          "num": 38,
-          "source_id": "w2_hig_q02",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Circle",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 4 (Circle) • Type-02 ★★★★★ [DU 19-20]",
-          "q": "$x^2 + y^2 - 6x - 8y + 9 = 0$ বৃত্তটি কোন অক্ষকে স্পর্শ করে এবং অপর অক্ষ হতে কী পরিমাণ অংশ খণ্ডন করে?",
-          "opts": [
-            "$x$-অক্ষকে স্পর্শ করে, $y$-অক্ষ হতে $2\\sqrt{7}$ একক",
-            "$y$-অক্ষকে স্পর্শ করে, $x$-অক্ষ হতে $4$ একক",
-            "উভয় অক্ষকে স্পর্শ করে",
-            "$x$-অক্ষকে স্পর্শ করে, $y$-অক্ষ হতে $8$ একক"
-          ],
-          "ans": 0,
-          "trick": "এখানে $g = -3, f = -4, c = 9$; যেহেতু $g^2 = c = 9$, বৃত্তটি $x$-অক্ষকে স্পর্শ করে এবং $y$-অক্ষের খণ্ডিতাংশ $2\\sqrt{f^2-c} = 2\\sqrt{7}$।",
-          "solution": "এখানে $g = -3, f = -4, c = 9$; যেহেতু $g^2 = 9 = c$, তাই $x$-অক্ষকে স্পর্শ করে এবং $y$-অক্ষের খণ্ডিতাংশ $= 2\\sqrt{f^2 - c} = 2\\sqrt{16 - 9} = 2\\sqrt{7}$।",
-          "trap": "$g^2 = c$ শর্তকে ভুলবশত $y$-অক্ষ স্পর্শ করার শর্ত ভেবে উল্টো অপশন দাগানো।"
-        },
-        {
-          "id": "ss_mcq_39",
-          "num": 39,
-          "source_id": "w2_hig_q01",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Circle",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 4 (Circle) • Type-01 ★★★★★ [DU 18-19]",
-          "q": "$2x^2 + 2y^2 - 8x + 12y - 6 = 0$ বৃত্তটির কেন্দ্র এবং ব্যাসার্ধ কত?",
-          "opts": [
-            "$(4, -6)$ এবং $\\sqrt{58}$",
-            "$(2, -3)$ এবং $4$",
-            "$(-2, 3)$ এবং $4$",
-            "$(2, -3)$ এবং $\\sqrt{7}$"
-          ],
-          "ans": 1,
-          "trick": "প্রথমে সমীকরণকে $2$ দিয়ে ভাগ করে $x, y$-এর সহগকে $-2$ দিয়ে ভাগ করলেই কেন্দ্র $(2, -3)$ এবং $r = \\sqrt{4+9+3} = 4$।",
-          "solution": "$2$ দ্বারা ভাগ করে পাই $x^2 + y^2 - 4x + 6y - 3 = 0 \\implies$ কেন্দ্র $(2, -3)$ এবং ব্যাসার্ধ $r = \\sqrt{4 + 9 - (-3)} = \\sqrt{16} = 4$।",
-          "trap": "$x^2, y^2$-এর সহগ $2$ দিয়ে ভাগ না করেই সরাসরি কেন্দ্র $(4, -6)$ বের করা।"
-        },
-        {
-          "id": "ss_mcq_40",
-          "num": 40,
-          "source_id": "w5_var_027",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Polynomials",
-          "ref": "Higher Math Mastery PDF • 2nd Ch. 4 (Polynomials) • Type-02 ★★★★★ [DU 23-24]",
-          "q": "$k$-এর মান কত হলে $(k-1)x^2 - (k+2)x + 4 = 0$ সমীকরণের মূল দুটি বাস্তব ও সমান হবে?",
-          "opts": [
-            "$2, 10$",
-            "$2, -10$",
-            "$-2, 10$",
-            "$1, 4$"
-          ],
-          "ans": 0,
-          "trick": "অপশন টেস্ট: $k = 2$ বসালে সমীকরণটি হয় $x^2 - 4x + 4 = (x-2)^2 = 0$ এবং $k = 10$ বসালে $9x^2 - 12x + 4 = (3x-2)^2 = 0$।",
-          "solution": "মূল দুটি সমান হওয়ার শর্ত নিশ্চয়ক $D = 0$। এখানে $b^2 - 4ac = 0 \\implies [-(k+2)]^2 - 4(k-1)(4) = 0 \\implies k^2 + 4k + 4 - 16k + 16 = 0 \\implies k^2 - 12k + 20 = 0 \\implies (k-2)(k-10) = 0 \\implies k = 2, 10$।",
-          "trap": "$k^2 - 12k + 20 = 0$ উৎপাদকে বিশ্লেষণের সময় চিহ্ন ভুল করে $2, -10$ বা $-2, 10$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_41",
-          "num": 41,
-          "source_id": "w5_var_036",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Polynomials",
-          "ref": "Higher Math Mastery PDF • 2nd Ch. 4 (Polynomials) • Type-02 ★★★★★ [DU 22-23]",
-          "q": "$x^3 - 6x^2 + 11x - 6 = 0$ ত্রিঘাত সমীকরণের মূল তিনটি সমান্তর প্রগমনে (A.P.) থাকলে মূলগুলো কী কী?",
-          "opts": [
-            "$1, 2, 3$",
-            "$0, 2, 4$",
-            "$-1, 2, 5$",
-            "$2, 3, 4$"
-          ],
-          "ans": 0,
-          "trick": "অপশন টেস্ট: মূলত্রয়ের যোগফল $6$ এবং গুণফলও $6$; অপশনগুলোর মধ্যে একমাত্র $1, 2, 3$-এর গুণফল $1 \\times 2 \\times 3 = 6$।",
-          "solution": "ত্রিঘাত সমীকরণের মূলত্রয়ের যোগফল $\\sum \\alpha = -(-6)/1 = 6$ এবং গুণফল $\\alpha\\beta\\gamma = -(-6)/1 = 6$। সমান্তর প্রগমনে থাকলে মধ্যমূল $\\beta = 6/3 = 2$। সুতরাং মূলগুলো $2-d, 2, 2+d$। গুণফল: $(2-d)(2)(2+d) = 6 \\implies 4 - d^2 = 3 \\implies d^2 = 1 \\implies d = 1$। অতএব মূল তিনটি $1, 2, 3$। মুখে মুখে অপশন টেস্ট করলেও ১+২+৩=৬ এবং ১x২x৩=৬ মিলে যায়!",
-          "trap": "কেবল যোগফল $6$ মিলিয়ে গুণফল ($6$) যাচাই না করে $0, 2, 4$ বা $-1, 2, 5$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_42",
-          "num": 42,
-          "source_id": "w2_hig_q20",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Trigonometry",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 7 (Compound Angles) • Type-04 ★★★★★ [DU 21-22]",
-          "q": "$\\frac{1 - \\tan^2(45^\\circ - A)}{1 + \\tan^2(45^\\circ - A)}$-এর মান কোনটি?",
-          "opts": [
-            "$\\cos 2A$",
-            "$\\sin 2A$",
-            "$\\tan 2A$",
-            "$-\\cos 2A$"
-          ],
-          "ans": 1,
-          "trick": "$\\frac{1-\\tan^2\\theta}{1+\\tan^2\\theta} = \\cos 2\\theta$ সূত্রে $\\theta = 45^\\circ - A$ বসালে $\\cos(90^\\circ - 2A) = \\sin 2A$।",
-          "solution": "আমরা জানি $\\frac{1 - \\tan^2\\theta}{1 + \\tan^2\\theta} = \\cos 2\\theta = \\cos(90^\\circ - 2A) = \\sin 2A$।",
-          "trap": "$\\cos 2\\theta$ সূত্র দেখে কোণ $2(45^\\circ - A)$ রূপান্তর না করেই সরাসরি $\\cos 2A$ দাগানো।"
-        },
-        {
-          "id": "ss_mcq_43",
-          "num": 43,
-          "source_id": "w2_hig_q18",
-          "source_bank": "varsity_bank",
-          "subject": "Higher Math",
-          "topic": "Trigonometry",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 7 (Compound Angles) • Type-02 ★★★★★ [DU 12-13]",
-          "q": "$\\sin^2 10^\\circ + \\sin^2 20^\\circ + \\sin^2 30^\\circ + \\dots + \\sin^2 80^\\circ + \\sin^2 90^\\circ$ ধারাটির মান কত?",
-          "opts": [
-            "$4$",
-            "$4.5$",
-            "$5$",
-            "$5.5$"
+            "$6k$",
+            "$3k^2$",
+            "$6k^3$",
+            "$5k^3$"
           ],
           "ans": 2,
-          "trick": "$10^\\circ$ থেকে $80^\\circ$ পর্যন্ত ৮টি পদ ৪টি পূরক জোড়া ($\\sin^2\\theta + \\cos^2\\theta = 1$) তৈরি করে $4$ দেয়, আর $\\sin^2 90^\\circ = 1$ মিলে মোট $5$।",
-          "solution": "$(\\sin^2 10^\\circ + \\sin^2 80^\\circ) + (\\sin^2 20^\\circ + \\sin^2 70^\\circ) + (\\sin^2 30^\\circ + \\sin^2 60^\\circ) + (\\sin^2 40^\\circ + \\sin^2 50^\\circ) + \\sin^2 90^\\circ = 1 + 1 + 1 + 1 + 1 = 5$।",
-          "trap": "মাঝখানের পদ বা $\\sin^2 90^\\circ = 1$ যোগ করতে ভুলে $4$ বা $4.5$ দাগানো।"
+          "trick": "$n$ ক্রমের বর্গ ম্যাট্রিক্সে $|kA| = k^n |A|$। এখানে $n = 3$ এবং কর্ণ ম্যাট্রিক্স $|A| = 1 \\times 2 \\times 3 = 6 \\implies |kA| = 6k^3$।",
+          "solution": "ধাপ ১: কর্ণ ম্যাট্রিক্সের নির্ণায়ক = প্রধান কর্ণের ভুক্তিগুলোর গুণফল $= 1 \\times 2 \\times 3 = 6$। ধাপ ২: $kA = \\begin{pmatrix} k & 0 & 0 \\\\ 0 & 2k & 0 \\\\ 0 & 0 & 3k \\end{pmatrix}$। ধাপ ৩: $|kA| = k \\cdot 2k \\cdot 3k = 6k^3$ (অথবা $|kA| = k^3|A| = 6k^3$)।",
+          "trap": "স্কেলার $k$ প্রতিটি সারি থেকে একবার করে বের হয়—তাই $3 \\times 3$ ম্যাট্রিক্সে $k^3$ হবে, ভুলেও $6k$ দাগানো যাবে না।"
         },
         {
-          "id": "ss_mcq_44",
+          "id": "S1_M32",
+          "num": 32,
+          "source_id": "du_hm1_ch3_2526",
+          "source_bank": "higher_math_1st_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "সরলরেখা",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 3 (Straight Line) • Type-02 ★★★★★ [DU 25-26]",
+          "q": "$(8, 5)$ এবং $(-4, -3)$ বিন্দুদ্বয়ের সংযোগ রেখার লম্ব দ্বিখণ্ডকটি $y$-অক্ষকে কোন বিন্দুতে ছেদ করে?",
+          "opts": [
+            "$(0, 4)$",
+            "$(0, 3)$",
+            "$(0, 2)$",
+            "$(0, -4)$"
+          ],
+          "ans": 0,
+          "trick": "মধ্যবিন্দু $(2, 1)$, ঢাল $m = \\frac{8}{12} = \\frac{2}{3} \\implies$ লম্ব ঢাল $-\\frac{3}{2}$। $y$-অক্ষে $x=0$ বসালে $y - 1 = -\\frac{3}{2}(0 - 2) = 3 \\implies y = 4$।",
+          "solution": "ধাপ ১: সংযোগ রেখার মধ্যবিন্দু $= \\left(\\frac{8-4}{2}, \\frac{5-3}{2}\\right) = (2, 1)$। ধাপ ২: সংযোগ রেখার ঢাল $m_1 = \\frac{5 - (-3)}{8 - (-4)} = \\frac{8}{12} = \\frac{2}{3}$। ধাপ ৩: লম্ব দ্বিখণ্ডকের ঢাল $m_2 = -\\frac{3}{2}$। সমীকরণ: $y - 1 = -\\frac{3}{2}(x - 2) \\implies 3x + 2y = 8$। ধাপ ৪: $y$-অক্ষের ছেদবিন্দুতে $x = 0 \\implies 2y = 8 \\implies y = 4$, অর্থাৎ $(0, 4)$।",
+          "trap": "লম্ব রেখার ঢাল উল্টে ঋণাত্মক ($-\\frac{3}{2}$) করতে ভুল হলে উত্তর ভুল আসবে।"
+        },
+        {
+          "id": "S1_M33",
+          "num": 33,
+          "source_id": "du_hm1_ch4_2526",
+          "source_bank": "higher_math_1st_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "বৃত্ত",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 4 (Circle) • Type-05 ★★★★★ [DU 25-26]",
+          "q": "$(4, -3)$ বিন্দু হতে $x^2 + y^2 - 8x - 6y + 9 = 0$ বৃত্তের উপরিস্থিত বিন্দুর সর্বনিম্ন দূরত্ব কত?",
+          "opts": [
+            "$1$",
+            "$3$",
+            "$4$",
+            "$2$"
+          ],
+          "ans": 3,
+          "trick": "কেন্দ্র $(4, 3)$, ব্যাসার্ধ $r = \\sqrt{16 + 9 - 9} = 4$। $(4, -3)$ থেকে কেন্দ্রের দূরত্ব $d = |3 - (-3)| = 6$। ন্যূনতম দূরত্ব $= d - r = 6 - 4 = 2$।",
+          "solution": "ধাপ ১: $x^2 + y^2 - 8x - 6y + 9 = 0$ বৃত্তের কেন্দ্র $C(4, 3)$ এবং ব্যাসার্ধ $r = \\sqrt{4^2 + 3^2 - 9} = \\sqrt{16} = 4$। ধাপ ২: $P(4, -3)$ থেকে $C(4, 3)$-এর দূরত্ব $d = \\sqrt{(4-4)^2 + (3+3)^2} = 6 > r$, অর্থাৎ বিন্দুটি বৃত্তের বাইরে। ধাপ ৩: বৃত্তের উপরিস্থিত বিন্দুর সর্বনিম্ন দূরত্ব $= d - r = 6 - 4 = 2$ একক।",
+          "trap": "সর্বোচ্চ দূরত্ব চাইলে $d + r = 10$ হতো, কিন্তু এখানে সর্বনিম্ন দূরত্ব $d - r = 2$ চেয়েছে।"
+        },
+        {
+          "id": "S1_M34",
+          "num": 34,
+          "source_id": "du_hm1_ch7_2526",
+          "source_bank": "higher_math_1st_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "ত্রিকোণমিতি",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 7 (Compound Angles) • Type-02 ★★★★★ [DU 25-26]",
+          "q": "$\\theta = \\sin^{-1}\\left(\\frac{3}{5}\\right)$ হলে, $\\frac{1 - \\tan^2\\theta}{1 + \\tan^2\\theta} = ?$",
+          "opts": [
+            "$\\frac{7}{25}$",
+            "$\\frac{7}{16}$",
+            "$\\frac{41}{25}$",
+            "$\\frac{41}{16}$"
+          ],
+          "ans": 0,
+          "trick": "$\\frac{1 - \\tan^2\\theta}{1 + \\tan^2\\theta} = \\cos 2\\theta = 1 - 2\\sin^2\\theta = 1 - 2\\left(\\frac{9}{25}\\right) = \\frac{7}{25}$।",
+          "solution": "ধাপ ১: দেওয়া আছে $\\sin\\theta = \\frac{3}{5}$। ধাপ ২: ত্রিকোণমিতিক অভেদ $\\frac{1 - \\tan^2\\theta}{1 + \\tan^2\\theta} = \\cos 2\\theta$। ধাপ ৩: $\\cos 2\\theta = 1 - 2\\sin^2\\theta = 1 - 2 \\times \\left(\\frac{3}{5}\\right)^2 = 1 - \\frac{18}{25} = \\frac{7}{25}$।",
+          "trap": "$\\tan\\theta = \\frac{3}{4}$ বের করে বসাতে গেলে সময় নষ্ট হয়—সরাসরি $\\cos 2\\theta = 1 - 2\\sin^2\\theta$ ব্যবহার করলে ৫ সেকেন্ডে উত্তর আসে।"
+        },
+        {
+          "id": "S1_M35",
+          "num": 35,
+          "source_id": "du_hm1_ch8_2526",
+          "source_bank": "higher_math_1st_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "ফাংশন ও লেখচিত্র",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 8 (Function) • Type-03 ★★★★★ [DU 25-26]",
+          "q": "যদি $f(x) = x^2 - 1$ এবং $g(x) = \\sqrt{x}$ হয়, তাহলে $(g \\circ f)(x)$-এর ডোমেন কোনটি?",
+          "opts": [
+            "$\\mathbb{R}$",
+            "$x \\ge 0$",
+            "$-1 < x < 1$",
+            "$x \\le -1 \\text{ or } x \\ge 1$"
+          ],
+          "ans": 3,
+          "trick": "$(g \\circ f)(x) = \\sqrt{x^2 - 1}$ বাস্তব হতে $x^2 - 1 \\ge 0 \\implies x \\le -1$ অথবা $x \\ge 1$।",
+          "solution": "ধাপ ১: সংযোজিত ফাংশন $(g \\circ f)(x) = g(f(x)) = g(x^2 - 1) = \\sqrt{x^2 - 1}$। ধাপ ২: বর্গমূল বাস্তব হওয়ার শর্ত: $x^2 - 1 \\ge 0 \\implies (x - 1)(x + 1) \\ge 0$। ধাপ ৩: অতএব $x \\le -1$ অথবা $x \\ge 1$।",
+          "trap": "$x^2 \\ge 1$ থেকে শুধু $x \\ge 1$ ভাবা যাবে না—ঋণাত্মক দিকে $x \\le -1$-ও সমানভাবে প্রযোজ্য।"
+        },
+        {
+          "id": "S1_M36",
+          "num": 36,
+          "source_id": "du_hm1_ch9_lim_2526",
+          "source_bank": "higher_math_1st_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "অন্তরীকরণ (সীমা)",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 9 (Differentiation) • Type-01 ★★★★★ [DU 25-26]",
+          "q": "$\\lim_{x \\to 0} \\frac{8^x - 2^x}{x}$-এর মান কত?",
+          "opts": [
+            "$\\ln 4$",
+            "$\\ln 16$",
+            "$\\ln 2$",
+            "$1$"
+          ],
+          "ans": 0,
+          "trick": "ডাইরেক্ট সূত্র: $\\lim_{x \\to 0} \\frac{a^x - b^x}{x} = \\ln\\left(\\frac{a}{b}\\right) = \\ln\\left(\\frac{8}{2}\\right) = \\ln 4$।",
+          "solution": "ধাপ ১: $x = 0$ বসালে $\\frac{1 - 1}{0} = \\frac{0}{0}$ অনির্ণেয় আকার। ধাপ ২: L\\'Hôpital-এর নিয়ম প্রয়োগ করে: $\\lim_{x \\to 0} \\frac{8^x \\ln 8 - 2^x \\ln 2}{1} = \\ln 8 - \\ln 2 = \\ln\\left(\\frac{8}{2}\\right) = \\ln 4$।",
+          "trap": "$\\ln 8 - \\ln 2 = \\ln(8 - 2) = \\ln 6$ করা যাবে না—লগের বিয়োগ মানে ভাগফল $\\ln(8/2) = \\ln 4$।"
+        },
+        {
+          "id": "S1_M37",
+          "num": 37,
+          "source_id": "du_hm1_ch9_imp_2526",
+          "source_bank": "higher_math_1st_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "অন্তরীকরণ (অব্যক্ত ফাংশন)",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 9 (Differentiation) • Type-06 ★★★★★ [DU 25-26]",
+          "q": "$5y^2 + \\sin y = x^2$ হলে, $\\frac{dy}{dx} = ?$",
+          "opts": [
+            "$\\frac{x}{5y + \\cos y}$",
+            "$\\frac{2x}{5y - \\cos y}$",
+            "$\\frac{2y}{5y - \\cos y}$",
+            "$\\frac{2x}{10y + \\cos y}$"
+          ],
+          "ans": 3,
+          "trick": "উভয় পক্ষ অন্তরীকরণ: $(10y + \\cos y)\\frac{dy}{dx} = 2x \\implies \\frac{dy}{dx} = \\frac{2x}{10y + \\cos y}$।",
+          "solution": "ধাপ ১: $5y^2 + \\sin y = x^2$ সমীকরণের উভয় পক্ষকে $x$-এর সাপেক্ষে অন্তরীকরণ করে পাই: $10y\\frac{dy}{dx} + \\cos y\\frac{dy}{dx} = 2x$। ধাপ ২: $\\frac{dy}{dx}$ কমন নিয়ে: $(10y + \\cos y)\\frac{dy}{dx} = 2x \\implies \\frac{dy}{dx} = \\frac{2x}{10y + \\cos y}$।",
+          "trap": "লবে $2x$ আর হরে $10y$ দেখে ২ দিয়ে ভাগ করলে $\\cos y$-এর নিচেও ২ চলে আসবে—তাই $(ক)$ ভুল, $(ঘ)$ সঠিক।"
+        },
+        {
+          "id": "S1_M38",
+          "num": 38,
+          "source_id": "du_hm1_ch10_area_2425",
+          "source_bank": "higher_math_1st_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "যোগজীকরণ (ক্ষেত্রফল)",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 10 (Integration) • Type-01 ★★★★★ [DU 24-25]",
+          "q": "$y = 2x - x^2$ এবং $x$-অক্ষ দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল কত?",
+          "opts": [
+            "$\\frac{4}{3}$ বর্গ একক",
+            "$\\frac{2}{3}$ বর্গ একক",
+            "$\\frac{8}{3}$ বর্গ একক",
+            "$1$ বর্গ একক"
+          ],
+          "ans": 0,
+          "trick": "শর্টকাট: $y = ax - x^2$ ও $x$-অক্ষের আবদ্ধ ক্ষেত্রফল $= \\frac{a^3}{6} = \\frac{2^3}{6} = \\frac{8}{6} = \\frac{4}{3}$।",
+          "solution": "ধাপ ১: $x$-অক্ষের সাথে ছেদবিন্দু: $2x - x^2 = 0 \\implies x(2 - x) = 0 \\implies x = 0, 2$। ধাপ ২: ক্ষেত্রফল $= \\int_0^2 (2x - x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_0^2 = 4 - \\frac{8}{3} = \\frac{4}{3}$ বর্গ একক।",
+          "trap": "সীমা $0$ থেকে $2$ বের না করে $1$ বসালে ভুল হবে; $\\frac{a^3}{6}$ শর্টকাট মনে রাখলে ৫ সেকেন্ডে নিশ্চিত উত্তর।"
+        },
+        {
+          "id": "S1_M39",
+          "num": 39,
+          "source_id": "du_hm1_ch10_int_2526",
+          "source_bank": "higher_math_1st_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "যোগজীকরণ (অনির্দিষ্ট যোগজ)",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 10 (Integration) • Type-04 ★★★★★ [DU 25-26]",
+          "q": "$\\int \\frac{dx}{x^2 + 6x + 25}$-এর মান কত?",
+          "opts": [
+            "$\\tan^{-1}\\left(\\frac{x+3}{4}\\right) + C$",
+            "$\\frac{1}{4}\\tan^{-1}\\left(\\frac{x+3}{4}\\right) + C$",
+            "$\\frac{1}{4}\\tan^{-1}\\left(\\frac{4}{x+3}\\right) + C$",
+            "$\\ln\\left(\\frac{x+3}{4}\\right) + C$"
+          ],
+          "ans": 1,
+          "trick": "বর্গ পূর্ণ: $x^2 + 6x + 25 = (x + 3)^2 + 4^2$। $\\int \\frac{dx}{u^2 + a^2} = \\frac{1}{a}\\tan^{-1}\\left(\\frac{u}{a}\\right) + C$ বসালেই $\\frac{1}{4}\\tan^{-1}\\left(\\frac{x+3}{4}\\right) + C$।",
+          "solution": "ধাপ ১: হরকে বর্গ পূর্ণ করে: $x^2 + 6x + 25 = (x^2 + 6x + 9) + 16 = (x + 3)^2 + 4^2$। ধাপ ২: আদর্শ সূত্র $\\int \\frac{dx}{(x+3)^2 + 4^2} = \\frac{1}{4}\\tan^{-1}\\left(\\frac{x+3}{4}\\right) + C$।",
+          "trap": "সামনের $\\frac{1}{a} = \\frac{1}{4}$ গুণকটি ভুলে গেলে $(ক)$ দাগানোর ফাঁদে পড়বে!"
+        },
+        {
+          "id": "S1_M40",
+          "num": 40,
+          "source_id": "du_hm2_ch4_2425",
+          "source_bank": "higher_math_2nd_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "বহুপদী ও সমীকরণ",
+          "ref": "Higher Math 2nd Paper Mastery PDF • Ch. 4 (Polynomials) • Type-01 ★★★★★ [DU 24-25]",
+          "q": "$x^2 + 3x - 4 = 0$ সমীকরণের মূলদ্বয় $a, b$ হলে, $\\frac{1}{a} + \\frac{1}{b} + ab$-এর মান কত?",
+          "opts": [
+            "$-\\frac{12}{5}$",
+            "$\\frac{13}{4}$",
+            "$\\frac{12}{5}$",
+            "$-\\frac{13}{4}$"
+          ],
+          "ans": 3,
+          "trick": "$a + b = -3, ab = -4$। $\\frac{a+b}{ab} + ab = \\frac{-3}{-4} - 4 = \\frac{3}{4} - 4 = -\\frac{13}{4}$।",
+          "solution": "ধাপ ১: $x^2 + 3x - 4 = 0$ সমীকরণের মূলদ্বয়ের যোগফল $a + b = -3$ এবং গুণফল $ab = -4$। ধাপ ২: $\\frac{1}{a} + \\frac{1}{b} + ab = \\frac{a + b}{ab} + ab = \\frac{-3}{-4} + (-4) = \\frac{3}{4} - 4 = \\frac{3 - 16}{4} = -\\frac{13}{4}$।",
+          "trap": "যোগফল $a + b = -\\frac{b}{a} = -3$-এর মাইনাস চিহ্ন বাদ দিলে উত্তর $+\\frac{13}{4}$ বা ভুল চিহ্ন আসবে।"
+        },
+        {
+          "id": "S1_M41",
+          "num": 41,
+          "source_id": "du_hm2_ch6_par_2526",
+          "source_bank": "higher_math_2nd_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "কণিক (পরাবৃত্ত)",
+          "ref": "Higher Math 2nd Paper Mastery PDF • Ch. 6 (Conics - Parabola) • Type-01 ★★★★★ [DU 25-26]",
+          "q": "$y^2 + 8x - 2y - 23 = 0$ পরাবৃত্তের নিয়ামক রেখার সমীকরণ কোনটি?",
+          "opts": [
+            "$x - 3 = 0$",
+            "$y - 3 = 0$",
+            "$x - 5 = 0$",
+            "$y - 5 = 0$"
+          ],
+          "ans": 2,
+          "trick": "$(y - 1)^2 = -8(x - 3) \\implies$ শীর্ষ $(3, 1)$, $a = 2$ (বামে খোলা)। নিয়ামক ডানে: $x = 3 + 2 \\implies x - 5 = 0$।",
+          "solution": "ধাপ ১: বর্গ পূর্ণ করে: $y^2 - 2y + 1 = -8x + 24 \\implies (y - 1)^2 = -8(x - 3)$। ধাপ ২: $(y - k)^2 = -4a(x - h)$-এর সাথে তুলনা করে শীর্ষ $(h, k) = (3, 1)$ এবং $4a = 8 \\implies a = 2$। ধাপ ৩: বামে খোলা পরাবৃত্তের নিয়ামক $x = h + a = 3 + 2 = 5 \\implies x - 5 = 0$।",
+          "trap": "$(y-1)^2 = -8(x-3)$ বামে খোলা বলে নিয়ামক $x = h + a$ হবে, $h - a$ নয়!"
+        },
+        {
+          "id": "S1_M42",
+          "num": 42,
+          "source_id": "du_hm2_ch6_ell_2425",
+          "source_bank": "higher_math_2nd_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "কণিক (উপবৃত্ত)",
+          "ref": "Higher Math 2nd Paper Mastery PDF • Ch. 6 (Conics - Ellipse) • Type-02 ★★★★★ [DU 24-25]",
+          "q": "$9x^2 + 25y^2 = 225$ কণিকের নিয়ামকদ্বয়ের মধ্যবর্তী দূরত্ব কত?",
+          "opts": [
+            "$\\frac{25}{2}$",
+            "$25$",
+            "$\\frac{15}{2}$",
+            "$5$"
+          ],
+          "ans": 0,
+          "trick": "$\\frac{x^2}{25} + \\frac{y^2}{9} = 1 \\implies a = 5, b = 3, e = \\frac{4}{5}$। নিয়ামকদ্বয়ের দূরত্ব $= \\frac{2a}{e} = \\frac{10}{4/5} = \\frac{25}{2}$।",
+          "solution": "ধাপ ১: $225$ দিয়ে ভাগ করে আদর্শ আকার: $\\frac{x^2}{25} + \\frac{y^2}{9} = 1$, যেখানে $a = 5, b = 3$। ধাপ ২: উৎকেন্দ্রিকতা $e = \\sqrt{1 - \\frac{b^2}{a^2}} = \\sqrt{1 - \\frac{9}{25}} = \\frac{4}{5}$। ধাপ ৩: নিয়ামকদ্বয়ের সমীকরণ $x = \\pm \\frac{a}{e} \\implies$ মধ্যবর্তী দূরত্ব $= \\frac{2a}{e} = \\frac{2 \\times 5}{4/5} = \\frac{50}{4} = \\frac{25}{2}$ একক।",
+          "trap": "একটি নিয়ামকের দূরত্ব $\\frac{a}{e} = \\frac{25}{4}$, কিন্তু দুটির মধ্যবর্তী দূরত্ব $\\frac{2a}{e} = \\frac{25}{2}$।"
+        },
+        {
+          "id": "S1_M43",
+          "num": 43,
+          "source_id": "du_hm2_ch8_2526",
+          "source_bank": "higher_math_2nd_mastery_pdf",
+          "subject": "Higher Math",
+          "topic": "স্থিতিবিদ্যা",
+          "ref": "Higher Math 2nd Paper Mastery PDF • Ch. 8 (Statics) • Type-01 ★★★★★ [DU 25-26]",
+          "q": "মূলবিন্দুগামী $P$ ও $Q$ দুইটি বলের লব্ধি $R$। যদি $P = Q = R$ হয়, তবে $P$ ও $Q$-এর মধ্যবর্তী কোণ কত হবে?",
+          "opts": [
+            "$60^\\circ$",
+            "$120^\\circ$",
+            "$90^\\circ$",
+            "$180^\\circ$"
+          ],
+          "ans": 1,
+          "trick": "সমান দুই বলের লব্ধি $R = 2P\\cos\\frac{\\alpha}{2}$। $R = P \\implies \\cos\\frac{\\alpha}{2} = \\frac{1}{2} \\implies \\frac{\\alpha}{2} = 60^\\circ \\implies \\alpha = 120^\\circ$।",
+          "solution": "ধাপ ১: সামান্তরিক সূত্র $R^2 = P^2 + Q^2 + 2PQ\\cos\\alpha$-এ $P = Q = R$ বসিয়ে: $P^2 = P^2 + P^2 + 2P^2\\cos\\alpha$। ধাপ ২: $2P^2\\cos\\alpha = -P^2 \\implies \\cos\\alpha = -\\frac{1}{2} \\implies \\alpha = 120^\\circ$।",
+          "trap": "$\\cos\\alpha = +\\frac{1}{2}$ ভেবে $60^\\circ$ দাগানো যাবে না—চিরায়ত DU ট্র্যাপ; সমান দুই বলের লব্ধি সমান হলে কোণ সর্বদা $120^\\circ$।"
+        },
+        {
+          "id": "S1_M44",
           "num": 44,
-          "source_id": "du_rep_math_04",
-          "source_bank": "varsity_bank",
+          "source_id": "du_hm2_ch9_2425",
+          "source_bank": "higher_math_2nd_mastery_pdf",
           "subject": "Higher Math",
-          "topic": "Conics",
-          "ref": "Higher Math Mastery PDF • 2nd Ch. 6 (Conics) • Type-02 ★★★★★ [DU 21-22]",
-          "q": "$y^2 = 12x$ পরাবৃত্তের উপকেন্দ্রিক লম্বের দৈর্ঘ্য ও উপকেন্দ্রের স্থানাঙ্ক যথাক্রমে কত?",
+          "topic": "সমতলে বস্তুকণার গতি",
+          "ref": "Higher Math 2nd Paper Mastery PDF • Ch. 9 (Motion in a Plane) • Type-02 ★★★★★ [DU 24-25]",
+          "q": "একটি ভবনের ছাদ হতে মুক্তভাবে পড়ন্ত বস্তু মাটিতে পড়তে $5$ সেকেন্ড সময় নেয়। ভবনের উচ্চতা কত?",
           "opts": [
-            "$12$ এবং $(3, 0)$",
-            "$12$ এবং $(0, 3)$",
-            "$6$ এবং $(3, 0)$",
-            "$3$ এবং $(12, 0)$"
+            "$245\\text{ m}$",
+            "$24.5\\text{ m}$",
+            "$122.5\\text{ m}$",
+            "$150.5\\text{ m}$"
           ],
-          "ans": 0,
-          "trick": "$y^2 = 12x$-এ $x$-এর সহগ $|4a| = 12$ হলো উপকেন্দ্রিক লম্ব এবং ৪ ভাগের ১ ভাগ $a = 3$ হলো উপকেন্দ্র $(3, 0)$।",
-          "solution": "$y^2 = 4ax$ এর সাথে তুলনা করে: $4a = 12 \\implies a = 3$। উপকেন্দ্রিক লম্বের দৈর্ঘ্য $= |4a| = 12$ এবং উপকেন্দ্র $(a, 0) = (3, 0)$।",
-          "trap": "$x^2 = 4ay$-এর সাথে গুলিয়ে উপকেন্দ্র $(3, 0)$-এর বদলে $(0, 3)$ দাগানো।"
+          "ans": 2,
+          "trick": "$h = \\frac{1}{2}gt^2 = 4.9 \\times 25 = 122.5\\text{ m}$ (হিসাব: $5 \\times 25 - 0.1 \\times 25 = 125 - 2.5 = 122.5$)।",
+          "solution": "ধাপ ১: মুক্তভাবে পড়ন্ত বস্তুর আদিবেগ $u = 0$, $g = 9.8\\text{ m/s}^2$, $t = 5\\text{ s}$। ধাপ ২: $h = \\frac{1}{2}gt^2 = \\frac{1}{2} \\times 9.8 \\times 5^2 = 4.9 \\times 25 = 122.5\\text{ m}$।",
+          "trap": "$\\frac{1}{2}$ বাদ দিয়ে $gt^2 = 245\\text{ m}$ দাগানো যাবে না—$(ক)$ ইচ্ছাকৃত ফাঁদ!"
         },
         {
-          "id": "ss_mcq_45",
+          "id": "S1_M45",
           "num": 45,
-          "source_id": "w3_hig_q03",
-          "source_bank": "varsity_bank",
+          "source_id": "du_hm2_ch10_2526",
+          "source_bank": "higher_math_2nd_mastery_pdf",
           "subject": "Higher Math",
-          "topic": "Conics",
-          "ref": "Higher Math Mastery PDF • 2nd Ch. 6 (Conics) • Type-03 ★★★★★ [DU 19-20]",
-          "q": "$\\frac{x^2}{25} + \\frac{y^2}{16} = 1$ উপবৃত্তের উৎকেন্দ্রিকতা কত?",
+          "topic": "সম্ভাবনা",
+          "ref": "Higher Math 2nd Paper Mastery PDF • Ch. 10 (Probability) • Type-01 ★★★★★ [DU 25-26]",
+          "q": "যদি $5$ জন বালক ও $4$ জন বালিকা দৌড় প্রতিযোগিতায় অংশগ্রহণ করে, তাহলে একজন বালকের ১ম ও একজন বালিকার ২য় হওয়ার সম্ভাবনা কত?",
           "opts": [
-            "$3/5$",
-            "$4/5$",
-            "$9/25$",
-            "$5/3$"
+            "$\\frac{5}{18}$",
+            "$\\frac{3}{4}$",
+            "$\\frac{1}{2}$",
+            "$\\frac{1}{4}$"
           ],
           "ans": 0,
-          "trick": "$a = 5, b = 4$ হলে $3\\text{-}4\\text{-}5$ পিথাগোরীয় ট্রিপলেট থেকে সরাসরি উৎকেন্দ্রিকতা $e = \\frac{\\sqrt{25-16}}{5} = \\frac{3}{5}$।",
-          "solution": "$e = \\sqrt{1 - 16/25} = 3/5$।",
-          "trap": "বর্গমূল করতে ভুলে $\\frac{9}{25}$ অথবা $\\frac{b}{a} = \\frac{4}{5}$ দাগানো।"
+          "trick": "১ম বালক $= \\frac{5}{9}$, বাকি ৮ জনে ২য় বালিকা $= \\frac{4}{8} = \\frac{1}{2}$। গুণফল $= \\frac{5}{9} \\times \\frac{1}{2} = \\frac{5}{18}$।",
+          "solution": "ধাপ ১: মোট প্রতিযোগী $= 5 + 4 = 9$ জন। ১ম স্থানে বালক হওয়ার সম্ভাবনা $P(B_1) = \\frac{5}{9}$। ধাপ ২: ১ম জন নির্বাচিত হওয়ার পর বাকি $8$ জনের মধ্যে $4$ জন বালিকা, তাই ২য় স্থানে বালিকা হওয়ার শর্তাধীন সম্ভাবনা $P(G_2|B_1) = \\frac{4}{8} = \\frac{1}{2}$। ধাপ ৩: নির্ণেয় সম্ভাবনা $= \\frac{5}{9} \\times \\frac{1}{2} = \\frac{5}{18}$।",
+          "trap": "২য় স্থানের জন্য হর $9$ ধরে $\\frac{5}{9} \\times \\frac{4}{9} = \\frac{20}{81}$ করা যাবে না—পুনঃস্থাপনবিহীন ঘটনায় হর ১ কমে $8$ হয়।"
         },
         {
           "id": "ss_mcq_46",
@@ -1333,56 +1334,56 @@
           "trap": "IUPAC নামকরণে ক্ষুদ্র অ্যালকাইল মূলককে অক্সিজেনের সাথে (-alkoxy) এবং বৃহৎ শিকলকে মূল অ্যালকেন হিসেবে লিখতে হবে।"
         },
         {
-          "id": "ss_wr_09",
+          "id": "S1_W09",
           "num": 9,
-          "source_bank": "paper_final_bank:pf_varsity_higher_math_1[2]",
+          "source_bank": "higher_math_1st_mastery_pdf",
           "subject": "Higher Math",
-          "topic": "Differentiation",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 9 (Differentiation) • Type-07 ★★★★★ [DU Written]",
+          "topic": "বৃত্ত (স্পর্শ ও ছেদাংশ)",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 4 (Circle) • Must Solve ★★★★★ [DU 25-26 Written]",
           "marks": 2.5,
-          "question": "যদি $(\\cos x)^y = (\\sin y)^x$ হয়, তবে $\\frac{dy}{dx}$ নির্ণয় কর।",
-          "model_answer": "উভয়পক্ষে স্বাভাবিক লগারিদম ($\\ln$) নিয়ে পাই: $\\ln[(\\cos x)^y] = \\ln[(\\sin y)^x] \\implies y\\ln(\\cos x) = x\\ln(\\sin y)$। এবার উভয়পক্ষে $x$-এর সাপেক্ষে অন্তরীকরণ করি: $\\frac{dy}{dx}\\ln(\\cos x) + y \\cdot \\frac{1}{\\cos x}(-\\sin x) = 1 \\cdot \\ln(\\sin y) + x \\cdot \\frac{1}{\\sin y}(\\cos y)\\frac{dy}{dx}$। $\\implies \\frac{dy}{dx}\\ln(\\cos x) - y\\tan x = \\ln(\\sin y) + x\\cot y \\frac{dy}{dx}$। $\\frac{dy}{dx}$ পদগুলো বামে এনে: $\\frac{dy}{dx}[\\ln(\\cos x) - x\\cot y] = \\ln(\\sin y) + y\\tan x$। অতএব, $\\frac{dy}{dx} = \\frac{\\ln(\\sin y) + y\\tan x}{\\ln(\\cos x) - x\\cot y}$।",
-          "rubric": "লগারিদম প্রয়োগ ও সরলীকরণ: ১.০ | গুণের সূত্রে উভয়পক্ষের সঠিক অন্তরীকরণ: ১.০ | $\\frac{dy}{dx}$ কমন নিয়ে সঠিক সমীকরণ: ১.০",
-          "trap": "উভয় পক্ষে $\\ln$ নিয়ে অন্তরীকরণের সময় $\\frac{dy}{dx}$ যুক্ত পদগুলো একপাশে এনে কমন নিতে হবে; চেইন রুল ও গুণের সূত্র সতর্কতার সাথে প্রয়োগ করো।"
+          "question": "একটি বৃত্তের সমীকরণ নির্ণয় কর যা $x$-অক্ষকে $(4, 0)$ বিন্দুতে স্পর্শ করে এবং যার দ্বারা $y$-অক্ষের ছেদাংশের পরিমাণ $4$ একক।",
+          "model_answer": "ধাপ ১: বৃত্তটি $x$-অক্ষকে $(4, 0)$ বিন্দুতে স্পর্শ করে বলে কেন্দ্র $(4, k)$ এবং ব্যাসার্ধ $|k|$। বৃত্তের সমীকরণ: $(x - 4)^2 + (y - k)^2 = k^2 \\implies x^2 + y^2 - 8x - 2ky + 16 = 0 \\dots (i)$।\nধাপ ২: এখানে $g = -4, f = -k, c = 16$। $y$-অক্ষের ছেদাংশ $= 2\\sqrt{f^2 - c} = 2\\sqrt{k^2 - 16}$।\nধাপ ৩: শর্তমতে, $2\\sqrt{k^2 - 16} = 4 \\implies \\sqrt{k^2 - 16} = 2 \\implies k^2 - 16 = 4 \\implies k^2 = 20 \\implies k = \\pm 2\\sqrt{5}$।\nধাপ ৪: $(i)$ নং সমীকরণে $k = \\pm 2\\sqrt{5}$ বসিয়ে নির্ণেয় বৃত্তের সমীকরণ: $x^2 + y^2 - 8x \\pm 4\\sqrt{5}y + 16 = 0$।",
+          "rubric": "কেন্দ্র (4, k) ও সমীকরণ গঠন (1.0) + y-অক্ষের ছেদাংশ 2√(k²-16)=4 থেকে k = ±2√5 (1.0) + দুটি বৃত্তের চূড়ান্ত সমীকরণ (0.5)",
+          "trap": "বর্গমূল নেওয়ার সময় শুধু $+2\\sqrt{5}$ লিখলে অর্ধেক মার্ক কাটা যাবে—কেন্দ্র $x$-অক্ষের উপরে বা নিচে উভয় দিকেই থাকতে পারে ($\\pm 2\\sqrt{5}$)।"
         },
         {
-          "id": "ss_wr_10",
+          "id": "S1_W10",
           "num": 10,
-          "source_bank": "paper_final_bank:pf_varsity_higher_math_2[0]",
+          "source_bank": "higher_math_1st_mastery_pdf",
           "subject": "Higher Math",
-          "topic": "Differentiation",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 9 (Differentiation) • Type-09 ★★★★★ [DU Written]",
+          "topic": "যোগজীকরণ (আবদ্ধ ক্ষেত্রফল)",
+          "ref": "Higher Math 1st Paper Mastery PDF • Ch. 10 (Integration) • Must Solve ★★★★★ [DU 25-26 Written]",
           "marks": 2.5,
-          "question": "দেখাও যে, $f(x) = \\frac{\\ln x}{x}$ ফাংশনটির গুরুমান $\\frac{1}{e}$। [যেখানে $x > 0$]",
-          "model_answer": "১ম অন্তরক: ভাগের সূত্রানুসারে $f'(x) = \\frac{x \\cdot \\frac{d}{dx}(\\ln x) - \\ln x \\cdot \\frac{d}{dx}(x)}{x^2} = \\frac{x \\cdot \\frac{1}{x} - \\ln x(1)}{x^2} = \\frac{1 - \\ln x}{x^2}$। চরম মানের জন্য $f'(x) = 0 \\implies \\frac{1 - \\ln x}{x^2} = 0 \\implies 1 - \\ln x = 0 \\implies \\ln x = 1 \\implies x = e$। ২য় অন্তরক: $f''(x) = \\frac{x^2(-\\frac{1}{x}) - (1 - \\ln x)(2x)}{x^4} = \\frac{-x - 2x(1 - \\ln x)}{x^4} = \\frac{-1 - 2(1 - \\ln x)}{x^3}$। $x = e$ বিন্দুতে $f''(e) = \\frac{-1 - 2(1 - 1)}{e^3} = -\\frac{1}{e^3} < 0$। সুতরাং $x = e$ বিন্দুতে ফাংশনটির গুরুমান বিদ্যমান এবং গুরুমান $f(e) = \\frac{\\ln e}{e} = \\frac{1}{e}$ [দেখানো হলো]।",
-          "rubric": "ভাগ নিয়মে ১ম অন্তরীকরণ ও $x=e$ নির্ণয়: ১.০ | ২য় অন্তরক পরীক্ষা ($f''(e) < 0$): ০.৭৫ | গুরুমান $\\frac{1}{e}$ প্রমাণ: ০.৭৫",
-          "trap": "শুধু $f'(x) = 0$ থেকে $x = e$ বের করে থামলে পূর্ণ নম্বর পাবে না—$f''(e) < 0$ দেখিয়ে গুরুমান প্রমাণ করা বাধ্যতামূলক।"
+          "question": "$x = y^2$ এবং $y = x - 2$ দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল নির্ণয় কর।",
+          "model_answer": "ধাপ ১ (ছেদবিন্দু): $x = y^2$ এবং $x = y + 2 \\implies y^2 - y - 2 = 0 \\implies (y - 2)(y + 1) = 0 \\implies y = -1, 2$। ছেদবিন্দু $(1, -1)$ ও $(4, 2)$।\nধাপ ২ (সমাকলন সেটআপ): $-1 \\le y \\le 2$ ব্যবধিতে রেখা $x = y + 2$ পরাবৃত্ত $x = y^2$-এর ডানে থাকে। তাই $y$-অক্ষ বরাবর ক্ষেত্রফল:\n$A = \\int_{-1}^{2} (y + 2 - y^2)\\,dy = \\left[\\frac{y^2}{2} + 2y - \\frac{y^3}{3}\\right]_{-1}^{2}$।\nধাপ ৩ (সীমা বসানো): $= \\left(\\frac{4}{2} + 4 - \\frac{8}{3}\\right) - \\left(\\frac{1}{2} - 2 + \\frac{1}{3}\\right) = \\left(6 - \\frac{8}{3}\\right) - \\left(-\\frac{7}{6}\\right) = \\frac{10}{3} + \\frac{7}{6} = \\frac{27}{6} = \\frac{9}{2}$ বর্গ একক।",
+          "rubric": "ছেদবিন্দু y = -1, 2 নির্ণয় (0.5) + সঠিক y-বরাবর যোগজ গঠন (1.0) + নির্ভুল মান 9/2 বর্গ একক (1.0)",
+          "trap": "$x$-অক্ষ বরাবর করলে $x=0$ থেকে $x=1$ এবং $x=1$ থেকে $x=4$ দুটি অংশে ভাগ করতে হয়—$y$-অক্ষ বরাবর (ডান $-$ বাম) করলে এক ধাপেই নির্ভুল উত্তর আসে।"
         },
         {
-          "id": "ss_wr_11",
+          "id": "S1_W11",
           "num": 11,
-          "source_bank": "paper_final_bank:pf_varsity_higher_math_2[2]",
+          "source_bank": "higher_math_2nd_mastery_pdf",
           "subject": "Higher Math",
-          "topic": "Circle",
-          "ref": "Higher Math Mastery PDF • 1st Ch. 4 (Circle) • Type-04 ★★★★★ [DU Written]",
+          "topic": "বহুপদী (মূল ও সহগ সম্পর্ক)",
+          "ref": "Higher Math 2nd Paper Mastery PDF • Ch. 4 (Polynomials) • Must Solve ★★★★★ [DU 25-26 Written]",
           "marks": 2.5,
-          "question": "$x^2 + y^2 - 2x - 3 = 0$ বৃত্তের যে সকল বিন্দুতে অঙ্কিত স্পর্শক $x$-অক্ষের সমান্তরাল, তাদের স্থানাঙ্ক নির্ণয় কর।",
-          "model_answer": "উভয়পক্ষে $x$-এর সাপেক্ষে অন্তরীকরণ করি: $2x + 2y\\frac{dy}{dx} - 2 - 0 = 0 \\implies 2y\\frac{dy}{dx} = 2 - 2x \\implies \\frac{dy}{dx} = \\frac{1 - x}{y}$। স্পর্শক $x$-অক্ষের সমান্তরাল হওয়ার শর্ত: $\\frac{dy}{dx} = 0 \\implies \\frac{1 - x}{y} = 0 \\implies 1 - x = 0 \\implies x = 1$। মূল সমীকরণে $x = 1$ বসিয়ে পাই: $(1)^2 + y^2 - 2(1) - 3 = 0 \\implies 1 + y^2 - 2 - 3 = 0 \\implies y^2 - 4 = 0 \\implies y^2 = 4 \\implies y = \\pm 2$। অতএব স্পর্শকদ্বয় $x$-অক্ষের সমান্তরাল হওয়ার বিন্দুসমূহ $(1, 2)$ এবং $(1, -2)$।",
-          "rubric": "বৃত্তের অন্তরীকরণ ও ঢাল $\\frac{dy}{dx}$: ১.০ | $\\frac{dy}{dx} = 0$ শর্ত হতে $x = 1$: ০.৫ | কোটি $y = \\pm 2$ ও বিন্দুদ্বয় নির্ণয়: ১.০",
-          "trap": "$x$-অক্ষের সমান্তরাল স্পর্শকের জন্য $\\frac{dy}{dx} = 0$; পাওয়া $x$-এর মান মূল বৃত্তের সমীকরণে বসিয়ে $y$-এর দুটি মানই ($\\pm$) বের করতে হবে।"
+          "question": "$27x^2 + 6x - (p + 2) = 0$ সমীকরণের একটি মূল অপরটির বর্গ হলে $p$-এর মান বের কর।",
+          "model_answer": "ধাপ ১: ধরি সমীকরণটির মূলদ্বয় $\\alpha$ ও $\\alpha^2$।\nধাপ ২ (মূলদ্বয়ের যোগফল): $\\alpha + \\alpha^2 = -\\frac{6}{27} = -\\frac{2}{9} \\implies 9\\alpha^2 + 9\\alpha + 2 = 0 \\implies (3\\alpha + 1)(3\\alpha + 2) = 0 \\implies \\alpha = -\\frac{1}{3}$ অথবা $\\alpha = -\\frac{2}{3}$।\nধাপ ৩ (মূলদ্বয়ের গুণফল): $\\alpha \\cdot \\alpha^2 = \\alpha^3 = -\\frac{p + 2}{27}$।\nধাপ ৪ ($p$-এর মান):\n• $\\alpha = -\\frac{1}{3}$ হলে: $-\\frac{1}{27} = -\\frac{p + 2}{27} \\implies p + 2 = 1 \\implies p = -1$।\n• $\\alpha = -\\frac{2}{3}$ হলে: $-\\frac{8}{27} = -\\frac{p + 2}{27} \\implies p + 2 = 8 \\implies p = 6$।\nঅতএব, $p = -1$ অথবা $6$।",
+          "rubric": "মূল α, α² ধরে যোগফল থেকে α = -1/3, -2/3 নির্ণয় (1.0) + গুণফল α³ = -(p+2)/27 স্থাপন (0.5) + p = -1 ও 6 দুটি মানই নির্ণয় (1.0)",
+          "trap": "ধ্রুবপদ $-(p+2)$-এর ঋণাত্মক চিহ্ন ভুলে গেলে এবং দুটি $\\alpha$-এর যেকোনো একটি বাদ দিলে পূর্ণ নম্বর পাওয়া যাবে না।"
         },
         {
-          "id": "ss_wr_12",
+          "id": "S1_W12",
           "num": 12,
-          "source_bank": "paper_final_bank:pf_varsity_higher_math_1[5]",
+          "source_bank": "higher_math_2nd_mastery_pdf",
           "subject": "Higher Math",
-          "topic": "Polynomials",
-          "ref": "Higher Math Mastery PDF • 2nd Ch. 4 (Polynomials) • Type-02 ★★★★★ [DU Written]",
+          "topic": "সমতলে বস্তুকণার গতি (প্রাস)",
+          "ref": "Higher Math 2nd Paper Mastery PDF • Ch. 9 (Motion in a Plane) • Must Solve ★★★★★ [DU 25-26 Written]",
           "marks": 2.5,
-          "question": "(ক) যদি $x^2 - px + q = 0$ সমীকরণের মূলদ্বয় $\\alpha, \\beta$ হয়, তবে $\\alpha^3 + \\beta^3$ এর মান $p, q$ এর মাধ্যমে প্রকাশ কর। (খ) $\\left(2x - \\frac{1}{4x^2}\\right)^{12}$ এর বিস্তৃতিতে $x$-বর্জিত পদের মান নির্ণয় কর।",
-          "model_answer": "(ক) মূলদ্বয়ের যোগফল $\\alpha + \\beta = p$, গুণফল $\\alpha\\beta = q$।\n$\\alpha^3 + \\beta^3 = (\\alpha + \\beta)^3 - 3\\alpha\\beta(\\alpha + \\beta) = p^3 - 3qp$।\n\n(খ) দ্বিপদী বিস্তৃতির সাধারণ পদ:\n$T_{r+1} = \\binom{12}{r} (2x)^{12-r} \\left(-\\frac{1}{4x^2}\\right)^r = \\binom{12}{r} 2^{12-r} (-1)^r 2^{-2r} x^{12 - 3r} = \\binom{12}{r} (-1)^r 2^{12 - 3r} x^{12 - 3r}$।\n$x$-বর্জিত পদের জন্য: $12 - 3r = 0 \\implies 3r = 12 \\implies r = 4$ (অর্থাৎ ৫ম পদ)।\nঅতএব $x$-বর্জিত পদ:\n$T_5 = \\binom{12}{4} (-1)^4 2^{12 - 12} = \\frac{12 \\times 11 \\times 10 \\times 9}{4 \\times 3 \\times 2 \\times 1} \\times 1 \\times 2^0 = 495 \\times 1 = 495$।",
-          "rubric": "বীজগাণিতিক মূলের ঘাত রূপান্তর ($\\alpha^3+\\beta^3 = p^3 - 3pq$): ১.০ | দ্বিপদী সাধারণ পদ থেকে $r=4$ নির্ণয়: ১.০ | সূচকীয় কাটাকাটি ও চূড়ান্ত মান ($495$): ০.৫",
-          "trap": "$\\alpha^3 + \\beta^3 = (\\alpha + \\beta)^3 - 3\\alpha\\beta(\\alpha + \\beta)$ সূত্রে $\\alpha+\\beta = p$ (ঋণাত্মক $-p$ নয়) বসাতে সতর্ক থাকো।"
+          "question": "একটি বস্তুকে ভূমি হতে $100\\text{ ft/s}$ বেগে এবং আনুভূমিকের সাথে $\\cos^{-1}\\left(\\frac{3}{5}\\right)$ কোণে শূন্যে নিক্ষেপ করা হলো। $2\\text{ s}$ পরে নিক্ষেপণ বিন্দু হতে বস্তুটির দূরত্ব নির্ণয় কর।",
+          "model_answer": "ধাপ ১: দেওয়া আছে $u = 100\\text{ ft/s}$, $g = 32\\text{ ft/s}^2$, $t = 2\\text{ s}$, এবং $\\cos\\alpha = \\frac{3}{5} \\implies \\sin\\alpha = \\sqrt{1 - \\frac{9}{25}} = \\frac{4}{5}$।\nধাপ ২ (অনুভূমিক দূরত্ব): $x = (u\\cos\\alpha)t = 100 \\times \\frac{3}{5} \\times 2 = 120\\text{ ft}$।\nধাপ ৩ (উল্লম্ব উচ্চতা): $y = (u\\sin\\alpha)t - \\frac{1}{2}gt^2 = 100 \\times \\frac{4}{5} \\times 2 - \\frac{1}{2} \\times 32 \\times 2^2 = 160 - 64 = 96\\text{ ft}$।\nধাপ ৪ (নিক্ষেপণ বিন্দু হতে দূরত্ব): $r = \\sqrt{x^2 + y^2} = \\sqrt{120^2 + 96^2} = 24\\sqrt{5^2 + 4^2} = 24\\sqrt{41}\\text{ ft} \\approx 153.7\\text{ ft}$।",
+          "rubric": "FPS এককে g = 32 ft/s² ও sin α = 4/5 নির্ণয় (0.5) + x = 120 ft ও y = 96 ft (1.0) + দূরত্ব √(x²+y²) = 24√41 ft (1.0)",
+          "trap": "বেগ $\\text{ft/s}$ (FPS) এককে দেওয়া—তাই $g = 32\\text{ ft/s}^2$ বসাতে হবে, ভুলেও $9.8\\text{ m/s}^2$ বসানো যাবে না! আর $\\sqrt{120^2+96^2}$ ক্যালকুলেটর ছাড়াই $24$ কমন নিয়ে $24\\sqrt{41}$ লেখা যায়।"
         },
         {
           "id": "ss_wr_13",

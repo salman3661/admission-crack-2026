@@ -288,9 +288,9 @@ function formatTimer(sec: number): string {
 
 export const SureShotView: React.FC = () => {
   useSEO({
-    title: "👑 DU Sure-Shot Final 5 (300 MCQ + 80 Written) | Admission Crack 2026",
+    title: "👑 DU FINAL 1 MASTER SET (60 MCQ + 16 Written) | Admission Crack 2026",
     description:
-      "১০০% রিয়েল ৪টি DU Mastery PDF ও ভেরিফায়েড ব্যাংক থেকে সংকলিত ৫টি পূর্ণাঙ্গ সেট — ৩০০টি ইউনিক MCQ + ৮০টি লিখিত, প্রতিটি প্রশ্নে 📚 Ref, ⚡ ৫-সেকেন্ড ট্রিক ও ⚠️ ট্র্যাপসহ।",
+      "নতুন Higher Math 1st & 2nd Paper Mastery PDF [DU 25-26], Physics, Chemistry, Biology Mastery PDF ও ভেরিফায়েড ব্যাংক থেকে সংকলিত চূড়ান্ত DU 'ক' ইউনিট মাস্টার সেট — ৬০টি ইউনিক MCQ + ১৬টি লিখিত, প্রতিটি প্রশ্নে 📚 Ref, ⚡ ৫-সেকেন্ড ট্রিক ও ⚠️ ট্র্যাপসহ।",
     path: '/sure-shot',
   });
 
@@ -486,7 +486,7 @@ export const SureShotView: React.FC = () => {
               <div className="inline-flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-[11px] font-black tracking-wide shadow-sm">
                   <Crown className="w-3.5 h-3.5 fill-current" />
-                  FLAGSHIP VIP WAR-ROOM • FINAL 5 SETS
+                  FLAGSHIP VIP • DU FINAL 1 MASTER SET
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -505,19 +505,19 @@ export const SureShotView: React.FC = () => {
             {/* Key Blueprint Stats */}
             <div className="grid grid-cols-3 gap-2 sm:gap-2.5 shrink-0">
               <div className="rounded-2xl bg-slate-900/90 border border-amber-500/25 px-3 py-2.5 text-center">
-                <div className="text-lg sm:text-xl font-black text-amber-300">300</div>
-                <div className="text-[10px] font-bold text-slate-400">5×60 MCQ</div>
+                <div className="text-lg sm:text-xl font-black text-amber-300">{currentSet.mcqs.length}</div>
+                <div className="text-[10px] font-bold text-slate-400">15×4 MCQ</div>
               </div>
               <div className="rounded-2xl bg-slate-900/90 border border-amber-500/25 px-3 py-2.5 text-center">
-                <div className="text-lg sm:text-xl font-black text-amber-300">80</div>
-                <div className="text-[10px] font-bold text-slate-400">5×16 Written</div>
+                <div className="text-lg sm:text-xl font-black text-amber-300">{currentSet.written.length}</div>
+                <div className="text-[10px] font-bold text-slate-400">4×4 Written</div>
               </div>
               <div className="rounded-2xl bg-slate-900/90 border border-amber-500/25 px-3 py-2.5 text-center">
                 <div className="text-lg sm:text-xl font-black text-emerald-400">
                   {bestScores[currentSet.id] !== undefined ? bestScores[currentSet.id] : '—'}
                 </div>
                 <div className="text-[10px] font-bold text-slate-400">
-                  Set {currentSet.index} Best
+                  {currentSet.index === 1 ? 'Master Best' : `Set ${currentSet.index} Best`}
                 </div>
               </div>
             </div>
@@ -526,6 +526,9 @@ export const SureShotView: React.FC = () => {
           {/* Verified Sources Pill Strip */}
           <div className="relative mt-4 pt-3.5 border-t border-amber-500/20 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
             <span className="font-bold text-amber-400/90">📚 Verified Sources:</span>
+            <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-200 font-bold">
+              NEW: Higher Math 1st &amp; 2nd Paper PDF (DU 25-26)
+            </span>
             <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
               Physics Mastery PDF (15-26)
             </span>
@@ -533,21 +536,19 @@ export const SureShotView: React.FC = () => {
               Chemistry Mastery PDF (15-26)
             </span>
             <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
-              Higher Math Mastery PDF (15-26)
-            </span>
-            <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
               DU Bio Masterbook (2026-27)
             </span>
             <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
-              Varsity + Weekly + Paper Final Banks
+              Varsity + Weekly + Paper Final + Medical Banks
             </span>
           </div>
         </section>
 
-        {/* 5-SET WAR-ROOM SELECTOR */}
+        {/* MASTER SET + BONUS SETS SELECTOR */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
           {DATA.sets.map((s) => {
             const isSelected = s.id === currentSet.id;
+            const isMaster = s.index === 1;
             const sAttempted = Object.keys(answersBySet[s.id] || {}).length;
             const sBest = bestScores[s.id];
             return (
@@ -560,16 +561,18 @@ export const SureShotView: React.FC = () => {
                 className={`text-left p-3 rounded-2xl border transition-all cursor-pointer active:scale-[0.98] ${
                   isSelected
                     ? 'bg-gradient-to-br from-amber-500/25 via-amber-500/15 to-yellow-500/10 border-amber-400 shadow-lg shadow-amber-500/15'
-                    : 'bg-slate-900/90 border-slate-800 hover:border-amber-500/40'
+                    : isMaster
+                      ? 'bg-amber-950/30 border-amber-500/40 hover:border-amber-400'
+                      : 'bg-slate-900/90 border-slate-800 hover:border-amber-500/40'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
                   <span
                     className={`text-xs font-black ${
-                      isSelected ? 'text-amber-300' : 'text-slate-200'
+                      isSelected ? 'text-amber-300' : isMaster ? 'text-amber-200' : 'text-slate-200'
                     }`}
                   >
-                    👑 SET 0{s.index}
+                    {isMaster ? '👑 MASTER SET' : `Bonus Set 0${s.index}`}
                   </span>
                   {sBest !== undefined && (
                     <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-black">
@@ -578,7 +581,7 @@ export const SureShotView: React.FC = () => {
                   )}
                 </div>
                 <div className="text-[10px] text-slate-400 mt-1 line-clamp-1">
-                  {s.title.replace(/^SET 0\d • /, '')}
+                  {isMaster ? 'NEW PDFs [DU 25-26] + Banks' : s.title.replace(/^SET 0\d • /, '')}
                 </div>
                 <div className="text-[10px] font-bold text-amber-400/80 mt-1">
                   {sAttempted}/60 MCQ • 16 Wr

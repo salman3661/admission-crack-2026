@@ -154,28 +154,28 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({ activeTrack, onNavigat
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-[11px] font-black">
                 <Crown className="w-3.5 h-3.5 fill-current" />
-                FLAGSHIP VIP • FINAL 4 DAYS
+                FLAGSHIP VIP • FINAL MASTER SET
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                100% Real PDF + Bank
+                NEW Higher Math [DU 25-26] + All PDFs & Banks
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-amber-300">
-              👑 DU SURE-SHOT FINAL 5 (300 MCQ + 80 Written)
+              👑 DU FINAL 1 MASTER SET (60 MCQ + 16 Written)
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              ৪টি DU Mastery PDF (Physics, Chemistry, Higher Math, Biology) ও ভেরিফায়েড ব্যাংক থেকে সংকলিত ৫টি পূর্ণাঙ্গ সেট (৫×৬০ MCQ + ৫×১৬ লিখিত, ০ ডুপ্লিকেট) — প্রতিটি প্রশ্নে 📚 Ref, ⚡ ৫-সেকেন্ড ট্রিক ও ⚠️ ট্র্যাপসহ।
+              নতুন Higher Math 1st &amp; 2nd Paper Mastery PDF [DU 25-26], Physics, Chemistry, Biology Mastery PDF ও ভেরিফায়েড ব্যাংক থেকে সংকলিত ১টি আল্ট্রা-কিউরেটেড চূড়ান্ত মাস্টার সেট (৬০ MCQ + ১৬ লিখিত, + বোনাস সেট ২–৫) — প্রতিটি প্রশ্নে 📚 Ref, ⚡ ৫-সেকেন্ড ট্রিক ও ⚠️ ট্র্যাপসহ।
             </p>
           </div>
 
           <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
             <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200/90">
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">5×60 MCQ</span>
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">5×16 Written</span>
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">60 MCQ</span>
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">16 Written</span>
             </div>
             <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg group-hover:translate-x-0.5 transition-transform">
-              War-Room শুরু করো <ArrowRight className="w-4 h-4" />
+              Master Set শুরু করো <ArrowRight className="w-4 h-4" />
             </span>
           </div>
         </div>
