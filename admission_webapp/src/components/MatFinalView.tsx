@@ -15,10 +15,12 @@ import {
   ClipboardCheck,
   Sparkles,
   Search,
+  Flame,
 } from 'lucide-react';
 import { MathText } from './MathText';
 import { useSEO } from '../lib/seo';
 import rawData from '../data/mat_final_master_2026.json';
+import rawMatrix from '../data/mat_tricky_matrix_358.json';
 
 interface MatFinalMCQ {
   id: string;
@@ -66,11 +68,40 @@ interface MatFinalData {
   segments: MatFinalSegment[];
 }
 
+interface TrickyFact {
+  id: string;
+  num: number;
+  section: string;
+  title: string;
+  detail: string;
+  subpoints: string[];
+}
+
+interface TrickySubject {
+  id: string;
+  title: string;
+  icon: string;
+  color: string;
+  count: number;
+  cov24: string;
+  cov25: string;
+  facts: TrickyFact[];
+}
+
+interface TrickyMatrixData {
+  version: string;
+  total_facts: number;
+  backtest_coverage: { mat_24_25: string; mat_25_26: string };
+  subjects: TrickySubject[];
+}
+
 const DATA = rawData as MatFinalData;
+const MATRIX = rawMatrix as TrickyMatrixData;
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 
 const READ_STORAGE_KEY = 'mat_final_2026_read_boosters_v1';
 const ANSWERS_STORAGE_KEY = 'mat_final_2026_answers_v1';
+const MATRIX_STORAGE_KEY = 'mat_final_2026_tricky_matrix_v1';
 
 const COLOR_STYLES: Record<
   string,
@@ -166,12 +197,23 @@ export const MatFinalView: React.FC = () => {
   });
 
   const [activeSegId, setActiveSegId] = useState<string>(DATA.segments[0]?.id || 'biology');
-  const [subTab, setSubTab] = useState<'mcqs' | 'boosters'>('mcqs');
+  const [subTab, setSubTab] = useState<'mcqs' | 'boosters' | 'matrix'>('mcqs');
+  const [matrixSubjId, setMatrixSubjId] = useState<string>(MATRIX.subjects[0]?.id || 'biology');
+  const [matrixQuery, setMatrixQuery] = useState<string>('');
   const [studyMode, setStudyMode] = useState<'practice' | 'exam'>('practice');
   const [showAllAnswers, setShowAllAnswers] = useState<boolean>(false);
   const [examSubmitted, setExamSubmitted] = useState<Record<string, boolean>>({});
   const [peeked, setPeeked] = useState<Record<string, boolean>>({});
   const [boosterQuery, setBoosterQuery] = useState<string>('');
+
+  const [memorizedFacts, setMemorizedFacts] = useState<Record<string, boolean>>(() => {
+    try {
+      const raw = localStorage.getItem(MATRIX_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
 
   const [answers, setAnswers] = useState<Record<string, number>>(() => {
     try {
@@ -206,6 +248,57 @@ export const MatFinalView: React.FC = () => {
       // ignore
     }
   }, [readBoosters]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(MATRIX_STORAGE_KEY, JSON.stringify(memorizedFacts));
+    } catch {
+      // ignore
+    }
+  }, [memorizedFacts]);
+
+  const activeMatrixSubj = useMemo(
+    () => MATRIX.subjects.find((s) => s.id === matrixSubjId) || MATRIX.subjects[0],
+    [matrixSubjId]
+  );
+
+  const totalMemorizedAll = useMemo(
+    () =>
+      MATRIX.subjects.reduce(
+        (acc, s) => acc + s.facts.filter((f) => memorizedFacts[f.id]).length,
+        0
+      ),
+    [memorizedFacts]
+  );
+
+  const memorizedInMatrixSubj = useMemo(
+    () => activeMatrixSubj.facts.filter((f) => memorizedFacts[f.id]).length,
+    [activeMatrixSubj, memorizedFacts]
+  );
+
+  const filteredMatrixFacts = useMemo(() => {
+    const q = matrixQuery.trim().toLowerCase();
+    if (!q) return activeMatrixSubj.facts;
+    return activeMatrixSubj.facts.filter(
+      (f) =>
+        f.title.toLowerCase().includes(q) ||
+        f.detail.toLowerCase().includes(q) ||
+        f.section.toLowerCase().includes(q) ||
+        f.subpoints.some((sp) => sp.toLowerCase().includes(q))
+    );
+  }, [activeMatrixSubj, matrixQuery]);
+
+  const toggleMatrixFact = (id: string) => {
+    setMemorizedFacts((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleResetMatrixSubj = () => {
+    setMemorizedFacts((prev) => {
+      const next = { ...prev };
+      for (const f of activeMatrixSubj.facts) delete next[f.id];
+      return next;
+    });
+  };
 
   const activeSeg = useMemo(
     () => DATA.segments.find((s) => s.id === activeSegId) || DATA.segments[0],
@@ -372,12 +465,12 @@ export const MatFinalView: React.FC = () => {
         })}
       </div>
 
-      {/* 3. SUB-TABS (MCQs vs Rapid-Fire Boosters / Principles) */}
+      {/* 3. SUB-TABS (MCQs vs Rapid-Fire Boosters vs Top-85% Tricky Matrix 358) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-xs">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setSubTab('mcqs')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
               subTab === 'mcqs'
                 ? segColor.pillActive + ' shadow-sm'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -389,7 +482,7 @@ export const MatFinalView: React.FC = () => {
 
           <button
             onClick={() => setSubTab('boosters')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
               subTab === 'boosters'
                 ? segColor.pillActive + ' shadow-sm'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -399,8 +492,25 @@ export const MatFinalView: React.FC = () => {
             <span>
               {activeSeg.is_principles
                 ? `Core Principles (${activeSeg.booster_count})`
-                : `⚡ Rapid-Fire Boosters (${activeSeg.booster_count})`}
+                : `⚡ Boosters (${activeSeg.booster_count})`}
             </span>
+          </button>
+
+          <button
+            onClick={() => {
+              setSubTab('matrix');
+              if (MATRIX.subjects.some((s) => s.id === activeSeg.id)) {
+                setMatrixSubjId(activeSeg.id);
+              }
+            }}
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+              subTab === 'matrix'
+                ? 'bg-gradient-to-r from-orange-600 to-rose-600 text-white shadow-sm'
+                : 'bg-orange-500/10 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border border-orange-400/40 hover:bg-orange-500/20'
+            }`}
+          >
+            <Flame className="w-4 h-4" />
+            <span>🔥 Top-85% Tricky Matrix ({MATRIX.total_facts})</span>
           </button>
         </div>
 
@@ -453,7 +563,7 @@ export const MatFinalView: React.FC = () => {
               <span>Retake</span>
             </button>
           </div>
-        ) : (
+        ) : subTab === 'boosters' ? (
           <div className="flex items-center gap-2 text-xs font-bold">
             <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
               ✅ Read: {readCountInSeg}/{activeSeg.booster_count}
@@ -464,6 +574,20 @@ export const MatFinalView: React.FC = () => {
                 className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 cursor-pointer"
               >
                 Reset
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 text-xs font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-700 dark:text-orange-300">
+              🔥 Memorized: {totalMemorizedAll}/{MATRIX.total_facts}
+            </span>
+            {memorizedInMatrixSubj > 0 && (
+              <button
+                onClick={handleResetMatrixSubj}
+                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 cursor-pointer"
+              >
+                Reset {activeMatrixSubj.title}
               </button>
             )}
           </div>
@@ -781,6 +905,184 @@ export const MatFinalView: React.FC = () => {
                       }`}
                       title={isRead ? 'পড়া হয়েছে (আনমার্ক করুন)' : 'Mark Read'}
                       aria-label="Toggle Read"
+                    >
+                      <Check className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 6. TOP-85% TRICKY MATRIX (358 FACTS) TAB CONTENT */}
+      {subTab === 'matrix' && (
+        <div className="space-y-4">
+          {/* Subject Filter Pills + Backtest Coverage Badge + Search */}
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-orange-200/80 dark:border-orange-900/50 p-4 space-y-3 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <Flame className="w-4 h-4 text-orange-500" />
+                  <span>Top-85% Tricky Fact Matrix ({MATRIX.total_facts} Facts · 0 Trivial)</span>
+                </h2>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  Backtested real coverage: <strong className="text-emerald-600 dark:text-emerald-400">MAT 24-25 = {MATRIX.backtest_coverage.mat_24_25}</strong> ·{' '}
+                  <strong className="text-emerald-600 dark:text-emerald-400">MAT 25-26 = {MATRIX.backtest_coverage.mat_25_26}</strong> (3-Day Memorization Drill)
+                </p>
+              </div>
+              <div className="relative sm:w-64">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={matrixQuery}
+                  onChange={(e) => setMatrixQuery(e.target.value)}
+                  placeholder="টপিক, সংখ্যা বা সূত্র খুঁজুন..."
+                  className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                />
+              </div>
+            </div>
+
+            {/* 4 Subject Switcher Pills */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {MATRIX.subjects.map((ms) => {
+                const isAct = ms.id === activeMatrixSubj.id;
+                const st = COLOR_STYLES[ms.color] || COLOR_STYLES.emerald;
+                const memCnt = ms.facts.filter((f) => memorizedFacts[f.id]).length;
+                return (
+                  <button
+                    key={ms.id}
+                    onClick={() => {
+                      setMatrixSubjId(ms.id);
+                      setMatrixQuery('');
+                    }}
+                    className={`text-left px-3 py-2.5 rounded-xl border transition-all cursor-pointer active:scale-[0.98] ${
+                      isAct ? st.cardActive : st.cardIdle
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-sm font-black">
+                        {ms.icon} {ms.title}
+                      </span>
+                      <span
+                        className={`text-[10px] font-black px-1.5 py-0.5 rounded-md ${
+                          isAct ? 'bg-white/20 text-white' : st.badge
+                        }`}
+                      >
+                        {ms.count}
+                      </span>
+                    </div>
+                    <div
+                      className={`text-[10px] font-semibold mt-1 flex items-center justify-between ${
+                        isAct ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
+                      <span>
+                        Done: {memCnt}/{ms.count}
+                      </span>
+                      <span>24-25: {ms.cov24}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Subject Memorization Progress Bar */}
+            <div className="space-y-1">
+              <div className="flex justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span>
+                  {activeMatrixSubj.icon} {activeMatrixSubj.title} Memorized: {memorizedInMatrixSubj}/{activeMatrixSubj.count}
+                </span>
+                <span>
+                  {activeMatrixSubj.count
+                    ? Math.round((memorizedInMatrixSubj / activeMatrixSubj.count) * 100)
+                    : 0}
+                  %
+                </span>
+              </div>
+              <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-orange-500 to-rose-500 transition-all duration-300"
+                  style={{
+                    width: `${
+                      activeMatrixSubj.count
+                        ? Math.round((memorizedInMatrixSubj / activeMatrixSubj.count) * 100)
+                        : 0
+                    }%`,
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Tricky Fact Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {filteredMatrixFacts.map((f) => {
+              const isMem = Boolean(memorizedFacts[f.id]);
+              const mStyle = COLOR_STYLES[activeMatrixSubj.color] || COLOR_STYLES.emerald;
+              return (
+                <div
+                  key={f.id}
+                  onClick={() => toggleMatrixFact(f.id)}
+                  className={`rounded-2xl border p-4 transition-all cursor-pointer select-none ${
+                    isMem
+                      ? 'bg-emerald-50/75 dark:bg-emerald-950/30 border-emerald-400/75 dark:border-emerald-700/70'
+                      : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 hover:border-orange-300 dark:hover:border-orange-700'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <span
+                        className={`shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black ${
+                          isMem ? 'bg-emerald-600 text-white' : mStyle.badge
+                        }`}
+                      >
+                        {f.num}
+                      </span>
+                      <div className="min-w-0 space-y-1">
+                        {f.section && (
+                          <div className="text-[10px] font-black text-slate-400 leading-tight">
+                            {f.section}
+                          </div>
+                        )}
+                        <div className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug">
+                          <RichMathText text={f.title} />
+                        </div>
+                        {f.detail && (
+                          <div className="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                            <RichMathText text={f.detail} />
+                          </div>
+                        )}
+                        {f.subpoints && f.subpoints.length > 0 && (
+                          <ul className="mt-1.5 space-y-1 pl-1">
+                            {f.subpoints.map((sp, spIdx) => (
+                              <li
+                                key={spIdx}
+                                className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed flex items-start gap-1.5"
+                              >
+                                <span className="text-orange-500 font-black">•</span>
+                                <RichMathText text={sp} />
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleMatrixFact(f.id);
+                      }}
+                      className={`shrink-0 w-7 h-7 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                        isMem
+                          ? 'bg-emerald-600 border-emerald-600 text-white'
+                          : 'bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-400 hover:border-emerald-500'
+                      }`}
+                      title={isMem ? 'মুখস্থ হয়েছে (আনমার্ক করুন)' : 'Mark Memorized'}
+                      aria-label="Mark Memorized"
                     >
                       <Check className="w-3.5 h-3.5" />
                     </button>
