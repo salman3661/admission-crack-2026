@@ -70,9 +70,11 @@ const BookmarksView = lazy(() => import('./components/BookmarksView').then((m) =
 const AccountCornerView = lazy(() => import('./components/AccountCornerView').then((m) => ({ default: m.AccountCornerView })));
 const DoOrDieView = lazy(() => import('./components/DoOrDieView').then((m) => ({ default: m.DoOrDieView })));
 const SureShotView = lazy(() => import('./components/SureShotView').then((m) => ({ default: m.SureShotView })));
+const MatFinalView = lazy(() => import('./components/MatFinalView').then((m) => ({ default: m.MatFinalView })));
 const NotFoundView = lazy(() => import('./components/NotFoundView').then((m) => ({ default: m.NotFoundView })));
 
 const MODE_TO_PATH: Record<AppMode, string> = {
+  mat_final: '/mat-final',
   sure_shot: '/sure-shot',
   decks: '/',
   do_or_die: '/do-or-die',
@@ -97,6 +99,7 @@ function normalizePath(rawPath: string): string {
 
 function pathToMode(path: string): AppMode {
   const p = normalizePath(path);
+  if (p === '/mat-final' || p === '/mat_final') return 'mat_final';
   if (p === '/sure-shot' || p === '/sure_shot') return 'sure_shot';
   if (p === '/') return 'decks';
   if (p === '/do-or-die' || p === '/do_or_die') return 'do_or_die';
@@ -117,6 +120,8 @@ function pathToMode(path: string): AppMode {
 
 const KNOWN_PATHS = new Set([
   '/',
+  '/mat-final',
+  '/mat_final',
   '/sure-shot',
   '/sure_shot',
   '/do-or-die',
@@ -340,6 +345,9 @@ export function App() {
     switch (currentPath) {
       case '/':
         return <HomeHubView activeTrack={activeTrack} onNavigate={navigate} />;
+      case '/mat-final':
+      case '/mat_final':
+        return <MatFinalView />;
       case '/sure-shot':
       case '/sure_shot':
         return <SureShotView />;

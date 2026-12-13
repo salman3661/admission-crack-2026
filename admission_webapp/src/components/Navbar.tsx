@@ -13,6 +13,7 @@ import {
   Bookmark as BookmarkIcon,
   User,
   RefreshCw,
+  Stethoscope,
 } from 'lucide-react';
 import {
   BANK_INDEX,
@@ -217,6 +218,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="sm:hidden text-[11px]">মেডি</span>
             </button>
           </div>
+
+          <button
+            onClick={() => (onNavigate ? onNavigate('/mat-final') : onSelectMode('mat_final'))}
+            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
+              currentMode === 'mat_final'
+                ? 'bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-500/35'
+                : 'bg-gradient-to-r from-emerald-500/20 to-teal-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-400/70 dark:border-emerald-500/50 hover:from-emerald-500/30 hover:to-teal-500/30'
+            }`}
+            title="🩺 MAT 2026-27 FINAL MASTER PACK (120 MCQ + 170 Boosters · Double-Blind Backtested)"
+          >
+            <Stethoscope className="w-3.5 h-3.5" />
+            <span>🩺 MAT FINAL</span>
+          </button>
 
           <button
             onClick={() => (onNavigate ? onNavigate('/sure-shot') : onSelectMode('sure_shot'))}
@@ -452,6 +466,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="bg-slate-50/90 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800/80">
         <div className="max-w-6xl mx-auto px-2.5 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {[
+            {
+              id: 'mat_final' as AppMode,
+              label: '🩺 MAT FINAL',
+              count: 120,
+              vip: true,
+              activeCls: 'bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 text-slate-950 shadow-sm shadow-emerald-500/35 ring-1 ring-emerald-300',
+            },
             {
               id: 'sure_shot' as AppMode,
               label: '👑 FINAL SET',

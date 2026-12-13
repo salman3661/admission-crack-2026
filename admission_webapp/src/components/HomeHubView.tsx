@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Stethoscope,
   Crown,
   ShieldCheck,
   Target,
@@ -143,6 +144,44 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({ activeTrack, onNavigat
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+      {/* #1 TOP HERO LAUNCH CARD: MAT 2026-27 FINAL MASTER PACK */}
+      <button
+        onClick={() => onNavigate('/mat-final')}
+        className="w-full text-left relative overflow-hidden rounded-3xl border-2 border-emerald-400/80 bg-gradient-to-br from-slate-950 via-emerald-950/90 to-teal-950 text-white p-5 sm:p-7 shadow-2xl shadow-emerald-950/30 hover:scale-[1.005] active:scale-[0.995] transition-all cursor-pointer group"
+      >
+        <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none" />
+        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 text-[11px] font-black">
+                <Stethoscope className="w-3.5 h-3.5" />
+                #1 FLAGSHIP VIP · MAT 2026-27
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-emerald-200 border border-emerald-400/35 text-[11px] font-bold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Double-Blind Backtested
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-emerald-300">
+              🩺 MAT 2026-27 FINAL MASTER PACK • 120 MCQ + 170 Boosters
+            </h2>
+            <p className="text-xs sm:text-sm text-emerald-100/90 max-w-2xl leading-relaxed">
+              Bio 30 · Chem 25 · Phy 20 · Eng 15 · ২০২৬ হালনাগাদ GK 10 · মানবিক দক্ষতা 20 — প্রতিটি MCQ-তে 📚 Ref, 🔍 ৪-অপশন সিবলিং বিশ্লেষণ, ⚡ ট্র্যাপ এবং ১৭০টি র‍্যাপিড-ফায়ার বোল্ড-ফ্যাক্ট বুস্টার।
+            </p>
+          </div>
+
+          <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-200/90">
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-emerald-400/35">120 MCQ</span>
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-emerald-400/35">170 Boosters</span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg group-hover:translate-x-0.5 transition-transform">
+              MAT Final শুরু করো <ArrowRight className="w-4 h-4" />
+            </span>
+          </div>
+        </div>
+      </button>
+
       {/* FLAGSHIP VIP LAUNCH CARD: DU FINAL 1 MASTER SET */}
       <button
         onClick={() => onNavigate('/sure-shot')}
