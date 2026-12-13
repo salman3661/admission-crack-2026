@@ -71,10 +71,12 @@ const AccountCornerView = lazy(() => import('./components/AccountCornerView').th
 const DoOrDieView = lazy(() => import('./components/DoOrDieView').then((m) => ({ default: m.DoOrDieView })));
 const SureShotView = lazy(() => import('./components/SureShotView').then((m) => ({ default: m.SureShotView })));
 const MatFinalView = lazy(() => import('./components/MatFinalView').then((m) => ({ default: m.MatFinalView })));
+const DuBFinalView = lazy(() => import('./components/DuBFinalView').then((m) => ({ default: m.DuBFinalView })));
 const NotFoundView = lazy(() => import('./components/NotFoundView').then((m) => ({ default: m.NotFoundView })));
 
 const MODE_TO_PATH: Record<AppMode, string> = {
   mat_final: '/mat-final',
+  du_b_final: '/du-b-final',
   sure_shot: '/sure-shot',
   decks: '/',
   do_or_die: '/do-or-die',
@@ -100,6 +102,7 @@ function normalizePath(rawPath: string): string {
 function pathToMode(path: string): AppMode {
   const p = normalizePath(path);
   if (p === '/mat-final' || p === '/mat_final') return 'mat_final';
+  if (p === '/du-b-final' || p === '/du_b_final') return 'du_b_final';
   if (p === '/sure-shot' || p === '/sure_shot') return 'sure_shot';
   if (p === '/') return 'decks';
   if (p === '/do-or-die' || p === '/do_or_die') return 'do_or_die';
@@ -122,6 +125,8 @@ const KNOWN_PATHS = new Set([
   '/',
   '/mat-final',
   '/mat_final',
+  '/du-b-final',
+  '/du_b_final',
   '/sure-shot',
   '/sure_shot',
   '/do-or-die',
@@ -348,6 +353,9 @@ export function App() {
       case '/mat-final':
       case '/mat_final':
         return <MatFinalView />;
+      case '/du-b-final':
+      case '/du_b_final':
+        return <DuBFinalView />;
       case '/sure-shot':
       case '/sure_shot':
         return <SureShotView />;

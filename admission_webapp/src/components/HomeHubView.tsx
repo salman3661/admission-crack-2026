@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Stethoscope,
+  GraduationCap,
   Crown,
   ShieldCheck,
   Target,
@@ -177,6 +178,44 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({ activeTrack, onNavigat
             </div>
             <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg group-hover:translate-x-0.5 transition-transform">
               MAT Final শুরু করো <ArrowRight className="w-4 h-4" />
+            </span>
+          </div>
+        </div>
+      </button>
+
+      {/* #2 FLAGSHIP VIP LAUNCH CARD: DU 'KHA' (B UNIT) 2026-27 FINAL MASTER PACK */}
+      <button
+        onClick={() => onNavigate('/du-b-final')}
+        className="w-full text-left relative overflow-hidden rounded-3xl border-2 border-indigo-400/80 bg-gradient-to-br from-slate-950 via-indigo-950/90 to-violet-950 text-white p-5 sm:p-7 shadow-2xl shadow-indigo-950/30 hover:scale-[1.005] active:scale-[0.995] transition-all cursor-pointer group"
+      >
+        <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none" />
+        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-indigo-400 to-violet-300 text-slate-950 text-[11px] font-black">
+                <GraduationCap className="w-3.5 h-3.5" />
+                DU 'KHA' (B UNIT) 2026-27 VIP
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-indigo-200 border border-indigo-400/35 text-[11px] font-bold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                530 Real QB Qs · 89.3% Coverage
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-indigo-300">
+              🎓 DU B UNIT FINAL MASTER PACK • 90 MCQ + 155 Matrix + 40 Written
+            </h2>
+            <p className="text-xs sm:text-sm text-indigo-100/90 max-w-2xl leading-relaxed">
+              বাংলা (NEW HSC 2026 + ব্যাকরণ + ২০ লিখিত) · English (DU-B Standard + ২০ লিখিত) · লাইভ-ভেরিফায়েড নভেম্বর ২০২৬ GK (৩০ MCQ + ৫৫ লাইন) · ১৮ ডিসেম্বর রাতের ৭-ঘণ্টার ফাইনাল স্প্রিন্ট।
+            </p>
+          </div>
+
+          <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-200/90">
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-indigo-400/35">90 MCQ</span>
+              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-indigo-400/35">40 Written</span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-400 to-violet-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg group-hover:translate-x-0.5 transition-transform">
+              DU B Final শুরু করো <ArrowRight className="w-4 h-4" />
             </span>
           </div>
         </div>

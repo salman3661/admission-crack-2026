@@ -1,10 +1,10 @@
 import React from 'react';
 import {
   Stethoscope,
+  GraduationCap,
   Crown,
   LayoutDashboard,
   Flame,
-  Calendar,
   User,
 } from 'lucide-react';
 import type { AppMode } from '../types';
@@ -31,9 +31,17 @@ const NAV_ITEMS: BottomNavItem[] = [
     id: 'mat_final',
     path: '/mat-final',
     mode: 'mat_final',
-    label: '🩺 MAT FINAL',
+    label: '🩺 MAT',
     vipEmerald: true,
     icon: <Stethoscope className="w-[19px] h-[19px]" />,
+  },
+  {
+    id: 'du_b_final',
+    path: '/du-b-final',
+    mode: 'du_b_final',
+    label: '🎓 DU B',
+    vip: true,
+    icon: <GraduationCap className="w-[19px] h-[19px]" />,
   },
   {
     id: 'sure_shot',
@@ -56,13 +64,6 @@ const NAV_ITEMS: BottomNavItem[] = [
     mode: 'decks',
     label: 'হোম',
     icon: <LayoutDashboard className="w-[19px] h-[19px]" />,
-  },
-  {
-    id: 'weekly',
-    path: '/weekly',
-    mode: 'weekly',
-    label: 'Weekly',
-    icon: <Calendar className="w-[19px] h-[19px]" />,
   },
   {
     id: 'account',

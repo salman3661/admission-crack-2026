@@ -226,10 +226,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-500/35'
                 : 'bg-gradient-to-r from-emerald-500/20 to-teal-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-400/70 dark:border-emerald-500/50 hover:from-emerald-500/30 hover:to-teal-500/30'
             }`}
-            title="🩺 MAT 2026-27 FINAL MASTER PACK (120 MCQ + 170 Boosters · Double-Blind Backtested)"
+            title="🩺 MAT 2026-27 FINAL MASTER PACK (135 MCQ + 180 Boosters + 358 Tricky Matrix · Double-Blind Backtested)"
           >
             <Stethoscope className="w-3.5 h-3.5" />
             <span>🩺 MAT FINAL</span>
+          </button>
+
+          <button
+            onClick={() => (onNavigate ? onNavigate('/du-b-final') : onSelectMode('du_b_final'))}
+            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
+              currentMode === 'du_b_final'
+                ? 'bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-500 text-white border-indigo-400 shadow-md shadow-indigo-500/35'
+                : 'bg-gradient-to-r from-indigo-500/20 to-violet-500/20 text-indigo-800 dark:text-indigo-300 border-indigo-400/70 dark:border-indigo-500/50 hover:from-indigo-500/30 hover:to-violet-500/30'
+            }`}
+            title="🎓 DU 'Kha' (B Unit) 2026-27 FINAL MASTER PACK (90 MCQ + 155 Matrix + 40-Mark Written)"
+          >
+            <GraduationCap className="w-3.5 h-3.5" />
+            <span>🎓 DU B FINAL</span>
           </button>
 
           <button
@@ -469,9 +482,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             {
               id: 'mat_final' as AppMode,
               label: '🩺 MAT FINAL',
-              count: 120,
+              count: 135,
               vip: true,
               activeCls: 'bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 text-slate-950 shadow-sm shadow-emerald-500/35 ring-1 ring-emerald-300',
+            },
+            {
+              id: 'du_b_final' as AppMode,
+              label: '🎓 DU B FINAL',
+              count: 90,
+              vip: true,
+              activeCls: 'bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-500 text-white shadow-sm shadow-indigo-500/35 ring-1 ring-indigo-300',
             },
             {
               id: 'sure_shot' as AppMode,

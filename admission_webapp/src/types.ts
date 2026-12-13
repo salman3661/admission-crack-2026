@@ -3,6 +3,7 @@ export type SubjectType = 'All' | 'Physics' | 'Chemistry' | 'Higher Math' | 'Bio
 export type WeekFilterType = 'all' | 'week_01' | 'week_02' | 'week_03' | 'week_04' | 'week_05' | 'week_06' | 'week_07' | 'week_08' | 'week_09' | 'week_10';
 export type AppMode =
   | 'mat_final'
+  | 'du_b_final'
   | 'sure_shot'
   | 'decks'
   | 'do_or_die'
