@@ -200,6 +200,9 @@ export const MatFinalView: React.FC = () => {
   const [subTab, setSubTab] = useState<'mcqs' | 'boosters' | 'matrix'>('mcqs');
   const [matrixSubjId, setMatrixSubjId] = useState<string>(MATRIX.subjects[0]?.id || 'biology');
   const [matrixQuery, setMatrixQuery] = useState<string>('');
+  const [matrixPracticeMode, setMatrixPracticeMode] = useState<boolean>(false);
+  const [matrixUnmemorizedOnly, setMatrixUnmemorizedOnly] = useState<boolean>(false);
+  const [revealedMatrixIds, setRevealedMatrixIds] = useState<Record<string, boolean>>({});
   const [studyMode, setStudyMode] = useState<'practice' | 'exam'>('practice');
   const [showAllAnswers, setShowAllAnswers] = useState<boolean>(false);
   const [examSubmitted, setExamSubmitted] = useState<Record<string, boolean>>({});
@@ -278,15 +281,17 @@ export const MatFinalView: React.FC = () => {
 
   const filteredMatrixFacts = useMemo(() => {
     const q = matrixQuery.trim().toLowerCase();
-    if (!q) return activeMatrixSubj.facts;
-    return activeMatrixSubj.facts.filter(
-      (f) =>
+    return activeMatrixSubj.facts.filter((f) => {
+      if (matrixUnmemorizedOnly && memorizedFacts[f.id]) return false;
+      if (!q) return true;
+      return (
         f.title.toLowerCase().includes(q) ||
         f.detail.toLowerCase().includes(q) ||
         f.section.toLowerCase().includes(q) ||
         f.subpoints.some((sp) => sp.toLowerCase().includes(q))
-    );
-  }, [activeMatrixSubj, matrixQuery]);
+      );
+    });
+  }, [activeMatrixSubj, matrixQuery, matrixUnmemorizedOnly, memorizedFacts]);
 
   const toggleMatrixFact = (id: string) => {
     setMemorizedFacts((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -988,8 +993,35 @@ export const MatFinalView: React.FC = () => {
               })}
             </div>
 
-            {/* Subject Memorization Progress Bar */}
-            <div className="space-y-1">
+            {/* Subject Memorization Progress Bar + Active-Recall Controls */}
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMatrixPracticeMode((v) => !v);
+                    setRevealedMatrixIds({});
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black border transition-all cursor-pointer active:scale-95 ${
+                    matrixPracticeMode
+                      ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white border-orange-500 shadow-sm'
+                      : 'bg-orange-50 dark:bg-orange-950/30 text-orange-700 dark:text-orange-300 border-orange-300 dark:border-orange-800 hover:bg-orange-100'
+                  }`}
+                >
+                  {matrixPracticeMode ? '🧠 Self-Test চালু আছে (উত্তর লুকানো)' : '🧠 Self-Test প্র্যাকটিস চালু করো'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMatrixUnmemorizedOnly((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
+                    matrixUnmemorizedOnly
+                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                      : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-orange-400'
+                  }`}
+                >
+                  🔁 শুধু না-পারাগুলো ({activeMatrixSubj.count - memorizedInMatrixSubj})
+                </button>
+              </div>
               <div className="flex justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300">
                 <span>
                   {activeMatrixSubj.icon} {activeMatrixSubj.title} Memorized: {memorizedInMatrixSubj}/{activeMatrixSubj.count}
@@ -1020,11 +1052,18 @@ export const MatFinalView: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {filteredMatrixFacts.map((f) => {
               const isMem = Boolean(memorizedFacts[f.id]);
+              const isRevealed = !matrixPracticeMode || Boolean(revealedMatrixIds[f.id]);
               const mStyle = COLOR_STYLES[activeMatrixSubj.color] || COLOR_STYLES.emerald;
               return (
                 <div
                   key={f.id}
-                  onClick={() => toggleMatrixFact(f.id)}
+                  onClick={() => {
+                    if (matrixPracticeMode) {
+                      setRevealedMatrixIds((prev) => ({ ...prev, [f.id]: !prev[f.id] }));
+                    } else {
+                      toggleMatrixFact(f.id);
+                    }
+                  }}
                   className={`rounded-2xl border p-4 transition-all cursor-pointer select-none ${
                     isMem
                       ? 'bg-emerald-50/75 dark:bg-emerald-950/30 border-emerald-400/75 dark:border-emerald-700/70'
@@ -1032,7 +1071,7 @@ export const MatFinalView: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2.5">
-                    <div className="flex items-start gap-2.5 min-w-0">
+                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
                       <span
                         className={`shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black ${
                           isMem ? 'bg-emerald-600 text-white' : mStyle.badge
@@ -1040,7 +1079,7 @@ export const MatFinalView: React.FC = () => {
                       >
                         {f.num}
                       </span>
-                      <div className="min-w-0 space-y-1">
+                      <div className="min-w-0 space-y-1 flex-1">
                         {f.section && (
                           <div className="text-[10px] font-black text-slate-400 leading-tight">
                             {f.section}
@@ -1049,23 +1088,31 @@ export const MatFinalView: React.FC = () => {
                         <div className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug">
                           <RichMathText text={f.title} />
                         </div>
-                        {f.detail && (
-                          <div className="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
-                            <RichMathText text={f.detail} />
+                        {!isRevealed ? (
+                          <div className="mt-2 px-3 py-2 rounded-xl bg-orange-50/80 dark:bg-orange-950/25 border border-dashed border-orange-300 dark:border-orange-800 text-[11px] font-bold text-orange-700 dark:text-orange-300">
+                            🧠 আগে মনে মনে উত্তর/সূত্র ভাবো — তারপর ট্যাপ করে মিলিয়ে নাও
                           </div>
-                        )}
-                        {f.subpoints && f.subpoints.length > 0 && (
-                          <ul className="mt-1.5 space-y-1 pl-1">
-                            {f.subpoints.map((sp, spIdx) => (
-                              <li
-                                key={spIdx}
-                                className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed flex items-start gap-1.5"
-                              >
-                                <span className="text-orange-500 font-black">•</span>
-                                <RichMathText text={sp} />
-                              </li>
-                            ))}
-                          </ul>
+                        ) : (
+                          <>
+                            {f.detail && (
+                              <div className="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                                <RichMathText text={f.detail} />
+                              </div>
+                            )}
+                            {f.subpoints && f.subpoints.length > 0 && (
+                              <ul className="mt-1.5 space-y-1 pl-1">
+                                {f.subpoints.map((sp, spIdx) => (
+                                  <li
+                                    key={spIdx}
+                                    className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed flex items-start gap-1.5"
+                                  >
+                                    <span className="text-orange-500 font-black">•</span>
+                                    <RichMathText text={sp} />
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </>
                         )}
                       </div>
                     </div>
