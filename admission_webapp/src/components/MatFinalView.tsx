@@ -1048,96 +1048,160 @@ export const MatFinalView: React.FC = () => {
             </div>
           </div>
 
-          {/* Tricky Fact Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {filteredMatrixFacts.map((f) => {
-              const isMem = Boolean(memorizedFacts[f.id]);
-              const isRevealed = !matrixPracticeMode || Boolean(revealedMatrixIds[f.id]);
-              const mStyle = COLOR_STYLES[activeMatrixSubj.color] || COLOR_STYLES.emerald;
-              return (
-                <div
-                  key={f.id}
-                  onClick={() => {
-                    if (matrixPracticeMode) {
-                      setRevealedMatrixIds((prev) => ({ ...prev, [f.id]: !prev[f.id] }));
-                    } else {
-                      toggleMatrixFact(f.id);
-                    }
-                  }}
-                  className={`rounded-2xl border p-4 transition-all cursor-pointer select-none ${
-                    isMem
-                      ? 'bg-emerald-50/75 dark:bg-emerald-950/30 border-emerald-400/75 dark:border-emerald-700/70'
-                      : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 hover:border-orange-300 dark:hover:border-orange-700'
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2.5">
-                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                      <span
-                        className={`shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black ${
-                          isMem ? 'bg-emerald-600 text-white' : mStyle.badge
-                        }`}
-                      >
-                        {f.num}
+          {/* Tricky Fact Cards — Grouped by Chapter with Clean Bullet Formatting */}
+          {(() => {
+            const groups: { section: string; items: TrickyFact[] }[] = [];
+            for (const f of filteredMatrixFacts) {
+              const sec = f.section?.trim() || `${activeMatrixSubj.title} Core List`;
+              const last = groups[groups.length - 1];
+              if (last && last.section === sec) {
+                last.items.push(f);
+              } else {
+                groups.push({ section: sec, items: [f] });
+              }
+            }
+            const splitDetailLines = (txt: string): string[] => {
+              if (!txt || !txt.includes(';')) return [txt];
+              const parts: string[] = [];
+              let cur = '';
+              let inMath = false;
+              for (let i = 0; i < txt.length; i++) {
+                const ch = txt[i];
+                if (ch === '$') inMath = !inMath;
+                if (ch === ';' && !inMath) {
+                  if (cur.trim()) parts.push(cur.trim());
+                  cur = '';
+                } else {
+                  cur += ch;
+                }
+              }
+              if (cur.trim()) parts.push(cur.trim());
+              return parts.length > 1 ? parts : [txt];
+            };
+
+            return (
+              <div className="space-y-5">
+                {groups.map((grp) => (
+                  <div key={grp.section} className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500/15 via-amber-500/10 to-transparent border-l-4 border-orange-500">
+                      <span className="text-xs sm:text-sm font-black text-slate-800 dark:text-amber-200">
+                        📂 {grp.section}
                       </span>
-                      <div className="min-w-0 space-y-1 flex-1">
-                        {f.section && (
-                          <div className="text-[10px] font-black text-slate-400 leading-tight">
-                            {f.section}
-                          </div>
-                        )}
-                        <div className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug">
-                          <RichMathText text={f.title} />
-                        </div>
-                        {!isRevealed ? (
-                          <div className="mt-2 px-3 py-2 rounded-xl bg-orange-50/80 dark:bg-orange-950/25 border border-dashed border-orange-300 dark:border-orange-800 text-[11px] font-bold text-orange-700 dark:text-orange-300">
-                            🧠 আগে মনে মনে উত্তর/সূত্র ভাবো — তারপর ট্যাপ করে মিলিয়ে নাও
-                          </div>
-                        ) : (
-                          <>
-                            {f.detail && (
-                              <div className="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
-                                <RichMathText text={f.detail} />
-                              </div>
-                            )}
-                            {f.subpoints && f.subpoints.length > 0 && (
-                              <ul className="mt-1.5 space-y-1 pl-1">
-                                {f.subpoints.map((sp, spIdx) => (
-                                  <li
-                                    key={spIdx}
-                                    className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed flex items-start gap-1.5"
-                                  >
-                                    <span className="text-orange-500 font-black">•</span>
-                                    <RichMathText text={sp} />
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </>
-                        )}
-                      </div>
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">
+                        {grp.items.length} টি
+                      </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleMatrixFact(f.id);
-                      }}
-                      className={`shrink-0 w-7 h-7 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
-                        isMem
-                          ? 'bg-emerald-600 border-emerald-600 text-white'
-                          : 'bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-400 hover:border-emerald-500'
-                      }`}
-                      title={isMem ? 'মুখস্থ হয়েছে (আনমার্ক করুন)' : 'Mark Memorized'}
-                      aria-label="Mark Memorized"
-                    >
-                      <Check className="w-3.5 h-3.5" />
-                    </button>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {grp.items.map((f) => {
+                        const isMem = Boolean(memorizedFacts[f.id]);
+                        const isRevealed = !matrixPracticeMode || Boolean(revealedMatrixIds[f.id]);
+                        const mStyle = COLOR_STYLES[activeMatrixSubj.color] || COLOR_STYLES.emerald;
+                        const detailLines = f.detail ? splitDetailLines(f.detail) : [];
+                        return (
+                          <div
+                            key={f.id}
+                            onClick={() => {
+                              if (matrixPracticeMode) {
+                                setRevealedMatrixIds((prev) => ({ ...prev, [f.id]: !prev[f.id] }));
+                              } else {
+                                toggleMatrixFact(f.id);
+                              }
+                            }}
+                            className={`rounded-2xl border p-4 transition-all cursor-pointer select-none shadow-xs ${
+                              isMem
+                                ? 'bg-emerald-50/75 dark:bg-emerald-950/30 border-emerald-400/75 dark:border-emerald-700/70'
+                                : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 hover:border-orange-300 dark:hover:border-orange-700'
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-2.5">
+                              <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                <span
+                                  className={`shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black mt-0.5 ${
+                                    isMem ? 'bg-emerald-600 text-white' : mStyle.badge
+                                  }`}
+                                >
+                                  {f.num}
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-[15px] sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">
+                                    <RichMathText text={f.title} />
+                                  </div>
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleMatrixFact(f.id);
+                                }}
+                                className={`shrink-0 w-7 h-7 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                                  isMem
+                                    ? 'bg-emerald-600 border-emerald-600 text-white'
+                                    : 'bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-400 hover:border-emerald-500'
+                                }`}
+                                title={isMem ? 'মুখস্থ হয়েছে (আনমার্ক করুন)' : 'Mark Memorized'}
+                                aria-label="Mark Memorized"
+                              >
+                                <Check className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+
+                            {!isRevealed ? (
+                              <div className="mt-3 px-3.5 py-2.5 rounded-xl bg-orange-50/80 dark:bg-orange-950/25 border border-dashed border-orange-300 dark:border-orange-800 text-xs font-bold text-orange-700 dark:text-orange-300">
+                                🧠 আগে মনে মনে উত্তর/সূত্র ভাবো — তারপর ট্যাপ করে মিলিয়ে নাও
+                              </div>
+                            ) : (
+                              (detailLines.length > 0 || (f.subpoints && f.subpoints.length > 0)) && (
+                                <div className="mt-3 rounded-xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 p-3 space-y-2">
+                                  {detailLines.length === 1 ? (
+                                    <div className="text-[13.5px] sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                                      <RichMathText text={detailLines[0]} />
+                                    </div>
+                                  ) : detailLines.length > 1 ? (
+                                    <ul className="space-y-1.5">
+                                      {detailLines.map((line, lIdx) => (
+                                        <li
+                                          key={lIdx}
+                                          className="text-[13.5px] sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed flex items-start gap-2"
+                                        >
+                                          <span className="text-orange-500 font-black mt-0.5 shrink-0">▸</span>
+                                          <span className="min-w-0">
+                                            <RichMathText text={line} />
+                                          </span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  ) : null}
+
+                                  {f.subpoints && f.subpoints.length > 0 && (
+                                    <ul className="space-y-1.5 pt-1">
+                                      {f.subpoints.map((sp, spIdx) => (
+                                        <li
+                                          key={spIdx}
+                                          className="text-[13.5px] sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed flex items-start gap-2"
+                                        >
+                                          <span className="text-emerald-500 font-black mt-0.5 shrink-0">•</span>
+                                          <span className="min-w-0">
+                                            <RichMathText text={sp} />
+                                          </span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </div>
+                              )
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                ))}
+              </div>
+            );
+          })()}
         </div>
       )}
     </div>
