@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import {
   Archive,
   Sprout,
+  Landmark,
   GraduationCap,
   Sun,
   Moon,
@@ -202,6 +203,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="sm:hidden text-[11px]">মেডি</span>
             </button>
           </div>
+
+          <button
+            onClick={() => (onNavigate ? onNavigate('/jnu-final') : onSelectMode('jnu_final'))}
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-black transition-all border cursor-pointer active:scale-95 ${
+              currentMode === 'jnu_final'
+                ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white border-indigo-400 shadow-md shadow-indigo-600/30 ring-2 ring-indigo-300/60'
+                : 'bg-gradient-to-r from-indigo-500/15 to-violet-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-400/60 dark:border-indigo-500/40 hover:from-indigo-500/25 hover:to-violet-500/25'
+            }`}
+            title="🏛️ JnU FINAL — জগন্নাথ বিশ্ববিদ্যালয় ‘ক’ ইউনিট ২০২৬–২৭ মাস্টার প্যাক (১২৮ ট্রিকি MCQ + ৮০ রিপিট + ফ্ল্যাশকার্ড)"
+          >
+            <Landmark className="w-3.5 h-3.5" />
+            <span>🏛️ JnU FINAL</span>
+          </button>
 
           <button
             onClick={() => (onNavigate ? onNavigate('/agri-final') : onSelectMode('agri_final'))}

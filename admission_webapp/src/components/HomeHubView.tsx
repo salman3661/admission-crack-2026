@@ -1,5 +1,5 @@
 import React from 'react';
-import { Archive, Sprout, ArrowRight, Building2, ShieldCheck } from 'lucide-react';
+import { Archive, Sprout, ArrowRight, Landmark, ShieldCheck } from 'lucide-react';
 import { useSEO } from '../lib/seo';
 
 export interface HomeHubViewProps {
@@ -49,25 +49,37 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({ onNavigate }) => {
         </span>
       </button>
 
-      {/* #2 NEXT ACTIVE TARGET: JnU FINAL 2026-27 */}
-      <div className="w-full rounded-2xl border border-dashed border-sky-300 dark:border-sky-800 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
-            <Building2 className="w-5 h-5" />
+      {/* #2 ACTIVE VIP: JnU FINAL 2026-27 */}
+      <button
+        onClick={() => onNavigate('/jnu-final')}
+        className="w-full text-left rounded-3xl bg-gradient-to-br from-indigo-800 via-violet-700 to-indigo-600 text-white p-5 sm:p-7 shadow-xl shadow-indigo-600/20 border border-indigo-300/40 hover:scale-[1.005] active:scale-[0.995] transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+      >
+        <div className="flex items-start gap-3.5">
+          <div className="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0 border border-white/25">
+            <Landmark className="w-6 h-6 text-amber-300" />
           </div>
-          <div>
-            <div className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
-              🏛️ JnU FINAL — জগন্নাথ বিশ্ববিদ্যালয় ২০২৬–২৭ (Next Target)
+          <div className="space-y-1.5">
+            <div className="inline-flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/25 text-[10px] font-black text-amber-200">
+                <ShieldCheck className="w-3 h-3" />
+                #2 ACTIVE VIP · 0% OPTION-LEAK AUDITED
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold text-white">
+                10-Yr 1,120 Qs · 3-Round Backtested (17→24→25)
+              </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              ৮৪৮টি আসল ফুল-সিলেবাস JnU প্রশ্ন এক্সট্রাকশন সম্পন্ন · ৩-রাউন্ড ব্যাকটেস্ট শেষে এখানেই যুক্ত হবে (Physics 32 + Chemistry 32 + Bio/Math 32)।
+            <h2 className="text-lg sm:text-2xl font-black tracking-tight">
+              🏛️ JnU FINAL — জগন্নাথ বিশ্ববিদ্যালয় ‘ক’ ইউনিট ২০২৬–২৭ মাস্টার প্যাক
+            </h2>
+            <p className="text-xs sm:text-sm text-indigo-100/95 leading-relaxed max-w-2xl">
+              ১২৮ ট্রিকি মডেল MCQ (৬০ মি. ৯৬ MCQ এক্সাম মোড · Math/Bio ট্র্যাক · ১০০% MCQ) · ৮০ আসল জবি রিপিট · অধ্যায়ভিত্তিক ফ্লিপ ফ্ল্যাশকার্ড + ৫৬টি ২০২৬–২৭ ইকো!
             </p>
           </div>
         </div>
-        <span className="px-3 py-1.5 rounded-xl bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 text-[11px] font-black shrink-0 self-start sm:self-center">
-          🔄 Backtesting...
+        <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-indigo-800 text-xs sm:text-sm font-black shrink-0 group-hover:bg-amber-100 transition-colors self-start sm:self-center shadow-sm">
+          এখনই শুরু করো <ArrowRight className="w-4 h-4" />
         </span>
-      </div>
+      </button>
 
       {/* #3 ARCHIVE: COMPLETED 2026 EXAMS */}
       <button

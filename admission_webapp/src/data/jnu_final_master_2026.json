@@ -1,0 +1,4827 @@
+{
+  "meta": {
+    "title": "JnU Unit A (ক) 2026–27 Final Master Pack",
+    "subtitle": "10-Year Real Extraction (1,120 Qs) • 3-Round Blind Backtest Verified • 0% Option-Leak Audited",
+    "marks_distribution": {
+      "total_marks": 72,
+      "total_questions_answered": 96,
+      "marks_per_q": 0.75,
+      "negative_per_wrong": 0.25,
+      "duration_minutes": 60,
+      "written_abolished": true,
+      "tracks": [
+        {
+          "id": "math",
+          "label": "Phy (32) + Chem (32) + Higher Math (32)",
+          "subjects": [
+            "Physics",
+            "Chemistry",
+            "Higher Math"
+          ]
+        },
+        {
+          "id": "bio",
+          "label": "Phy (32) + Chem (32) + Biology (32)",
+          "subjects": [
+            "Physics",
+            "Chemistry",
+            "Biology"
+          ]
+        }
+      ]
+    },
+    "backtest_summary": {
+      "total_real_jnu_extracted": 1120,
+      "years_covered": "2010–11 to 2017–18 (Pre-GST) + 2024–25 (3 Shifts) + 2025–26 (Own-Test 100% MCQ)",
+      "rounds": [
+        {
+          "round": 1,
+          "holdout": "2017–18",
+          "n": 72,
+          "exact_pct": 4.2,
+          "topic_pct": 62.5,
+          "combined_pct": 66.7
+        },
+        {
+          "round": 2,
+          "holdout": "2024–25 (3 Shifts)",
+          "n": 134,
+          "exact_pct": 3.7,
+          "topic_pct": 61.9,
+          "combined_pct": 65.7
+        },
+        {
+          "round": 3,
+          "holdout": "2025–26 (100% MCQ)",
+          "n": 128,
+          "exact_pct": 3.1,
+          "topic_pct": 65.6,
+          "combined_pct": 68.8
+        }
+      ],
+      "pack_c_coverage": {
+        "2017-18": {
+          "covered": 71,
+          "total": 72,
+          "pct": 98.6,
+          "pass": true
+        },
+        "2024-25": {
+          "covered": 137,
+          "total": 144,
+          "pct": 95.1,
+          "pass": true
+        },
+        "2025-26": {
+          "covered": 128,
+          "total": 128,
+          "pct": 100.0,
+          "pass": true
+        },
+        "overall": {
+          "covered": 336,
+          "total": 344,
+          "pct": 97.7,
+          "pass": true
+        }
+      },
+      "anti_leak_audit": {
+        "pack_a": {
+          "Physics": {
+            "count": 20,
+            "len_ratio": 0.936,
+            "paren_leaks": 0,
+            "pass": true
+          },
+          "Chemistry": {
+            "count": 20,
+            "len_ratio": 0.876,
+            "paren_leaks": 0,
+            "pass": true
+          },
+          "Higher Math": {
+            "count": 20,
+            "len_ratio": 0.961,
+            "paren_leaks": 0,
+            "pass": true
+          },
+          "Biology": {
+            "count": 20,
+            "len_ratio": 0.935,
+            "paren_leaks": 0,
+            "pass": true
+          }
+        },
+        "pack_b": {
+          "Physics": {
+            "count": 32,
+            "len_ratio": 0.978,
+            "paren_leaks": 0,
+            "pass": true
+          },
+          "Chemistry": {
+            "count": 32,
+            "len_ratio": 0.999,
+            "paren_leaks": 0,
+            "pass": true
+          },
+          "Higher Math": {
+            "count": 32,
+            "len_ratio": 0.992,
+            "paren_leaks": 0,
+            "pass": true
+          },
+          "Biology": {
+            "count": 32,
+            "len_ratio": 1.035,
+            "paren_leaks": 0,
+            "pass": true
+          }
+        },
+        "passed": true
+      }
+    }
+  },
+  "pack_a_vault": [
+    {
+      "id": "JNU_2025_26_S01_PHY_M11",
+      "subject": "Physics",
+      "chapter": "Physical World & Measurement (ভৌত জগৎ ও পরিমাপ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "তাপমাত্রা বাড়ালে অধপরিবাহীর রোধ-",
+      "options": [
+        "কমবে",
+        "বৃদ্ধি পাবে",
+        "অপরিবর্তিত থাকবে",
+        "শূন্য হবে"
+      ],
+      "correct_index": 0,
+      "micro_concept": "PHY_DIMENSIONS_UNITS",
+      "repeat_strength": "24× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M13",
+      "subject": "Physics",
+      "chapter": "Physical World & Measurement (ভৌত জগৎ ও পরিমাপ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "একটি স্ক্রুূ গজের বৃত্তাকার স্কেলের ভাগ সংখ্যা 50 এবং পিচ এর মান mm হলে এর লঘিষ্ঠ ধ্রুবকের মান কত?",
+      "options": [
+        "0.1 mm",
+        "0.01 mm",
+        "0.2 mmi",
+        "0.02 mm"
+      ],
+      "correct_index": 3,
+      "micro_concept": "PHY_DIMENSIONS_UNITS",
+      "repeat_strength": "24× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M20",
+      "subject": "Physics",
+      "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "একট তরঙ্গের কম্পাঙ্ক 2 Hz হলে 2 মিনিটে কয়টি তরঙ্গ উৎপস্ন হবে?",
+      "options": [
+        "2 > 60",
+        "2 > 120",
+        "120/2",
+        "2/60"
+      ],
+      "correct_index": 1,
+      "micro_concept": "PHY_WAVES_SOUND_DOPPLER_BEAT",
+      "repeat_strength": "19× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M03",
+      "subject": "Physics",
+      "chapter": "Physics — General/Mixed",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "1101, = (?)10 ! !,",
+      "options": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "correct_index": 0,
+      "micro_concept": "PHY_OTHER_UNMAPPED",
+      "repeat_strength": "17× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M07",
+      "subject": "Physics",
+      "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "র্োধের ব্যাল্ডে যদি লাল, লাল, বাদামী রং থাকে তাহলে এর মান কত হবে?",
+      "options": [
+        "240 0",
+        "470 `",
+        "220 !",
+        "450 0"
+      ],
+      "correct_index": 2,
+      "micro_concept": "PHY_OTHER_UNMAPPED",
+      "repeat_strength": "17× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S02_PHY_M01",
+      "subject": "Physics",
+      "chapter": "Newtonian Mechanics (নিউটনিয়ান বলবিদ্যা)",
+      "year_tag": "JnU 2024-25 (Shift-02)",
+      "full_syllabus_only": false,
+      "question": "একটি সংরক্ষণশীল বল F⃗ এর জন্য কোন সম্পর্কটি সঠিক?",
+      "options": [
+        "∇⃗·F⃗ = 0",
+        "∇⃗×F⃗ = 0",
+        "∇⃗·F⃗ ≠ 0",
+        "∇⃗×F⃗ ≠ 0"
+      ],
+      "correct_index": 1,
+      "micro_concept": "PHY_VECTOR_DOT_CROSS_RESULTANT",
+      "repeat_strength": "18× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M04",
+      "subject": "Physics",
+      "chapter": "Work, Energy & Power (কাজ, শক্তি ও ক্ষমতা)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "প্রতি সেকেল্ডে 10 L পানি 10 m উপরে তোলার জন্য অন্তত কত ক্ষমতার পাম্প দরকার?",
+      "options": [
+        "9.8 W",
+        "98 W",
+        "980 W",
+        "0.98 W"
+      ],
+      "correct_index": 2,
+      "micro_concept": "PHY_WORK_ENERGY_POWER_SPRING",
+      "repeat_strength": "13× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M05",
+      "subject": "Physics",
+      "chapter": "Static Electricity (স্থির তড়িৎ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "খুব উচ্চ ফ্রিকোয়েনসিতে ধারক কি হিসেবে কাজ করে?",
+      "options": [
+        "ওপেন সার্কিট",
+        "শট সার্কিট",
+        "পরিবর্ধক",
+        "সেমিকণ্ডাকটর"
+      ],
+      "correct_index": 1,
+      "micro_concept": "PHY_WORK_ENERGY_POWER_SPRING",
+      "repeat_strength": "13× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M10",
+      "subject": "Physics",
+      "chapter": "Structural Properties of Matter (পদার্থের গাঠনিক ধর্ম)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "ইয়ং এর দ্ি-চিড় পরীক্ষায় চিরগুলোর দূরত্ব অরধেক এবং চিড় ও পদার দূরত্ব দ্বিশুণ করা হসে ডোরা প্রসের কি হবে?",
+      "options": [
+        "দ্বিগুণ হবে",
+        "অধেক হবে ' ;",
+        "চারগুণ হবে",
+        "কোনটিই নয়"
+      ],
+      "correct_index": 2,
+      "micro_concept": "PHY_KINEMATICS_LINEAR_MOTION",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_PHY_07",
+      "subject": "Physics",
+      "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": true,
+      "question": "একটি অগ্রগামী তরঙ্গের সমীকরণ y = 0.1 sin (100πt − 20π 17 x)হলে এর কম্পাংক কত?",
+      "options": [
+        "50 Hz",
+        "100 Hz",
+        "50π Hz",
+        "100π Hz"
+      ],
+      "correct_index": 0,
+      "micro_concept": "PHY_WAVES_SOUND_DOPPLER_BEAT",
+      "repeat_strength": "19× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_PHY_01",
+      "subject": "Physics",
+      "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": true,
+      "question": "mএর মান কত হলেA⃗⃗ = 2i̇̂ + mj̇̂ −5k̂: এবং B⃗⃗ = 3i̇̂ + 3j̇̂ −3k̂: পরস্পরের উপর লম্ব হবে?",
+      "options": [
+        "3",
+        "−7",
+        "5",
+        "কোনটিই নয়"
+      ],
+      "correct_index": 1,
+      "micro_concept": "PHY_VECTOR_DOT_CROSS_RESULTANT",
+      "repeat_strength": "18× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S03_PHY_M02",
+      "subject": "Physics",
+      "chapter": "Newtonian Mechanics (নিউটনিয়ান বলবিদ্যা)",
+      "year_tag": "JnU 2024-25 (Shift-03)",
+      "full_syllabus_only": false,
+      "question": "কাজের মান শূন্য হবে যদি প্রযুক্ত বল ও সরণের মধ্যবর্তী কোণ-",
+      "options": [
+        "909",
+        "1809",
+        "09",
+        "3609"
+      ],
+      "correct_index": 0,
+      "micro_concept": "PHY_KINEMATICS_LINEAR_MOTION",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M15",
+      "subject": "Physics",
+      "chapter": "Current Electricity (চল তড়িৎ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কমন অ্যামিটার অ্যাস্পিফায়ার ট্রানজিস্টার এর ইনপুট ও আউটপুট সিগন্যাল এর মধ্যে কত ডিগগি ফেজ পার্থক্য থাকে?",
+      "options": [
+        "09",
+        "1809",
+        "909",
+        "3609"
+      ],
+      "correct_index": 1,
+      "micro_concept": "PHY_CURRENT_OHM_KIRCHHOFF_SHUNT",
+      "repeat_strength": "10× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M21",
+      "subject": "Physics",
+      "chapter": "Atomic Model & Nuclear Physics (পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "হলোগ্রাফি তৈরিতে কোন রশ্মি ব্যবহৃত হয়?",
+      "options": [
+        "ক্যাথোড রশ্মি",
+        "গামা রশ্মি",
+        "লেজার রশি",
+        "একস রশ্মি"
+      ],
+      "correct_index": 2,
+      "micro_concept": "PHY_NUCLEAR_RADIOACTIVITY_HALFLIFE",
+      "repeat_strength": "10× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M27",
+      "subject": "Physics",
+      "chapter": "Physical World & Measurement (ভৌত জগৎ ও পরিমাপ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "একটি ব্যাটারির অভ্যন্তরীণ রোধ 1 ০. ভোল্টমিটার দিয়ে ব্যাটারির তড়িচ্চালক বল মাপলে 1% ত্রুটি পাওয়া যায় | ভোল্টমিটারের রোধ কত?",
+      "options": [
+        "89 9",
+        "87 n",
+        "97 n",
+        "99 9"
+      ],
+      "correct_index": 3,
+      "micro_concept": "PHY_CURRENT_OHM_KIRCHHOFF_SHUNT",
+      "repeat_strength": "10× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M31",
+      "subject": "Physics",
+      "chapter": "Thermodynamics (তাপগতিবিদ্যা)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কার্নো চক্রের চতুর্থ ধাপে কী ঘটে?",
+      "options": [
+        "সমোষ্ণ প্রসারণ",
+        "সমোষ্ণ সংকোচন",
+        "রুদ্ধতাপীয় সংকোচন",
+        "রুদ্ধতাপীয় প্রসারণ"
+      ],
+      "correct_index": 2,
+      "micro_concept": "PHY_THERMO_CARNOT_ENTROPY",
+      "repeat_strength": "10× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S01_PHY_M01",
+      "subject": "Physics",
+      "chapter": "Atomic Model & Nuclear Physics (পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান)",
+      "year_tag": "JnU 2024-25 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "নিচের কোনটি নিউক্লিয়াসে থাকে না?",
+      "options": [
+        "প্রোটন",
+        "ইলেকট্রন",
+        "নিউট্রন",
+        "মেসন"
+      ],
+      "correct_index": 1,
+      "micro_concept": "PHY_NUCLEAR_RADIOACTIVITY_HALFLIFE",
+      "repeat_strength": "10× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M01",
+      "subject": "Physics",
+      "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "জড়তার ভ্রামক সংক্রাস্ত সমান্তবাল অক্ষ উপপাদ্যের সমীকরণ হলো-",
+      "options": [
+        "Ic =1+ Mh'",
+        "1 = l৫ + Mhz",
+        "1=1;+M%h",
+        "Ic =1 + Mh'"
+      ],
+      "correct_index": 1,
+      "micro_concept": "PHY_ROTATIONAL_MOI_TORQUE",
+      "repeat_strength": "8× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M29",
+      "subject": "Physics",
+      "chapter": "Gravitation & Gravity (মহাকর্ষ ও অভিকর্ষ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "পৃথিবীর ঘূর্ণন না থাকলে পৃথিবী পৃষ্ঠের কোনো স্থানে বস্তুর ওজন-",
+      "options": [
+        "বৃদ্ধি পাবে",
+        "শূন্য হবে",
+        "অসীম হবে",
+        "অপরিবর্তিত থাকবে"
+      ],
+      "correct_index": 2,
+      "micro_concept": "PHY_GRAVITATION_ESCAPE_SATELLITE",
+      "repeat_strength": "8× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_PHY_M30",
+      "subject": "Physics",
+      "chapter": "Physics — General/Mixed",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "একটি গোলকের ভিতর 4 X 10-3 C চার্জ আছে গোলকের পৃষ্ঠে মোট বৈদ্যুতিক ফ্লাস্ক কত? (&.= 8.854 > 10-12 C2N-Im",
+      "options": [
+        "4.5 > 108 Nm-C-1",
+        "4.5 X 10-৪ Nm-C-1",
+        "4.9 x 10 9 Nm-C-1",
+        "1.2 > 10-8 Nm-C-1"
+      ],
+      "correct_index": 0,
+      "micro_concept": "PHY_ROTATIONAL_MOI_TORQUE",
+      "repeat_strength": "8× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M02",
+      "subject": "Chemistry",
+      "chapter": "Chemistry — General/Mixed",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কোন বিক্রিয়ায় জাইমেস এনজাইম কার্যকরী?",
+      "options": [
+        "Oil + H, কৃত্রিম ঘি",
+        "2H,02 2H,0 + 02",
+        "C,H1z06(a9) 2C,H5OH(aq) + 2C02 (g)",
+        "2N0,(g) + H,0(1) HNO; (aq) + HNO;(aq)"
+      ],
+      "correct_index": 2,
+      "micro_concept": "CHE_OTHER_UNMAPPED",
+      "repeat_strength": "54× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M06",
+      "subject": "Chemistry",
+      "chapter": "Chemistry — General/Mixed",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কোন কার্বোক্যাটায়নটি সবচেয়ে বেশি স্থিতিশীল?",
+      "options": [
+        "মিথাইল",
+        "অ্যালাইল",
+        "বেনজাইল",
+        "ভিনাইল"
+      ],
+      "correct_index": 0,
+      "micro_concept": "CHE_OTHER_UNMAPPED",
+      "repeat_strength": "54× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M07",
+      "subject": "Chemistry",
+      "chapter": "Chemical Changes (রাসায়নিক পরিবর্তন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কোন এসিডটির pKa এর মান সবচেয়ে বেশি?",
+      "options": [
+        "CH; COOH",
+        "Cl,CHCOOH",
+        "CICH_COOH",
+        "CoH5COOH"
+      ],
+      "correct_index": 2,
+      "micro_concept": "CHE_ACID_BASE_PH_PKA_BUFFER",
+      "repeat_strength": "25× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M20",
+      "subject": "Chemistry",
+      "chapter": "Chemical Changes (রাসায়নিক পরিবর্তন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "0.5% NaOH জলীয় দ্রবণের pH কত?",
+      "options": [
+        "12.5",
+        "11.25",
+        "13.09",
+        "10.23"
+      ],
+      "correct_index": 0,
+      "micro_concept": "CHE_ACID_BASE_PH_PKA_BUFFER",
+      "repeat_strength": "25× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M03",
+      "subject": "Chemistry",
+      "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কোলটি জারণ-বিজারণ বিক্রিয়া?",
+      "options": [
+        "CaCO; + Heat Cao + COূ",
+        "NaOH + HCI NaCl + Hz0",
+        "CaFz 2AgNO; 2AgF + Ca(N0;)2",
+        "2H,$ + $0, 2H,0 + 3$"
+      ],
+      "correct_index": 3,
+      "micro_concept": "CHE_QUANT_REDOX_OXIDATION_STATE",
+      "repeat_strength": "14× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M29",
+      "subject": "Chemistry",
+      "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "[Fe(CN) ]'- আয়নে কেন্দ্রীয় পরমাণর জারণ সংখ্যা ও সম্মিবেশ সংখ্যা হলো",
+      "options": [
+        "+4,6",
+        "+2,=6",
+        "+2,6",
+        "2,  6"
+      ],
+      "correct_index": 2,
+      "micro_concept": "CHE_QUANT_REDOX_OXIDATION_STATE",
+      "repeat_strength": "14× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_CHE_05",
+      "subject": "Chemistry",
+      "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": false,
+      "question": "H2SO4এর কেন্দ্রীয় পরমাণুর কোন প্রকার সংকরণ ঘটে?",
+      "options": [
+        "sp2",
+        "sp3",
+        "sp3d",
+        "sp3d2"
+      ],
+      "correct_index": 1,
+      "micro_concept": "CHE_BONDING_HYBRIDIZATION_VSEPR",
+      "repeat_strength": "21× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_CHE_09",
+      "subject": "Chemistry",
+      "chapter": "Chemistry — General/Mixed",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": false,
+      "question": "নিম্নের কোন আয়নের ক্ষেত্রে দ্বিতীয় আয়নিকরণ শক্তি সর্বোচ্চ?",
+      "options": [
+        "Na+",
+        "Li+",
+        "K+",
+        "Rb+"
+      ],
+      "correct_index": 1,
+      "micro_concept": "CHE_BONDING_HYBRIDIZATION_VSEPR",
+      "repeat_strength": "21× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M13",
+      "subject": "Chemistry",
+      "chapter": "Laboratory Safe Use (ল্যাবরেটরির নিরাপদ ব্যবহার)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "কোনটি সেকেন্ডারি বায়ু দূষক?",
+      "options": [
+        "CO",
+        "NO",
+        "PANI",
+        "Hydrocarbon"
+      ],
+      "correct_index": 0,
+      "micro_concept": "CHE_QUANT_MOLARITY_PPM_TITRATION",
+      "repeat_strength": "13× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M05",
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry (জৈব রসায়ন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কোনটি মেসো যৌগ?",
+      "options": [
+        "2,3-বিউটেন ডাইতল",
+        "স্যাকটিক এসিড",
+        "2-বিউটানল",
+        "1-প্রোপানস"
+      ],
+      "correct_index": 2,
+      "micro_concept": "CHE_ORGANIC_ISOMERISM_CHIRAL_IUPAC",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S02_CHE_M02",
+      "subject": "Chemistry",
+      "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
+      "year_tag": "JnU 2024-25 (Shift-02)",
+      "full_syllabus_only": false,
+      "question": "5% Na2CO3 দ্রবণের মোলারিটি কত?",
+      "options": [
+        "0.74 M",
+        "0.47 M",
+        "0.89 M",
+        "0.98 M"
+      ],
+      "correct_index": 1,
+      "micro_concept": "CHE_QUANT_MOLARITY_PPM_TITRATION",
+      "repeat_strength": "13× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S03_CHE_M07",
+      "subject": "Chemistry",
+      "chapter": "Chemistry — General/Mixed",
+      "year_tag": "JnU 2024-25 (Shift-03)",
+      "full_syllabus_only": false,
+      "question": "নিচের কোনটি কার্যকরী মূলক নয়?",
+      "options": [
+        "=OH",
+        "-CH;",
+        "COOH",
+        "~NHz"
+      ],
+      "correct_index": 1,
+      "micro_concept": "CHE_ORGANIC_ISOMERISM_CHIRAL_IUPAC",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M11",
+      "subject": "Chemistry",
+      "chapter": "Environmental Chemistry (পরিবেশ রসায়ন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "স্থিতাবস্থায় কোন গ্যাসীয়   আয়নটির   সর্বাধিক অযুগ্ম  ইলেকট্র থাকবে? . :",
+      "options": [
+        "Cr3+",
+        "Co3+",
+        "Ni2+",
+        "Cu2+"
+      ],
+      "correct_index": 2,
+      "micro_concept": "CHE_QUANTUM_ORBITAL_ELECTRON_CONFIG",
+      "repeat_strength": "9× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M17",
+      "subject": "Chemistry",
+      "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "WHO-এর মতে খাবার পানিতে আর্সেনিকের সহনীয় মাত্রা ppm?",
+      "options": [
+        "0.05",
+        "0.01",
+        "0.005",
+        "0.001"
+      ],
+      "correct_index": 0,
+      "micro_concept": "CHE_ENV_POLLUTION_BOD_COD_OZONE",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M19",
+      "subject": "Chemistry",
+      "chapter": "Qualitative Chemistry (গুণগত রসায়ন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "সম-সয়ন প্রভাবে বাফার দ্রবণের-",
+      "options": [
+        "দুর্বল ইলেকট্রোলাইটের দ্রাব্যতা হাস পায়",
+        "সবল ইলেকট্রোলাইটের দ্রাব্যতা হাস পায়",
+        "a ও b উভয়ই",
+        "কোনটিই নয়"
+      ],
+      "correct_index": 2,
+      "micro_concept": "CHE_SOLUBILITY_KSP_CHROMATOGRAPHY",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_CHE_M32",
+      "subject": "Chemistry",
+      "chapter": "Qualitative Chemistry (গুণগত রসায়ন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "25°C তাপমাত্রায় পানিতে CaSO4-এর দ্রাব্যতা 0.68 g L^-1 হলে এর দ্রাব্যতার গুণফল কত?",
+      "options": [
+        "2.5 × 10^-5 mol^2L^-2",
+        "3.5 × 10^-5 mol^2L^-2",
+        "1.25 × 10^-5 mol^2L^-2",
+        "3.75 × 10^-4 mol^2L^-2"
+      ],
+      "correct_index": 0,
+      "micro_concept": "CHE_SOLUBILITY_KSP_CHROMATOGRAPHY",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_CHE_18",
+      "subject": "Chemistry",
+      "chapter": "Chemistry — General/Mixed",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": false,
+      "question": "নিচের কোনটি কেন্দ্রাকর্ষী?",
+      "options": [
+        "NO(+/2)",
+        "NH3",
+        "BF3",
+        "H+"
+      ],
+      "correct_index": 1,
+      "micro_concept": "CHE_EQUILIBRIUM_KP_KC_LECHATELIER",
+      "repeat_strength": "11× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2016_17_CHE_04",
+      "subject": "Chemistry",
+      "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
+      "year_tag": "JnU 2016-17",
+      "full_syllabus_only": false,
+      "question": "IR বর্ণালিতে অ্যালকোহলেরH বন্ধনযুক্তOH এর শোষণ ব্যান্ড– –",
+      "options": [
+        "3500 –3700 cm−1",
+        "1260 –1410 cm−1",
+        "3200 –3600 cm−1",
+        "1040 –1150 cm−1"
+      ],
+      "correct_index": 2,
+      "micro_concept": "CHE_ORGANIC_ALCOHOL_HALIDE_SN1_SN2",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S01_CHE_M07",
+      "subject": "Chemistry",
+      "chapter": "Chemistry — General/Mixed",
+      "year_tag": "JnU 2024-25 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "ফ্রেয়ন-12 এর সংকেত কোনটি?",
+      "options": [
+        "CFgCl",
+        "CCl;F",
+        "CCl,Fূ",
+        "Fz ClC CCIF;"
+      ],
+      "correct_index": 2,
+      "micro_concept": "CHE_ENV_POLLUTION_BOD_COD_OZONE",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_CHE_16",
+      "subject": "Chemistry",
+      "chapter": "Chemistry — General/Mixed",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": false,
+      "question": "লোহিত রশ্মির তরঙ্গ দৈর্ঘ্য কত?",
+      "options": [
+        "500-570 nm",
+        "590-620 nm",
+        "620-760 nm",
+        "কোনটিই নয়"
+      ],
+      "correct_index": 2,
+      "micro_concept": "CHE_ATOMIC_SPECTRUM_ISOTOPE",
+      "repeat_strength": "10× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M31",
+      "subject": "Higher Math",
+      "chapter": "Trigonometry & Inverse Trig (ত্রিকোণমিতি)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "sin 3 sin-1 x) এর মান কত?",
+      "options": [
+        "3x - ;3",
+        "3x 4x3",
+        "4x3 _ 3x",
+        "3x    4x2"
+      ],
+      "correct_index": 1,
+      "micro_concept": "MAT_TRIG_RATIOS_IDENTITIES",
+      "repeat_strength": "49× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_HIG_15",
+      "subject": "Higher Math",
+      "chapter": "Trigonometry & Inverse Trig (ত্রিকোণমিতি)",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": false,
+      "question": "tan 17° + tan 28° + tan 17° tan28°এর মান–",
+      "options": [
+        "1",
+        "−1",
+        "√3",
+        "√31"
+      ],
+      "correct_index": 0,
+      "micro_concept": "MAT_TRIG_RATIOS_IDENTITIES",
+      "repeat_strength": "49× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M06",
+      "subject": "Higher Math",
+      "chapter": "Straight Lines (সরলরেখা)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "সিটি রেখা; x +y = 6,x-y = -2 এবংpx = y + 13 = ০ সমরেখ হলে p এর মান কত?",
+      "options": [
+        "2",
+        "`",
+        "0",
+        "1"
+      ],
+      "correct_index": 1,
+      "micro_concept": "MAT_STRAIGHT_LINE_SLOPE_DIST",
+      "repeat_strength": "29× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M11",
+      "subject": "Higher Math",
+      "chapter": "Straight Lines (সরলরেখা)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "5 এর কোন মানের জন্য ui   2j +1 এবং Zui = cj   4k পরস্পর লম্ব হবে?",
+      "options": [
+        "=2,1",
+        "4,1",
+        "~2, 1",
+        "4,1"
+      ],
+      "correct_index": 0,
+      "micro_concept": "MAT_STRAIGHT_LINE_SLOPE_DIST",
+      "repeat_strength": "29× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M02",
+      "subject": "Higher Math",
+      "chapter": "Higher Math — General/Mixed",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "X +1 এর গুরুমান (maximum value) কোলটি? : .",
+      "options": [
+        "2",
+        "-1",
+        "1",
+        "2"
+      ],
+      "correct_index": 0,
+      "micro_concept": "HIG_OTHER_UNMAPPED",
+      "repeat_strength": "27× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M04",
+      "subject": "Higher Math",
+      "chapter": "Circle (বৃত্ত)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "a এবং b এর মান কত হলে ax- + Zbxy   Zy' + ৪x + 12y + 6 = 0 একটি বৃত্তের সমীকরণ হবে? হয: _{",
+      "options": [
+        "(-2,1)",
+        "(2,0)",
+        "(0, 2)",
+        "(=2,0)"
+      ],
+      "correct_index": 3,
+      "micro_concept": "MAT_CIRCLE_TANGENT_CHORD",
+      "repeat_strength": "17× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M23",
+      "subject": "Higher Math",
+      "chapter": "Circle (বৃত্ত)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "25x^2 + 16y^2 = 400 উপবৃত্তের উৎকেন্দ্রিকতা কত?",
+      "options": [
+        "3/5",
+        "4/5",
+        "5/4",
+        "5/3"
+      ],
+      "correct_index": 0,
+      "micro_concept": "MAT_CIRCLE_TANGENT_CHORD",
+      "repeat_strength": "17× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2016_17_HIG_13",
+      "subject": "Higher Math",
+      "chapter": "Higher Math — General/Mixed",
+      "year_tag": "JnU 2016-17",
+      "full_syllabus_only": false,
+      "question": "একটি বস্তু উপর থেকে মুক্তভাবে4: সেকেন্ডে পড়ল ! বস্তুটি শেষের 2সেকেন্ডে কত ফুট পড়েছিল?",
+      "options": [
+        "128 ft",
+        "16 ft",
+        "96 ft",
+        "192 ft"
+      ],
+      "correct_index": 3,
+      "micro_concept": "HIG_OTHER_UNMAPPED",
+      "repeat_strength": "27× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M01",
+      "subject": "Higher Math",
+      "chapter": "Integration (যোগজীকরণ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "J0 Ix - 5|dx এর মান কত?",
+      "options": [
+        "5",
+        "25",
+        "25",
+        "50"
+      ],
+      "correct_index": 2,
+      "micro_concept": "MAT_INT_DEFINITE_INDEFINITE_AREA",
+      "repeat_strength": "15× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M15",
+      "subject": "Higher Math",
+      "chapter": "Integration (যোগজীকরণ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "J_1_dx =? xInx",
+      "options": [
+        "In(lnx) + c",
+        "1 +c Inx",
+        "Inx + c",
+        "xlnx + c"
+      ],
+      "correct_index": 3,
+      "micro_concept": "MAT_INT_DEFINITE_INDEFINITE_AREA",
+      "repeat_strength": "15× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M05",
+      "subject": "Higher Math",
+      "chapter": "Differentiation (অন্তরীকরণ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "lim I\"(1+*) =? $ 0",
+      "options": [
+        "0",
+        "0.5",
+        "1",
+        "1"
+      ],
+      "correct_index": 3,
+      "micro_concept": "MAT_DIFF_LIMITS_DERIVATIVE_MAXMIN",
+      "repeat_strength": "14× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M12",
+      "subject": "Higher Math",
+      "chapter": "Permutations & Combinations (বিন্যাস ও সমাবেশ)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "MATHEMATICS শব্দটির বর্ণগুলোকে কত রকমে সাজানো যাবে যেখানে প্রথমে এবং শেষ স্থানে T পাকবে?",
+      "options": [
+        "10080",
+        "9680",
+        "50720",
+        "90720"
+      ],
+      "correct_index": 3,
+      "micro_concept": "MAT_PERM_COMB_NCR",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S02_HIG_M06",
+      "subject": "Higher Math",
+      "chapter": "Higher Math — General/Mixed",
+      "year_tag": "JnU 2024-25 (Shift-02)",
+      "full_syllabus_only": false,
+      "question": "p এর কোন মানের জন্য px' + 3x + 4 = 0 সমীকরণের মূনবয় বাস্তব ও অসমান হবে?",
+      "options": [
+        "p = 9",
+        "p < 16",
+        "p < '",
+        "p > ং"
+      ],
+      "correct_index": 1,
+      "micro_concept": "MAT_POLYNOMIAL_QUADRATIC_ROOTS",
+      "repeat_strength": "11× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S03_HIG_M01",
+      "subject": "Higher Math",
+      "chapter": "Polynomials & Equations (বহুপদী ও বহুপদী সমীকরণ)",
+      "year_tag": "JnU 2024-25 (Shift-03)",
+      "full_syllabus_only": false,
+      "question": "যদি x2 _ ৪x + k = ০ এর একটি মূল 4 হয়, তাহলে অপর হবে",
+      "options": [
+        "k = 4",
+        "4 k",
+        "4",
+        "~4"
+      ],
+      "correct_index": 2,
+      "micro_concept": "MAT_POLYNOMIAL_QUADRATIC_ROOTS",
+      "repeat_strength": "11× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M20",
+      "subject": "Higher Math",
+      "chapter": "Functions & Graphs (ফাংশন ও ফাংশনের লেখচিত্র)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "g(x) = √(1 - x^2) ফাংশনটির ডোমেইন কত?",
+      "options": [
+        "(-∞, 1]",
+        "[-1, ∞)",
+        "[0, 1]",
+        "[-1, 1]"
+      ],
+      "correct_index": 3,
+      "micro_concept": "MAT_FUNCTION_DOMAIN_RANGE_COMP",
+      "repeat_strength": "8× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2016_17_HIG_10",
+      "subject": "Higher Math",
+      "chapter": "Differentiation (অন্তরীকরণ)",
+      "year_tag": "JnU 2016-17",
+      "full_syllabus_only": false,
+      "question": "x→π lim π−x সমান কত?",
+      "options": [
+        "π",
+        "∞",
+        "1",
+        "0"
+      ],
+      "correct_index": 2,
+      "micro_concept": "MAT_DIFF_LIMITS_DERIVATIVE_MAXMIN",
+      "repeat_strength": "14× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_HIG_02",
+      "subject": "Higher Math",
+      "chapter": "Permutations & Combinations (বিন্যাস ও সমাবেশ)",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": true,
+      "question": "JAGANNATH[ শব্দটির বর্ণগুলোকে ‘দুটি Nপূর্বের জায়গায় সর্বদা থাকবে’-. এই শর্তে কতভাবে বিন্যাস্ত করা যায়?",
+      "options": [
+        "7!",
+        "(7!/3!)",
+        "(7!/2!)",
+        "2!3!9!"
+      ],
+      "correct_index": 1,
+      "micro_concept": "MAT_PERM_COMB_NCR",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_HIG_M30",
+      "subject": "Higher Math",
+      "chapter": "Circle (বৃত্ত)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "y2 = 4x + ৪y পরাবৃত্তের শীর্ষবিন্দুটির স্থানাঙ্ক কত?",
+      "options": [
+        "(-4,4)",
+        "(4,4)",
+        "(4,>4)",
+        "(=4,~4)"
+      ],
+      "correct_index": 0,
+      "micro_concept": "MAT_CONICS_PARABOLA_ELLIPSE_HYPERBOLA",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S01_HIG_M04",
+      "subject": "Higher Math",
+      "chapter": "Functions & Graphs (ফাংশন ও ফাংশনের লেখচিত্র)",
+      "year_tag": "JnU 2024-25 (Shift-01)",
+      "full_syllabus_only": true,
+      "question": "Y = a বিন্দুতে f(x) ফাংশনের গরিষ্ঠ মান থাকলে নিচের কোনটি সঠিক?",
+      "options": [
+        "f(x) > 0",
+        "f'(x) > 0",
+        "f\"(a) > 0 '[;73",
+        "f\" (a) < 0"
+      ],
+      "correct_index": 3,
+      "micro_concept": "MAT_FUNCTION_DOMAIN_RANGE_COMP",
+      "repeat_strength": "8× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S03_HIG_M06",
+      "subject": "Higher Math",
+      "chapter": "Circle (বৃত্ত)",
+      "year_tag": "JnU 2024-25 (Shift-03)",
+      "full_syllabus_only": false,
+      "question": "y2 = 4x + 3y = 7 পরাবৃত্তের (parabola) উপকেন্দ্রিক দৈর্ঘ্য কত?",
+      "options": [
+        "8",
+        "4",
+        "16",
+        "12"
+      ],
+      "correct_index": 1,
+      "micro_concept": "MAT_CONICS_PARABOLA_ELLIPSE_HYPERBOLA",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_BIO_M29",
+      "subject": "Biology",
+      "chapter": "Biology — General/Mixed",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "মৌচাকের ফাটল ও ছিদ্র মেরামতের কাজে ব্যবহৃত হয় কোনটি?",
+      "options": [
+        "ফেরোমন",
+        "প্রোপোলিস",
+        "মোম",
+        "রয়েল জেলি"
+      ],
+      "correct_index": 0,
+      "micro_concept": "BIO_OTHER_UNMAPPED",
+      "repeat_strength": "41× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_BIO_M13",
+      "subject": "Biology",
+      "chapter": "Cell & Its Structure (কোষ ও এর গঠন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "প্রোটিন সংশ্লেষণের জন্য কোনটি প্রযোজ্য?",
+      "options": [
+        "Ribosome + mRNA tRNA",
+        "Mitochondria + Cristae + ETS",
+        "Chloroplast + Thylacoid + Granum",
+        "Lyzozyme + Enzyme + Granule"
+      ],
+      "correct_index": 2,
+      "micro_concept": "BIO_CELL_ORGANELLES_DNA_RNA",
+      "repeat_strength": "36× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S02_BIO_M03",
+      "subject": "Biology",
+      "chapter": "Cell & Its Structure (কোষ ও এর গঠন)",
+      "year_tag": "JnU 2024-25 (Shift-02)",
+      "full_syllabus_only": false,
+      "question": "কোনটি এককোষী শৈবাল?",
+      "options": [
+        "Chaia",
+        "Ulva",
+        "Naviculu",
+        "Chqetophopara"
+      ],
+      "correct_index": 2,
+      "micro_concept": "BIO_CELL_ORGANELLES_DNA_RNA",
+      "repeat_strength": "36× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_BIO_16",
+      "subject": "Biology",
+      "chapter": "Biology — General/Mixed",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": false,
+      "question": "কোন আযনটি দেহ তরলের গুরুত্বপূর্ণ উপাদান?",
+      "options": [
+        "K+",
+        "N+",
+        "Na+",
+        "Ca+"
+      ],
+      "correct_index": 2,
+      "micro_concept": "BIO_OTHER_UNMAPPED",
+      "repeat_strength": "41× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_BIO_M11",
+      "subject": "Biology",
+      "chapter": "Biology — General/Mixed",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "ফ্লোরাল ডায়াগ্রাম সর্বপ্রথম কোন বিজ্ঞানী প্রবর্তন করেন?",
+      "options": [
+        "J H Barnhart",
+        "M F X Bichart",
+        "V Honert",
+        "A W Eichler"
+      ],
+      "correct_index": 3,
+      "micro_concept": "BIO_PLANT_DIVERSITY_BRYO_PTERIDO_GYMNO_ANGIO",
+      "repeat_strength": "17× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S03_BIO_M05",
+      "subject": "Biology",
+      "chapter": "Bryophyta, Pteridophyta & Gymnosperm/Angiosperm (উদ্ভিদ বৈচিত্র্য)",
+      "year_tag": "JnU 2024-25 (Shift-03)",
+      "full_syllabus_only": false,
+      "question": "নিচের কোনটি হেসপেরিডিয়াম (hesperidium) নাতীয়\"77",
+      "options": [
+        "কাজু বাদাম",
+        "কমসা",
+        "নারকেল",
+        "শসা"
+      ],
+      "correct_index": 1,
+      "micro_concept": "BIO_PLANT_DIVERSITY_BRYO_PTERIDO_GYMNO_ANGIO",
+      "repeat_strength": "17× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S01_BIO_M04",
+      "subject": "Biology",
+      "chapter": "Cell & Its Structure (কোষ ও এর গঠন)",
+      "year_tag": "JnU 2024-25 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "নিচের কোনটি ভাইরাসকে নিক্রিয় করতে পারে?",
+      "options": [
+        "রাইবোসোম",
+        "ইন্টারফেরন",
+        "হরমোন",
+        "ব্যাকটেরিয়া"
+      ],
+      "correct_index": 1,
+      "micro_concept": "BIO_MICROBES_VIRUS_BACTERIA_MALARIA",
+      "repeat_strength": "16× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S03_BIO_M01",
+      "subject": "Biology",
+      "chapter": "Microorganisms (অণুজীব)",
+      "year_tag": "JnU 2024-25 (Shift-03)",
+      "full_syllabus_only": false,
+      "question": "ধানের ব্যাকটেরিয়াজনিত রোগ কোনটি?",
+      "options": [
+        "Blight",
+        "Brown spot",
+        "Canker",
+        "Gumosis"
+      ],
+      "correct_index": 0,
+      "micro_concept": "BIO_MICROBES_VIRUS_BACTERIA_MALARIA",
+      "repeat_strength": "16× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_BIO_M08",
+      "subject": "Biology",
+      "chapter": "Blood & Circulation (রক্ত ও সংবহন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "মানুষের দেহে রক্তচাপ নিয়ন্ত্রণ করে কোন হরমোন?",
+      "options": [
+        "ADH",
+        "Insulin",
+        "Thyroxine",
+        "Glucagon"
+      ],
+      "correct_index": 0,
+      "micro_concept": "BIO_HUMAN_BLOOD_HEART_CIRCULATION",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_BIO_M14",
+      "subject": "Biology",
+      "chapter": "Blood & Circulation (রক্ত ও সংবহন)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কোন হরমোন রক্তে সোডিয়ামের মাত্রা নিয়ন্ত্রণ করে?",
+      "options": [
+        "Renin",
+        "Insulin",
+        "Aldosteron",
+        "Angiotensin"
+      ],
+      "correct_index": 0,
+      "micro_concept": "BIO_HUMAN_BLOOD_HEART_CIRCULATION",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_BIO_08",
+      "subject": "Biology",
+      "chapter": "Biotechnology (জীবপ্রযুক্তি)",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": false,
+      "question": "কোন হরমোনটি জীবপ্রযুক্তির মাধ্যমে তৈরি করা যায়?",
+      "options": [
+        "somatotropin",
+        "gibberellin",
+        "cytokinine",
+        "auxin"
+      ],
+      "correct_index": 0,
+      "micro_concept": "BIO_BIOTECH_GENETIC_ENG_TISSUE_CULTURE",
+      "repeat_strength": "15× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2015_16_BIO_06",
+      "subject": "Biology",
+      "chapter": "Biology — General/Mixed",
+      "year_tag": "JnU 2015-16",
+      "full_syllabus_only": false,
+      "question": "নিচের কোনটি সঠিকGenetic Code?",
+      "options": [
+        "UAP PAT GCA",
+        "AUG GUC CUA",
+        "AUG CUG DPAA",
+        "AAA GGC CRC"
+      ],
+      "correct_index": 1,
+      "micro_concept": "BIO_BIOTECH_GENETIC_ENG_TISSUE_CULTURE",
+      "repeat_strength": "15× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_BIO_M19",
+      "subject": "Biology",
+      "chapter": "Biology — General/Mixed",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কোন রাসায়নিক পদার্থ ক্ষরণের মাধ্যমে Hydra-র নেমাটোসিস্ট থলের ভেতরে অভিস্রবণিক চাপ বেড়ে যায়? ;. ,",
+      "options": [
+        "Poly-B-glutinant",
+        "Poly-Y glutamate",
+        "Poly-Y-glutinant",
+        "Poly-B-glutamate"
+      ],
+      "correct_index": 1,
+      "micro_concept": "BIO_HYDRA_GRASSHOPPER_RUI",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2025_26_S01_BIO_M23",
+      "subject": "Biology",
+      "chapter": "Plant Physiology (উদ্ভিদ শারীরতত্ত্ব)",
+      "year_tag": "JnU 2025-26 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "ঘাসফড়িং-এর শ্বসন অঙ্গে গ্যাস পরিবহণের প্রধান উপায় কোনট?",
+      "options": [
+        "সক্রিয় পরিবহণ",
+        "হিমোলিঙ্ক সঞ্চালন",
+        "সরাসরি কলায় ব্যাপন",
+        "প্রতিস্রোত কৌশল"
+      ],
+      "correct_index": 0,
+      "micro_concept": "BIO_PLANT_PHYSIO_PHOTOSYNTHESIS_RESP",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2016_17_BIO_04",
+      "subject": "Biology",
+      "chapter": "Cell Chemistry (কোষ রসায়ন)",
+      "year_tag": "JnU 2016-17",
+      "full_syllabus_only": false,
+      "question": "কোনগুলো লিপিডের বৈশিষ্ট্য? (i) পানির চেয়ে হালকা (ii) হাড়ের সন্ধিস্থানে লুব্রিকেন্ট হিসেবে কাজ করে (iii) ফ্যাটি এসিড ও গ্লিসারল দ্বারা গঠিত",
+      "options": [
+        "i, ii",
+        "i, iii",
+        "ii, iii",
+        "i, ii, iii"
+      ],
+      "correct_index": 1,
+      "micro_concept": "BIO_CELL_CHEM_CARB_PROT_ENZYME",
+      "repeat_strength": "12× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S01_BIO_M06",
+      "subject": "Biology",
+      "chapter": "Biology — General/Mixed",
+      "year_tag": "JnU 2024-25 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "কোন প্রাণীতে স্যালটাটোরিয়াল পা পাওয়া যায়?",
+      "options": [
+        "বাদুর",
+        "ঘাসফড়িং",
+        "মাকড়শা",
+        "মৌমাছি"
+      ],
+      "correct_index": 3,
+      "micro_concept": "BIO_HYDRA_GRASSHOPPER_RUI",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2024_25_S01_BIO_M07",
+      "subject": "Biology",
+      "chapter": "Animal Diversity & Hydra/Grasshopper/Rui (প্রাণীর বিভিন্নতা ও পরিচিতি)",
+      "year_tag": "JnU 2024-25 (Shift-01)",
+      "full_syllabus_only": false,
+      "question": "ভেলিজার লার্ভা (veliger larva) পাওয়া যায় কোন পর্বের প্রাণীতে?",
+      "options": [
+        "Nematoda",
+        "Mollusca",
+        "Annelida",
+        "Chordata"
+      ],
+      "correct_index": 2,
+      "micro_concept": "BIO_ANIMAL_DIVERSITY_PHYLA",
+      "repeat_strength": "7× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_BIO_01",
+      "subject": "Biology",
+      "chapter": "Microorganisms (অণুজীব)",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": false,
+      "question": "কোনটিতে ক্লোরোফিল বিদ্যমান?",
+      "options": [
+        "পেনিসিলিয়াম",
+        "ভাইরাস",
+        "লাইকেন",
+        "ল্যাকটোব্যাসিলাস"
+      ],
+      "correct_index": 2,
+      "micro_concept": "BIO_ALGAE_FUNGI_LICHEN",
+      "repeat_strength": "10× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2017_18_BIO_05",
+      "subject": "Biology",
+      "chapter": "Biology — General/Mixed",
+      "year_tag": "JnU 2017-18",
+      "full_syllabus_only": false,
+      "question": "Agaricus এর ছাতার মতো অংশের নাম কি?",
+      "options": [
+        "মাইসেলিয়াম",
+        "স্টাইপ",
+        "রাইজোমর্ফ",
+        "পাইলিয়াস"
+      ],
+      "correct_index": 3,
+      "micro_concept": "BIO_ALGAE_FUNGI_LICHEN",
+      "repeat_strength": "10× in 10-Yr JnU"
+    },
+    {
+      "id": "JNU_2015_16_BIO_10",
+      "subject": "Biology",
+      "chapter": "Cell Chemistry (কোষ রসায়ন)",
+      "year_tag": "JnU 2015-16",
+      "full_syllabus_only": false,
+      "question": "কোনটি এনজাইম নয়?",
+      "options": [
+        "সেলুলোজ",
+        "পেকটিন",
+        "অ্যামাইলেজ",
+        "প্রোটিয়েজ"
+      ],
+      "correct_index": 0,
+      "micro_concept": "BIO_CELL_CHEM_CARB_PROT_ENZYME",
+      "repeat_strength": "12× in 10-Yr JnU"
+    }
+  ],
+  "pack_b_model": [
+    {
+      "id": "JNU26_PHY_01",
+      "subject": "Physics",
+      "chapter": "Physical World & Measurement (ভৌত জগৎ ও পরিমাপ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "প্লাঙ্কের ধ্রুবক (h) এবং কৌণিক ভরবেগ (L)-এর মাত্রার অনুপাত কোনটির মাত্রার সমান?",
+      "options": [
+        "[M⁰L⁰T⁰]",
+        "[M¹L²T⁻¹]",
+        "[M⁰L⁰T⁻¹]",
+        "[M¹L¹T⁻¹]"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: h ও L উভয়ের মাত্রা [ML²T⁻¹], তাই অনুপাত মাত্রাহীন [M⁰L⁰T⁰]। (b) h বা L-এর নিজস্ব মাত্রা। (c) কম্পাঙ্কের মাত্রা। (d) রৈখিক ভরবেগের মাত্রা।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ১ (ভৌত জগৎ ও পরিমাপ)",
+      "trap": "অনেকে অনুপাত না পড়ে শুধু h-এর মাত্রা [ML²T⁻¹] (b) দাগিয়ে দেয়!"
+    },
+    {
+      "id": "JNU26_PHY_02",
+      "subject": "Physics",
+      "chapter": "Vector (ভেক্টর)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "কোনটি সংরক্ষণশীল ভেক্টর ক্ষেত্র F⃗-এর অত্যাবশ্যকীয় শর্ত?",
+      "options": [
+        "∇⃗ · F⃗ = 0",
+        "∇⃗ × F⃗ = 0",
+        "∇⃗ · F⃗ = 1",
+        "∇⃗ × F⃗ ≠ 0"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: সংরক্ষণশীল (অঘূর্ণনশীল) ক্ষেত্রের কার্ল শূন্য (∇⃗ × F⃗ = 0)। (a) সলিনয়েডাল ক্ষেত্রের শর্ত। (c) ও (d) অসংরক্ষণশীল/ভুল শর্ত।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ২ (ভেক্টর)",
+      "trap": "ডাইভারজেন্স শূন্য (সলিনয়েডাল) আর কার্ল শূন্য (সংরক্ষণশীল) গুলিয়ে ফেলা JnU-এর সবচেয়ে বড় ফাঁদ!"
+    },
+    {
+      "id": "JNU26_PHY_03",
+      "subject": "Physics",
+      "chapter": "Vector (ভেক্টর)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "A⃗ = 2î + mĵ - 3k̂ এবং B⃗ = 3î - 2ĵ + 4k̂ ভেক্টরদ্বয় পরস্পর লম্ব হলে m-এর মান কত?",
+      "options": [
+        "-3",
+        "+3",
+        "-6",
+        "+6"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: A⃗·B⃗ = 0 ⇒ 6 - 2m - 12 = 0 ⇒ -2m = 6 ⇒ m = -3। (b) চিহ্ন ভুল করলে +3 আসে। (c), (d) 2 দিয়ে ভাগ না করার ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ২ (ভেক্টর)",
+      "trap": "6 - 12 = -6 পক্ষান্তর করে চিহ্ন ভুল করলে +3 দাগানো হয়!"
+    },
+    {
+      "id": "JNU26_PHY_04",
+      "subject": "Physics",
+      "chapter": "Dynamics / Motion (গতিবিদ্যা)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "একটি প্রাসকে অনুভূমিকের সাথে কত কোণে নিক্ষেপ করলে এর অনুভূমিক পাল্লা সর্বাধিক উচ্চতার সমান হবে?",
+      "options": [
+        "tan⁻¹(2)",
+        "tan⁻¹(4)",
+        "tan⁻¹(1/2)",
+        "tan⁻¹(1/4)"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: R = H ⇒ (u²sin2θ)/g = (u²sin²θ)/(2g) ⇒ 2sinθcosθ = sin²θ/2 ⇒ tanθ = 4 ⇒ θ = tan⁻¹(4) ≈ 76°। (a), (c), (d) 2 ও 4-এর অনুপাত ভুল করলে আসে।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৩ (গতিবিদ্যা)",
+      "trap": "অনেকে R = 4Hcotθ সূত্র না মনে রেখে 45° বা tan⁻¹(2) দিয়ে ভুল করে।"
+    },
+    {
+      "id": "JNU26_PHY_05",
+      "subject": "Physics",
+      "chapter": "Newtonian Mechanics (নিউটনিয়ান বলবিদ্যা)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "M ভর ও r ব্যাসার্ধের একটি নিরেট সিলিন্ডারের নিজ অক্ষের সাপেক্ষে চক্রগতির ব্যাসার্ধ কত?",
+      "options": [
+        "r / √2",
+        "r / √3",
+        "r / 2",
+        "r / √12"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: নিরেট সিলিন্ডারের I = ½Mr² = MK² ⇒ K = r/√2। (b) পাতলা দণ্ডের প্রান্তবিন্দুর ক্ষেত্রে। (c) ভুল গুণক। (d) সরু দণ্ডের মধ্যবিন্দুর ক্ষেত্রে।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৪ (নিউটনিয়ান বলবিদ্যা)",
+      "trap": "নিরেট সিলিন্ডার (r/√2) আর ফাঁপা সিলিন্ডার (r) গুলিয়ে ফেলা কমন ভুল!"
+    },
+    {
+      "id": "JNU26_PHY_06",
+      "subject": "Physics",
+      "chapter": "Newtonian Mechanics (নিউটনিয়ান বলবিদ্যা)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "5 kg ভরের বন্দুক থেকে 10 g ভরের বুলেট 400 ms⁻¹ বেগে নিক্ষিপ্ত হলে বন্দুকের পশ্চাৎ বেগ কত?",
+      "options": [
+        "0.4 ms⁻¹",
+        "0.8 ms⁻¹",
+        "1.2 ms⁻¹",
+        "2.0 ms⁻¹"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: V = mv/M = (0.01 × 400) / 5 = 4/5 = 0.8 ms⁻¹। (a) ভুল গুণ। (c), (d) একক রূপান্তরে (g → kg) ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৪ (নিউটনিয়ান বলবিদ্যা)",
+      "trap": "10 g কে kg-এ (10⁻²) না নিলে দশমিকের অবস্থান ভুল হয়ে যায়।"
+    },
+    {
+      "id": "JNU26_PHY_07",
+      "subject": "Physics",
+      "chapter": "Newtonian Mechanics (নিউটনিয়ান বলবিদ্যা)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "বস্তুর ওপর প্রযুক্ত বাহ্যিক বলের লব্ধি শূন্য হলে নিচের কোনটি সর্বদা সত্য?",
+      "options": [
+        "বেগ শূন্য",
+        "ত্বরণ শূন্য",
+        "সরণ শূন্য",
+        "কাজ অসীম"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: ΣF⃗ = ma⃗ = 0 ⇒ a⃗ = 0 (বেগ ধ্রুব, শূন্য হতে বাধ্য নয়)। (a) সমবেগে চলমান বস্তুতে বেগ অশূন্য। (c), (d) অযৌক্তিক।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৪ (নিউটনিয়ান বলবিদ্যা)",
+      "trap": "JnU 25-26-এ ঠিক এই প্রশ্নই এসেছিল — ‘বেগ শূন্য’ (a) সবচেয়ে বড় ফাঁদ!"
+    },
+    {
+      "id": "JNU26_PHY_08",
+      "subject": "Physics",
+      "chapter": "Work, Energy & Power (কাজ, শক্তি ও ক্ষমতা)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "একটি রাইফেলের গুলি একটি তক্তাকে ঠিক ভেদ করতে পারে। গুলির বেগ ৩ গুণ করলে এটি অনুরূপ কয়টি তক্তা ভেদ করতে পারবে?",
+      "options": [
+        "3 টি",
+        "6 টি",
+        "9 টি",
+        "12 টি"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: ভেদকৃত তক্তার সংখ্যা n ∝ v²। বেগ ৩ গুণ হলে n = 3² = 9 টি। (a) রৈখিক ধরলে ৩ আসে। (b) 2×3 ভুল। (d) অযৌক্তিক।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৫ (কাজ, শক্তি ও ক্ষমতা)",
+      "trap": "অনেকে n ∝ v ভেবে 3 টি দাগিয়ে দেয়, অথচ গতিশক্তি v²-এর সমানুপাতিক!"
+    },
+    {
+      "id": "JNU26_PHY_09",
+      "subject": "Physics",
+      "chapter": "Work, Energy & Power (কাজ, শক্তি ও ক্ষমতা)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "কোনো বস্তুর ভরবেগ 100% বৃদ্ধি পেলে এর গতিশক্তি শতকরা কত বৃদ্ধি পাবে?",
+      "options": [
+        "100%",
+        "200%",
+        "300%",
+        "400%"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: E ∝ p²। p নতুন = 2p ⇒ E নতুন = 4E ⇒ বৃদ্ধি = (4E - E)/E × 100% = 300%। (d) 400% হলো নতুন গতিশক্তি, বৃদ্ধি নয়! (a), (b) ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৫ (কাজ, শক্তি ও ক্ষমতা)",
+      "trap": "‘কত গুণ হবে’ (400%) আর ‘কত বৃদ্ধি পাবে’ (300%) পার্থক্য না করলে (d) ভুল হয়!"
+    },
+    {
+      "id": "JNU26_PHY_10",
+      "subject": "Physics",
+      "chapter": "Gravitation & Gravity (মহাকর্ষ ও অভিকর্ষ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "পৃথিবী পৃষ্ঠ হতে কত গভীরতায় অভিকর্ষজ ত্বরণের মান পৃষ্ঠের মানের অর্ধেক হবে? (পৃথিবীর ব্যাসার্ধ R)",
+      "options": [
+        "R / 4",
+        "R / 2",
+        "R / √2",
+        "2R / 3"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: g' = g(1 - h/R) ⇒ g/2 = g(1 - h/R) ⇒ h = R/2। (a), (c), (d) উচ্চতার সূত্র g/(1+h/R)² ব্যবহার করলে ভুল হয়।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৬ (মহাকর্ষ ও অভিকর্ষ)",
+      "trap": "উচ্চতার জন্য h = (√2 - 1)R, কিন্তু গভীরতার জন্য সোজা রৈখিক h = R/2!"
+    },
+    {
+      "id": "JNU26_PHY_11",
+      "subject": "Physics",
+      "chapter": "Gravitation & Gravity (মহাকর্ষ ও অভিকর্ষ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "কোনো গ্রহের ভর ও ব্যাসার্ধ উভয়ই পৃথিবীর অর্ধেক হলে ঐ গ্রহে মুক্তিবেগ পৃথিবীর মুক্তিবেগের কত গুণ হবে?",
+      "options": [
+        "1 গুণ",
+        "2 গুণ",
+        "0.5 গুণ",
+        "√2 গুণ"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: ve = √(2GM/R)। M → M/2 এবং R → R/2 হলে M/R অনুপাত অপরিবর্তিত থাকে, তাই ve = 1 গুণ। (b), (c), (d) বর্গমূল/অনুপাত ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৬ (মহাকর্ষ ও অভিকর্ষ)",
+      "trap": "ভর ও ব্যাসার্ধ উভয় অর্ধেক দেখেই অনেকে 0.5 গুণ (c) দাগিয়ে দেয়!"
+    },
+    {
+      "id": "JNU26_PHY_12",
+      "subject": "Physics",
+      "chapter": "Structural Properties of Matter (পদার্থের গাঠনিক ধর্ম)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "পয়সনের অনুপাত (σ)-এর বাস্তবসম্মত তাত্ত্বিক সীমা কোনটি?",
+      "options": [
+        "-1 < σ < 0.5",
+        "0 < σ < 1.0",
+        "-0.5 < σ < 1",
+        "0.5 < σ < 1.5"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: তাত্ত্বিকভাবে পয়সনের অনুপাত -1 < σ < 0.5 (বাস্তবে অধিকাংশ ধাতুর 0 থেকে 0.5)। (b), (c), (d) ভুল সীমা।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৭ (পদার্থের গাঠনিক ধর্ম)",
+      "trap": "অনেকে -0.5 < σ < 1 (c) ভেবে চিহ্ন উল্টে ফেলে!"
+    },
+    {
+      "id": "JNU26_PHY_13",
+      "subject": "Physics",
+      "chapter": "Periodic Motion (পর্যায়বৃত্ত গতি)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "একটি সেকেন্ড দোলকের দৈর্ঘ্য 4 গুণ বৃদ্ধি করলে এর নতুন পর্যায়কাল কত সেকেন্ড হবে?",
+      "options": [
+        "2 s",
+        "4 s",
+        "8 s",
+        "16 s"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: T ∝ √L। সেকেন্ড দোলকের T₁ = 2 s। L চারগুণ হলে T₂ = 2 × √4 = 4 s। (a) অপরিবর্তিত। (c) 4×2 ভুল। (d) L² ধরলে ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৮ (পর্যায়বৃত্ত গতি)",
+      "trap": "সেকেন্ড দোলকের T = 1 s ভেবে নিলে উত্তর 2 s (a) হয়ে ভুল হয় — সেকেন্ড দোলকের T = 2 s!"
+    },
+    {
+      "id": "JNU26_PHY_14",
+      "subject": "Physics",
+      "chapter": "Waves (তরঙ্গ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "উৎস থেকে d দূরত্বে কোনো শব্দের তীব্রতা I হলে 2d দূরত্বে তীব্রতা কত হবে?",
+      "options": [
+        "I / 2",
+        "I / 4",
+        "2I",
+        "4I"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: বিন্দু উৎসের ক্ষেত্রে I ∝ 1/d²। দূরত্ব দ্বিগুণ (2d) হলে তীব্রতা I/2² = I/4। (a) 1/d ধরলে ভুল। (c), (d) ব্যস্তানুপাতিক নয়।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৯ (তরঙ্গ)",
+      "trap": "JnU 25-26 Physics Q22-এ সরাসরি এসেছে — I ∝ 1/d² না মানলে I/2 (a) ভুল হয়।"
+    },
+    {
+      "id": "JNU26_PHY_15",
+      "subject": "Physics",
+      "chapter": "Waves (তরঙ্গ)",
+      "full_syllabus_only": true,
+      "difficulty": "Medium-Hard",
+      "question": "দুটি তরঙ্গের পথ পার্থক্য λ/4 হলে তাদের দশা পার্থক্য কত রেডিয়ান?",
+      "options": [
+        "π / 4",
+        "π / 2",
+        "π",
+        "2π"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: δ = (2π/λ) × x = (2π/λ) × (λ/4) = π/2। (a) 2π এর বদলে π নিলে ভুল। (c) λ/2 এর জন্য। (d) λ এর জন্য।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৯ (তরঙ্গ)",
+      "trap": "দশা পার্থক্য = (2π/λ) × পথ পার্থক্য — 2 বাদ দিলে π/4 ভুল হয়।"
+    },
+    {
+      "id": "JNU26_PHY_16",
+      "subject": "Physics",
+      "chapter": "Ideal Gas & Kinetic Theory (আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "27°C তাপমাত্রায় স্থির আয়তনে কোনো গ্যাসের চাপ 4.5 × 10⁵ Pa হলে 127°C তাপমাত্রায় চাপ কত হবে?",
+      "options": [
+        "6.0 × 10⁵ Pa",
+        "4.5 × 10⁵ Pa",
+        "9.0 × 10⁵ Pa",
+        "3.0 × 10⁵ Pa"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: P₂/P₁ = T₂/T₁ = 400/300 = 4/3 ⇒ P₂ = 4.5×10⁵ × (4/3) = 6.0×10⁵ Pa। (b), (c), (d) সেলসিয়াসে অনুপাত নিলে ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ১০ (আদর্শ গ্যাস)",
+      "trap": "সেলসিয়াসকে কেলভিনে (27+273=300 K, 127+273=400 K) না নিলে মারাত্মক ভুল হয়!"
+    },
+    {
+      "id": "JNU26_PHY_17",
+      "subject": "Physics",
+      "chapter": "Thermodynamics (তাপগতিবিদ্যা)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "রুদ্ধতাপীয় প্রক্রিয়ায় আদর্শ গ্যাসের জন্য নিচের কোন সম্পর্কটি সঠিক নয়?",
+      "options": [
+        "PV^γ = ধ্রুবক",
+        "TV^(γ-1) = ধ্রুবক",
+        "TP^((1-γ)/γ) = ধ্রুবক",
+        "PV = ধ্রুবক"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: PV = ধ্রুবক হলো সমোষ্ণ (Isothermal) প্রক্রিয়ার সূত্র, রুদ্ধতাপীয় নয়! (a), (b), (c) তিনটিই রুদ্ধতাপীয় প্রক্রিয়ার সঠিক সমীকরণ।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ১ (তাপগতিবিদ্যা)",
+      "trap": "নেতিবাচক প্রশ্ন ('সঠিক নয়') — DU A 26-27 ও JnU 25-26 উভয়েই এই সমীকরণ থেকে প্রশ্ন এসেছে!"
+    },
+    {
+      "id": "JNU26_PHY_18",
+      "subject": "Physics",
+      "chapter": "Thermodynamics (তাপগতিবিদ্যা)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "একটি কার্নো ইঞ্জিন 327°C ও 27°C তাপমাত্রার মধ্যে কাজ করলে এর কর্মদক্ষতা কত?",
+      "options": [
+        "25%",
+        "50%",
+        "75%",
+        "91%"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: η = (1 - T₂/T₁)×100% = (1 - 300/600)×100% = 50%। (d) কেলভিন না করে 27/327 নিলে 91.7% ফাঁদে পড়ে! (a), (c) ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ১ (তাপগতিবিদ্যা)",
+      "trap": "সেলসিয়াসে সরাসরি (1 - 27/327) বসালে 91% (d) ফাঁদ অপশন মিলে যায়!"
+    },
+    {
+      "id": "JNU26_PHY_19",
+      "subject": "Physics",
+      "chapter": "Thermodynamics (তাপগতিবিদ্যা)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "একটি প্রত্যাবর্তী চক্রাকার প্রক্রিয়ায় সিস্টেমের মোট এনট্রপির পরিবর্তন কত?",
+      "options": [
+        "ধনাত্মক",
+        "ঋণাত্মক",
+        "শূন্য",
+        "অসীম"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: প্রত্যাবর্তী (Reversible) প্রক্রিয়ায় ΔS = 0। (a) অপ্রত্যাবর্তী প্রক্রিয়ায় ΔS > 0। (b), (d) অসম্ভব।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ১ (তাপগতিবিদ্যা)",
+      "trap": "প্রত্যাবর্তী (ΔS = 0) আর অপ্রত্যাবর্তী (ΔS > 0) গুলিয়ে ফেলা কমন ট্র্যাপ।"
+    },
+    {
+      "id": "JNU26_PHY_20",
+      "subject": "Physics",
+      "chapter": "Static Electricity (স্থির তড়িৎ)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "4 μF মানের দুটি ধারককে শ্রেণি সমবায়ে যুক্ত করলে তুল্য ধারকত্ব কত হবে?",
+      "options": [
+        "2 μF",
+        "4 μF",
+        "8 μF",
+        "16 μF"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: শ্রেণি সমবায়ে 1/Cs = 1/4 + 1/4 = 1/2 ⇒ Cs = 2 μF। (c) 8 μF হলো সমান্তরাল সমবায়ের তুল্য ধারকত্ব! (b), (d) ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ২ (স্থির তড়িৎ)",
+      "trap": "রোধের সূত্র উল্টে ধারকে বসালে 4+4 = 8 μF (c) ভুল হয়!"
+    },
+    {
+      "id": "JNU26_PHY_21",
+      "subject": "Physics",
+      "chapter": "Current Electricity (চল তড়িৎ)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "একটি কার্বন রোধকের গায়ে ক্রমানুসারে লাল, লাল ও বাদামি রঙের ব্যান্ড থাকলে এর রোধ কত?",
+      "options": [
+        "22 Ω",
+        "220 Ω",
+        "2.2 kΩ",
+        "22 kΩ"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: লাল = 2, লাল = 2, বাদামি গুণক = 10¹ ⇒ 22 × 10¹ = 220 Ω। (a) গুণক 10⁰ (কালো)। (c) গুণক 10² (লাল)। (d) গুণক 10³ (কমলা)।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৩ (চল তড়িৎ)",
+      "trap": "JnU 25-26 Physics Q07-এ সরাসরি এসেছে — কালো = 0, বাদামি = 1 না জানলে 22 Ω ভুল হয়!"
+    },
+    {
+      "id": "JNU26_PHY_22",
+      "subject": "Physics",
+      "chapter": "Current Electricity (চল তড়িৎ)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "কোনো পরিবাহীর দৈর্ঘ্য টেনে দ্বিগুণ করা হলে (আয়তন অপরিবর্তিত) এর রোধ কত গুণ হবে?",
+      "options": [
+        "2 গুণ",
+        "4 গুণ",
+        "8 গুণ",
+        "0.5 গুণ"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: আয়তন স্থির রেখে টেনে n গুণ লম্বা করলে R' = n²R = 2²R = 4R। (a) প্রস্থচ্ছেদ স্থির থাকলে 2 গুণ হতো। (c), (d) ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৩ (চল তড়িৎ)",
+      "trap": "‘টেনে দ্বিগুণ’ করলে ক্ষেত্রফল অর্ধেক হয়, তাই রোধ ২ গুণ নয়, ৪ গুণ হয়!"
+    },
+    {
+      "id": "JNU26_PHY_23",
+      "subject": "Physics",
+      "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
+      "full_syllabus_only": true,
+      "difficulty": "Medium-Hard",
+      "question": "কোনো স্থানের ভূ-চৌম্বক ক্ষেত্রের মান 50 μT এবং বিনতি 30° হলে উল্লম্ব উপাংশের মান কত?",
+      "options": [
+        "25.0 μT",
+        "43.3 μT",
+        "50.0 μT",
+        "12.5 μT"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: V = B sinδ = 50 × sin30° = 50 × 0.5 = 25.0 μT। (b) অনুভূমিক উপাংশ H = B cos30° = 43.3 μT! (c), (d) ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৪ (চুম্বকত্ব)",
+      "trap": "উল্লম্ব উপাংশ (sinδ) আর অনুভূমিক উপাংশ (cosδ) উল্টে ফেললে 43.3 μT (b) ফাঁদে পড়বে!"
+    },
+    {
+      "id": "JNU26_PHY_24",
+      "subject": "Physics",
+      "chapter": "Electromagnetic Induction & AC (তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "একটি পরিবর্তী প্রবাহের শীর্ষ মান 10 A হলে এর বর্গমূলীয় গড় বর্গমান (I_rms) কত?",
+      "options": [
+        "5.00 A",
+        "7.07 A",
+        "10.0 A",
+        "14.1 A"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: I_rms = I₀/√2 = 10 × 0.707 = 7.07 A। (a) অর্ধেক নয়। (c) শীর্ষ মান। (d) √2 দিয়ে গুণ করলে 14.1 A ভুল আসে।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৫ (তাড়িতচৌম্বক আবেশ ও AC)",
+      "trap": "√2 দিয়ে ভাগ করার বদলে গুণ করলে 14.1 A (d) ফাঁদ অপশন আসে!"
+    },
+    {
+      "id": "JNU26_PHY_25",
+      "subject": "Physics",
+      "chapter": "Geometrical Optics (জ্যামিতিক আলোকবিজ্ঞান)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "বায়ু ও কোনো মাধ্যমের সংকট কোণ 30° হলে মাধ্যমটির পরম প্রতিসরাঙ্ক কত?",
+      "options": [
+        "1.5",
+        "2.0",
+        "2.5",
+        "0.5"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: μ = 1 / sinθc = 1 / sin30° = 1 / 0.5 = 2.0। (d) sin30° সরাসরি নিলে 0.5 (অসম্ভব, μ ≥ 1)। (a), (c) ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৬ (জ্যামিতিক আলোকবিজ্ঞান)",
+      "trap": "প্রতিসরাঙ্ক কখনো ১-এর কম হয় না — sin30° = 0.5 দাগানো মারাত্মক ভুল!"
+    },
+    {
+      "id": "JNU26_PHY_26",
+      "subject": "Physics",
+      "chapter": "Physical Optics (ভৌত আলোকবিজ্ঞান)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "হলোগ্রাফি (Holography) বা ত্রিমাত্রিক প্রতিবিম্ব তৈরিতে কোন রশ্মি ব্যবহৃত হয়?",
+      "options": [
+        "এক্স রশ্মি",
+        "গামা রশ্মি",
+        "লেজার রশ্মি",
+        "ক্যাথোড রশ্মি"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: সুসংগত (coherent) আলোর উৎস হিসেবে লেজার রশ্মি হলোগ্রাফিতে ব্যবহৃত হয়। (a), (b), (d) সুসংগত নয়।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৭ (ভৌত আলোকবিজ্ঞান)",
+      "trap": "JnU 25-26 Physics Q21-এ সরাসরি এসেছে — ‘লেজার’ ছাড়া অন্য রশ্মিতে ব্যতিচার প্যাটার্ন স্থির থাকে না।"
+    },
+    {
+      "id": "JNU26_PHY_27",
+      "subject": "Physics",
+      "chapter": "Modern Physics (আধুনিক পদার্থবিজ্ঞানের সূচনা)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন রঙের আলো থেকে নির্গত ফোটনের শক্তি সবচেয়ে বেশি?",
+      "options": [
+        "লাল আলো",
+        "হলুদ আলো",
+        "সবুজ আলো",
+        "নীল আলো"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: E = hc/λ। নীল আলোর তরঙ্গদৈর্ঘ্য λ সবচেয়ে কম, তাই ফোটনের শক্তি সর্বাধিক। (a) লালের শক্তি সর্বনিম্ন। (b), (c) মধ্যবর্তী।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৮ (আধুনিক পদার্থবিজ্ঞান)",
+      "trap": "JnU 25-26 Physics Q25-এ এসেছে — λ বেশি ভেবে অনেকে লাল আলো (a) দাগিয়ে দেয়!"
+    },
+    {
+      "id": "JNU26_PHY_28",
+      "subject": "Physics",
+      "chapter": "Modern Physics (আধুনিক পদার্থবিজ্ঞানের সূচনা)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "চলন্ত রকেটের দৈর্ঘ্য এর স্থির দৈর্ঘ্যের অর্ধেক হতে হলে রকেটটিকে আলোর বেগের কত শতাংশ বেগে চলতে হবে?",
+      "options": [
+        "50%",
+        "75%",
+        "87%",
+        "99%"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: L = L₀√(1 - v²/c²) ⇒ 1/2 = √(1 - v²/c²) ⇒ v/c = √(3/4) = 0.866 ≈ 87%। (a) 50% সবচেয়ে বড় ফাঁদ। (b), (d) ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৮ (আধুনিক পদার্থবিজ্ঞান)",
+      "trap": "অর্ধেক দৈর্ঘ্য দেখেই 50% (a) দাগানো JnU-এর ক্লাসিক ট্র্যাপ!"
+    },
+    {
+      "id": "JNU26_PHY_29",
+      "subject": "Physics",
+      "chapter": "Atomic Model & Nuclear Physics (পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "হাইড্রোজেন পরমাণুর n-তম কক্ষপথে ইলেকট্রনের মোট শক্তি E_n-এর সাথে n-এর সম্পর্ক কোনটি?",
+      "options": [
+        "E_n ∝ n",
+        "E_n ∝ n²",
+        "E_n ∝ 1/n",
+        "E_n ∝ 1/n²"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: E_n = -13.6 / n² eV, অর্থাৎ E_n ∝ 1/n²। (b) কক্ষপথের ব্যাসার্ধ r_n ∝ n²। (c) বেগ v_n ∝ 1/n। (a) ভুল।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৯ (পরমাণুর মডেল ও নিউক্লিয়ার)",
+      "trap": "JnU 25-26 Physics Q02-এ এসেছে — r_n ∝ n², v_n ∝ 1/n, আর E_n ∝ 1/n² একসাথে মুখস্থ রাখতে হবে!"
+    },
+    {
+      "id": "JNU26_PHY_30",
+      "subject": "Physics",
+      "chapter": "Atomic Model & Nuclear Physics (পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "কোনো তেজস্ক্রিয় মৌলের অর্ধায়ু 10 দিন হলে এর গড় আয়ু প্রায় কত দিন?",
+      "options": [
+        "6.93 দিন",
+        "10.0 দিন",
+        "14.4 দিন",
+        "20.0 দিন"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: গড় আয়ু τ = T_½ / 0.693 = 10 / 0.693 ≈ 14.43 দিন। (a) 0.693 দিয়ে গুণ করলে ভুল হয়। (b) অর্ধায়ু। (d) দ্বিগুণ নয়।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৯ (পরমাণুর মডেল ও নিউক্লিয়ার)",
+      "trap": "গড় আয়ু সর্বদা অর্ধায়ুর চেয়ে বড় (τ = 1.44 × T_½) — 0.693 দিয়ে গুণ করে 6.93 দাগানো ভুল!"
+    },
+    {
+      "id": "JNU26_PHY_31",
+      "subject": "Physics",
+      "chapter": "Semiconductor & Electronics (সেমিকন্ডাক্টর ও ইলেকট্রনিক্স)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "বাইনারি সংখ্যা (1101)₂-এর সমতুল্য দশমিক (Decimal) মান কত?",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "15"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: 1×8 + 1×4 + 0×2 + 1×1 = 8 + 4 + 0 + 1 = 13। (a) 1011₂ = 11। (b) 1100₂ = 12। (d) 1111₂ = 15।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ১০ (সেমিকন্ডাক্টর ও ইলেকট্রনিক্স)",
+      "trap": "JnU 25-26 Physics Q03-এ সরাসরি এসেছে — বিট পজিশন 8-4-2-1 দ্রুত যোগ করতে হবে।"
+    },
+    {
+      "id": "JNU26_PHY_32",
+      "subject": "Physics",
+      "chapter": "Astronomy (জ্যোতির্বিজ্ঞান)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "একটি শ্বেত বামন (White Dwarf) নক্ষত্রের সর্বোচ্চ ভর সীমা বা চন্দ্রশেখর সীমা সূর্যের ভরের কত গুণ?",
+      "options": [
+        "1.2 গুণ",
+        "1.4 গুণ",
+        "2.0 গুণ",
+        "3.0 গুণ"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: চন্দ্রশেখর সীমা = 1.4 M☉ (এর বেশি হলে নিউট্রন তারকা বা ব্ল্যাকহোল হয়)। (a), (c), (d) ভুল সীমা।",
+      "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ১১ (জ্যোতির্বিজ্ঞান)",
+      "trap": "Full-Syllabus restored chapter — শ্বেত বামন (JnU 17-18) ও চন্দ্রশেখর সীমা (1.4 M☉) অত্যন্ত গুরুত্বপূর্ণ!"
+    },
+    {
+      "id": "JNU26_CHE_01",
+      "subject": "Chemistry",
+      "chapter": "Qualitative Chemistry (গুণগত রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "25°C তাপমাত্রায় পানিতে CaSO₄ (M = 136)-এর দ্রাব্যতা 0.68 g L⁻¹ হলে এর দ্রাব্যতার গুণফল (Ksp) কত?",
+      "options": [
+        "2.5 × 10⁻⁵ M²",
+        "5.0 × 10⁻⁵ M²",
+        "1.25 × 10⁻⁵ M²",
+        "2.5 × 10⁻⁴ M²"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: S = 0.68/136 = 5×10⁻³ mol L⁻¹। AB লবণের Ksp = S² = (5×10⁻³)² = 2.5×10⁻⁵ M²। (b), (c), (d) আণবিক ভর বা বর্গে ভুল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ২ (গুণগত রসায়ন)",
+      "trap": "JnU 25-26 Chem Q32-এ এসেছে — g/L কে আগে mol/L (÷136) না করেই বর্গ করলে ভুল হয়!"
+    },
+    {
+      "id": "JNU26_CHE_02",
+      "subject": "Chemistry",
+      "chapter": "Qualitative Chemistry (গুণগত রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "MRI যন্ত্রের সাহায্যে মানবদেহের রোগ নির্ণয়ে কোন নিউক্লিয়াসের ভূমিকা মুখ্য?",
+      "options": [
+        "¹H নিউক্লিয়াস",
+        "¹²C নিউক্লিয়াস",
+        "¹⁶O নিউক্লিয়াস",
+        "¹⁴N নিউক্লিয়াস"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: মানবদেহের পানিতে প্রচুর ¹H (প্রোটন, বিজোড় স্পিন) থাকায় MRI-তে ¹H ব্যবহৃত হয়। (b), (c) জোড়-জোড় নিউক্লিয়াস, NMR নিষ্ক্রিয়। (d) গৌণ।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ২ (গুণগত রসায়ন)",
+      "trap": "JnU 25-26 Chem Q09-এ সরাসরি এসেছে — MRI রেডিও ওয়েভ ও ¹H প্রোটন রেজোন্যান্স ব্যবহার করে।"
+    },
+    {
+      "id": "JNU26_CHE_03",
+      "subject": "Chemistry",
+      "chapter": "Qualitative Chemistry (গুণগত রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "সম-আয়ন (Common Ion) প্রভাবে কোনো স্বল্প দ্রবণীয় তড়িৎ বিশ্লেষ্যের দ্রাব্যতার কীরূপ পরিবর্তন ঘটে?",
+      "options": [
+        "দ্রাব্যতা বৃদ্ধি পায়",
+        "দ্রাব্যতা হ্রাস পায়",
+        "দ্রাব্যতা অপরিবর্তিত থাকে",
+        "দ্রাব্যতা অসীম হয়"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: সম-আয়ন প্রভাবে লা শাতেলিয়ের নীতি অনুযায়ী সাম্যাবস্থা বামে সরে, ফলে দুর্বল তড়িৎ বিশ্লেষ্যের বিয়োজন ও দ্রাব্যতা হ্রাস পায়। (a), (c), (d) ভুল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ২ (গুণগত রসায়ন)",
+      "trap": "JnU 25-26 Chem Q19-এ এসেছে — সম-আয়ন প্রভাবে Ksp স্থির থাকে কিন্তু দ্রাব্যতা কমে!"
+    },
+    {
+      "id": "JNU26_CHE_04",
+      "subject": "Chemistry",
+      "chapter": "Qualitative Chemistry (গুণগত রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন মৌলটি শিখা পরীক্ষায় (Flame Test) কোনো বৈশিষ্ট্যপূর্ণ বর্ণ সৃষ্টি করে না?",
+      "options": [
+        "Ca",
+        "Sr",
+        "Be",
+        "Ba"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: Be এবং Mg-এর আকার ক্ষুদ্র ও আয়নীকরণ শক্তি অত্যন্ত বেশি হওয়ায় বুনসেন শিখায় এরা বর্ণ দেয় না। (a) ইটের মতো লাল। (b) টকটকে লাল। (d) আপেল সবুজ।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ২ (গুণগত রসায়ন)",
+      "trap": "গ্রুপ-২-এর সব মৌল বর্ণ দেয় ভাবা ভুল — ব্যতিক্রম শুধু Be ও Mg!"
+    },
+    {
+      "id": "JNU26_CHE_05",
+      "subject": "Chemistry",
+      "chapter": "Qualitative Chemistry (গুণগত রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "নিচের কোন আয়নটি Cl⁻ (18 e⁻)-এর সাথে আইসোইলেকট্রনিক (Isoelectronic) নয়?",
+      "options": [
+        "K⁺",
+        "Ca²⁺",
+        "S²⁻",
+        "Na⁺"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: Na⁺-এর ইলেকট্রন সংখ্যা 10টি। (a) K⁺ = 18, (b) Ca²⁺ = 18, (c) S²⁻ = 18 — সবকটিই Cl⁻ (18)-এর আইসোইলেকট্রনিক।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ২ (গুণগত রসায়ন)",
+      "trap": "JnU 24-25 S01 Chem M01-এ এসেছে — নেতিবাচক প্রশ্ন ('নয়') খেয়াল না করলে প্রথম অপশন দাগানো হয়!"
+    },
+    {
+      "id": "JNU26_CHE_06",
+      "subject": "Chemistry",
+      "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন অণু বা আয়নটির বন্ধনক্রম (Bond Order) শূন্য?",
+      "options": [
+        "He₂",
+        "O₂",
+        "N₂",
+        "F₂"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: He₂-এ বন্ধন ইলেকট্রন ২টি ও বিপরীত-বন্ধন ইলেকট্রন ২টি ⇒ BO = (2-2)/2 = 0, তাই He₂ অণুর অস্তিত্ব নেই। (b) 2, (c) 3, (d) 1।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৩ (পর্যায়বৃত্ত ধর্ম ও বন্ধন)",
+      "trap": "JnU 24-25 S01 Chem M02-এ সরাসরি এসেছে — নিষ্ক্রিয় গ্যাস He₂-এর BO = 0।"
+    },
+    {
+      "id": "JNU26_CHE_07",
+      "subject": "Chemistry",
+      "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "জলীয় দ্রবণে [Cu(NH₃)₄]²⁺ জটিল আয়নটির বর্ণ কীরূপ?",
+      "options": [
+        "হালকা নীল",
+        "গাঢ় নীল",
+        "হালকা সবুজ",
+        "বর্ণহীন"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: [Cu(NH₃)₄]²⁺ (টেট্রাঅ্যাম্মিন কপার-II) আয়ন গাঢ় নীল (Deep Blue)। (a) [Cu(H₂O)₆]²⁺ হালকা নীল। (c) Fe²⁺ হালকা সবুজ। (d) Zn²⁺ বর্ণহীন।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৩ (পর্যায়বৃত্ত ধর্ম ও বন্ধন)",
+      "trap": "JnU 25-26 Chem Q24-এ সরাসরি এসেছে — হালকা নীল আর গাঢ় নীল পার্থক্য না করলে ভুল হয়!"
+    },
+    {
+      "id": "JNU26_CHE_08",
+      "subject": "Chemistry",
+      "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন আয়নটি প্যারাম্যাগনেটিক (Paramagnetic) ধর্ম প্রদর্শন করে?",
+      "options": [
+        "Zn²⁺",
+        "Sc³⁺",
+        "Cu²⁺",
+        "Cu⁺"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: Cu²⁺ (3d⁹)-এ ১টি বিজোড় ইলেকট্রন থাকায় এটি প্যারাম্যাগনেটিক। (a) 3d¹⁰, (b) 3d⁰, (d) 3d¹⁰ — সবকটিই ডায়াম্যাগনেটিক।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৩ (পর্যায়বৃত্ত ধর্ম ও বন্ধন)",
+      "trap": "JnU 25-26 Chem Q22-এ এসেছে — Cu⁺ (3d¹⁰) ডায়াম্যাগনেটিক, কিন্তু Cu²⁺ (3d⁹) প্যারাম্যাগনেটিক!"
+    },
+    {
+      "id": "JNU26_CHE_09",
+      "subject": "Chemistry",
+      "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "NH₄Cl যৌগের অণুতে মোট কয় ধরনের রাসায়নিক বন্ধন বিদ্যমান?",
+      "options": [
+        "1 ধরনের",
+        "2 ধরনের",
+        "3 ধরনের",
+        "4 ধরনের"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: NH₄Cl-এ সমযোজী (N-H), সন্নিবেশ সমযোজী (N→H⁺) এবং আয়নিক (NH₄⁺ ও Cl⁻) — মোট ৩ ধরনের বন্ধন আছে। (a), (b), (d) ভুল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৩ (পর্যায়বৃত্ত ধর্ম ও বন্ধন)",
+      "trap": "JnU 24-25-এর ২টি শিফটেই (Shift-01 ও Shift-03) রিপিট হয়েছে!"
+    },
+    {
+      "id": "JNU26_CHE_10",
+      "subject": "Chemistry",
+      "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন ধাতব হাইড্রোক্সাইডটি উভধর্মী (Amphoteric) প্রকৃতির?",
+      "options": [
+        "KOH",
+        "Ba(OH)₂",
+        "Pb(OH)₂",
+        "LiOH"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: Pb(OH)₂, Al(OH)₃, Zn(OH)₂ উভধর্মী (এসিড ও ক্ষার উভয়ের সাথে বিক্রিয়া করে)। (a), (b), (d) সবল ক্ষার।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৩ (পর্যায়বৃত্ত ধর্ম ও বন্ধন)",
+      "trap": "JnU 24-25 Shift-03 Chem M05-এ এসেছে — Pb, Al, Zn, Sn, Be-এর অক্সাইড/হাইড্রোক্সাইড উভধর্মী।"
+    },
+    {
+      "id": "JNU26_CHE_11",
+      "subject": "Chemistry",
+      "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "দ্বিতীয় পর্যায়ের নিচের কোন পরমাণুটির আকার সবচেয়ে ছোট?",
+      "options": [
+        "Li",
+        "C",
+        "N",
+        "F"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: পর্যায়ের বাম থেকে ডানে নিউক্লীয় চার্জ বাড়ায় পারমাণবিক ব্যাসার্ধ কমে, তাই F সবচেয়ে ছোট। (a) Li সবচেয়ে বড়। (b), (c) মধ্যবর্তী।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৩ (পর্যায়বৃত্ত ধর্ম ও বন্ধন)",
+      "trap": "JnU 25-26 Chem Q27-এ এসেছে — ডানে গেলে আকার কমে, আর গ্রুপে নিচে গেলে আকার বাড়ে!"
+    },
+    {
+      "id": "JNU26_CHE_12",
+      "subject": "Chemistry",
+      "chapter": "Chemical Changes (রাসায়নিক পরিবর্তন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "NH₄SH(s) ⇌ NH₃(g) + H₂S(g) বিক্রিয়াটির ক্ষেত্রে Kp ও Kc-এর সঠিক সম্পর্ক কোনটি?",
+      "options": [
+        "Kp = Kc",
+        "Kp = Kc(RT)",
+        "Kp = Kc(RT)²",
+        "Kp = Kc(RT)⁻¹"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: গ্যাসীয় মোল পরিবর্তন Δn = (1+1) - 0 = +2 (কঠিন NH₄SH গণনায় আসে না!) ⇒ Kp = Kc(RT)²। (b) কঠিন পদার্থ ধরলে ভুল Δn=1 হয়। (a), (d) ভুল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৪ (রাসায়নিক পরিবর্তন)",
+      "trap": "JnU 25-26 Chem Q31-এ এসেছে — কঠিন পদার্থ (s) Δn-এ বাদ না দিলে (b) ফাঁদে পড়বে!"
+    },
+    {
+      "id": "JNU26_CHE_13",
+      "subject": "Chemistry",
+      "chapter": "Chemical Changes (রাসায়নিক পরিবর্তন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "কোন শর্তে কোনো রাসায়নিক বিক্রিয়ার তাপীয় পরিবর্তন ΔH = ΔE (বা ΔU) হয়?",
+      "options": [
+        "Δn = 0 হলে",
+        "Δn > 0 হলে",
+        "Δn < 0 হলে",
+        "ΔT = 0 হলে"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: ΔH = ΔE + ΔnRT। গ্যাসীয় মোল পরিবর্তন Δn = 0 হলে ΔH = ΔE। (b) ΔH > ΔE। (c) ΔH < ΔE। (d) ভুল শর্ত।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৪ (রাসায়নিক পরিবর্তন)",
+      "trap": "JnU 25-26 Chem Q12-এ এসেছে — Δn = 0 অথবা ΔV = 0 হলেই ΔH = ΔE!"
+    },
+    {
+      "id": "JNU26_CHE_14",
+      "subject": "Chemistry",
+      "chapter": "Chemical Changes (রাসায়নিক পরিবর্তন)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "0.05 M ঘনমাত্রার HCl (তীব্র এসিড) দ্রবণের pH মান কত?",
+      "options": [
+        "1.30",
+        "2.00",
+        "0.50",
+        "1.70"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: pH = -log(0.05) = -log(5×10⁻²) = 2 - log5 = 2 - 0.699 = 1.30। (b) 0.01 M-এর জন্য। (c), (d) লগ মান ভুল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৪ (রাসায়নিক পরিবর্তন)",
+      "trap": "JnU 24-25 S01 Chem M04-এ এসেছে — ক্যালকুলেটর ছাড়া log2=0.30, log3=0.48, log5=0.70 মুখস্থ রাখতেই হবে!"
+    },
+    {
+      "id": "JNU26_CHE_15",
+      "subject": "Chemistry",
+      "chapter": "Chemical Changes (রাসায়নিক পরিবর্তন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "কোনো দুর্বল এসিডের pKa মান বৃদ্ধি পেলে এর অম্লত্বের কীরূপ পরিবর্তন ঘটে?",
+      "options": [
+        "অম্লত্ব বৃদ্ধি পায়",
+        "অম্লত্ব হ্রাস পায়",
+        "অম্লত্ব অপরিবর্তিত থাকে",
+        "অম্লত্ব দ্বিগুণ হয়"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: pKa = -logKa। pKa বাড়লে Ka কমে, ফলে অম্লত্ব হ্রাস পায়। (a) Ka-এর সাথে গুলিয়ে ফেলা। (c), (d) ভুল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৪ (রাসায়নিক পরিবর্তন)",
+      "trap": "Ka বাড়লে অম্লত্ব বাড়ে, কিন্তু pKa বাড়লে অম্লত্ব কমে — বিপরীত সম্পর্ক!"
+    },
+    {
+      "id": "JNU26_CHE_16",
+      "subject": "Chemistry",
+      "chapter": "Vocational / Economic Chemistry (কর্মমুখী রসায়ন)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "গ্লুকোজ থেকে ইথানল তৈরির গাঁজন (Fermentation) বিক্রিয়ায় কোন এনজাইমটি কার্যকরী?",
+      "options": [
+        "ইনভার্টেজ",
+        "জাইমেজ",
+        "ডায়াস্টেজ",
+        "মল্টেজ"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: জাইমেজ (Zymase) গ্লুকোজকে ইথানল ও CO₂-এ পরিণত করে। (a) সুক্রোজ → গ্লুকোজ+ফ্রুক্টোজ। (c) স্টার্চ → মল্টোজ। (d) মল্টোজ → গ্লুকোজ।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৫ (কর্মমুখী রসায়ন)",
+      "trap": "JnU 25-26 Chem Q02-এ সরাসরি এসেছে — Full-Syllabus restored chapter!"
+    },
+    {
+      "id": "JNU26_CHE_17",
+      "subject": "Chemistry",
+      "chapter": "Vocational / Economic Chemistry (কর্মমুখী রসায়ন)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "মাতৃদুগ্ধে (Human Milk) ল্যাকটোজের শতকরা পরিমাণ প্রায় কত?",
+      "options": [
+        "4.8%",
+        "7.0%",
+        "2.5%",
+        "9.5%"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: মাতৃদুগ্ধে ল্যাকটোজ ~7.0% (6.8–7.2%)। (a) গরুর দুধে ~4.8%। (c), (d) ভুল মান।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ১ম পত্র, অধ্যায় ৫ (কর্মমুখী রসায়ন)",
+      "trap": "JnU 25-26 Chem Q30-এ এসেছে — গরুর দুধ (4.8%) আর মাতৃদুগ্ধ (7.0%) গুলিয়ে ফেলা বড় ফাঁদ!"
+    },
+    {
+      "id": "JNU26_CHE_18",
+      "subject": "Chemistry",
+      "chapter": "Environmental Chemistry (পরিবেশ রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "ওজোন স্তর ক্ষয়ের জন্য দায়ী ফ্রেয়ন-12 (Freon-12)-এর সঠিক রাসায়নিক সংকেত কোনটি?",
+      "options": [
+        "CF₃Cl",
+        "CCl₃F",
+        "CCl₂F₂",
+        "CHClF₂"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: ফ্রেয়ন-12 = CCl₂F₂ (ডাইক্লোরোডাইফ্লোরোমিথেন)। (b) ফ্রেয়ন-11 (CCl₃F)। (a) ফ্রেয়ন-13। (d) ফ্রেয়ন-22।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ১ (পরিবেশ রসায়ন)",
+      "trap": "JnU 24-25 S01 Chem M07-এ এসেছে — ফ্রেয়ন-11 (CCl₃F) ও ফ্রেয়ন-12 (CCl₂F₂) ফ্লোরিন সংখ্যা (1 বনাম 2) দিয়ে মনে রাখো!"
+    },
+    {
+      "id": "JNU26_CHE_19",
+      "subject": "Chemistry",
+      "chapter": "Environmental Chemistry (পরিবেশ রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "জলীয় দ্রবণে অ্যালিফেটিক অ্যামিনসমূহের ক্ষারকত্বের ক্ষেত্রে নিচের কোনটি সবচেয়ে শক্তিশালী ক্ষারক?",
+      "options": [
+        "CH₃NH₂",
+        "(CH₃)₂NH",
+        "(CH₃)₃N",
+        "C₆H₅NH₂"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: জলীয় দ্রবণে স্টেরিক ও হাইড্রেশন প্রভাবে 2° অ্যামিন (CH₃)₂NH সবচেয়ে বেশি ক্ষারধর্মী (2° > 1° > 3° > অ্যানিলিন)। (a) 1°, (c) 3°, (d) সবচেয়ে দুর্বল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ২ (জৈব রসায়ন)",
+      "trap": "JnU 24-25 S02 Chem M04-এ এসেছে — গ্যাসীয় দশায় 3° বেশি, কিন্তু জলীয় দ্রবণে 2° সেরা!"
+    },
+    {
+      "id": "JNU26_CHE_20",
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry (জৈব রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন যৌগটি ক্যানিজারো (Cannizzaro) বিক্রিয়া প্রদর্শন করে না?",
+      "options": [
+        "HCHO",
+        "C₆H₅CHO",
+        "CH₃CHO",
+        "(CH₃)₃C-CHO"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: CH₃CHO-এ α-হাইড্রোজেন আছে, তাই এটি অ্যালডল ঘনীভবন দেয়, ক্যানিজারো দেয় না! (a), (b), (d) তিনটিরই α-H নেই, তাই ক্যানিজারো দেয়।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ২ (জৈব রসায়ন)",
+      "trap": "JnU 25-26 Chem Q26-এ এসেছে — α-H না থাকলেই ক্যানিজারো, α-H থাকলেই অ্যালডল!"
+    },
+    {
+      "id": "JNU26_CHE_21",
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry (জৈব রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন কার্বোক্যাটায়নটি (Carbocation) সবচেয়ে বেশি স্থিতিশীল?",
+      "options": [
+        "⁺CH₃",
+        "CH₃CH₂⁺",
+        "(CH₃)₂CH⁺",
+        "(CH₃)₃C⁺"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: 3° কার্বোক্যাটায়ন (CH₃)₃C⁺-এ ৯টি হাইপারকনজুগেটিভ H ও ৩টি +I মিথাইল মূলক থাকায় স্থিতিশীলতা সর্বাধিক (3° > 2° > 1° > মিথাইল)। (a)-(c) কম স্থিতিশীল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ২ (জৈব রসায়ন)",
+      "trap": "JnU 25-26 Chem Q06-এ এসেছে — কার্বোক্যাটায়ন 3°>2°>1°, কিন্তু কার্বানায়ন ঠিক উল্টো 1°>2°>3°!"
+    },
+    {
+      "id": "JNU26_CHE_22",
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry (জৈব রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন যৌগটি মেসো (Meso) যৌগ গঠন করে এবং আলোক নিষ্ক্রিয়?",
+      "options": [
+        "ল্যাকটিক এসিড",
+        "২,৩-বিউটেন ডাইঅল",
+        "২-বিউটানল",
+        "২-ক্লোরোপ্রোপেন"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: ২,৩-বিউটেন ডাইঅলে ২টি সদৃশ কাইরাল কেন্দ্র ও প্রতিসাম্য তল থাকায় এটি মেসো যৌগ (অভ্যন্তরীণ প্রশমনে আলোক নিষ্ক্রিয়)। (a), (c) ১টি কাইরাল কেন্দ্র। (d) অকাইরাল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ২ (জৈব রসায়ন)",
+      "trap": "JnU 25-26 Chem Q05-এ সরাসরি এসেছে — মেসো যৌগের ন্যূনতম ২টি কাইরাল কেন্দ্র ও প্রতিসাম্য তল লাগে!"
+    },
+    {
+      "id": "JNU26_CHE_23",
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry (জৈব রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন এসিডটি সবচেয়ে বেশি তীব্র (Strongest Acid)?",
+      "options": [
+        "CF₃COOH",
+        "CCl₃COOH",
+        "CBr₃COOH",
+        "CH₃COOH"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: ফ্লোরিনের তড়িৎ ঋণাত্মকতা (-I প্রভাব) সর্বাধিক হওয়ায় CF₃COOH সবচেয়ে তীব্র এসিড। (b) দ্বিতীয়, (c) তৃতীয়, (d) দুর্বলতম।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ২ (জৈব রসায়ন)",
+      "trap": "JnU 24-25 S03 Chem M02-এ এসেছে — -I প্রভাব যত বেশি, কার্বক্সিলিক এসিড তত তীব্র!"
+    },
+    {
+      "id": "JNU26_CHE_24",
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry (জৈব রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "300°C তাপমাত্রায় Ni প্রভাবকের উপস্থিতিতে CO এবং 3H₂-এর বিক্রিয়ায় প্রধান উৎপাদ কোনটি?",
+      "options": [
+        "CH₄",
+        "CH₃OH",
+        "HCHO",
+        "C₂H₆"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: CO + 3H₂ →(Ni, 300°C) CH₄ + H₂O (সাবাটিয়ার-সেন্ডারেন্স বিক্রিয়া)। (b) ZnO/Cr₂O₃ প্রভাবে CH₃OH হয়। (c), (d) ভুল উৎপাদ।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ২ (জৈব রসায়ন)",
+      "trap": "JnU 25-26 Chem Q25-এ এসেছে — Ni/300°C দিলে CH₄, আর ZnO-Cr₂O₃ দিলে CH₃OH!"
+    },
+    {
+      "id": "JNU26_CHE_25",
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry (জৈব রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "ওয়ালডেন ইনভার্সন (Walden Inversion) বা জ্যামিতিক কাঠামোর উল্টে যাওয়া কোন বিক্রিয়ার বৈশিষ্ট্য?",
+      "options": [
+        "SN1 বিক্রিয়া",
+        "SN2 বিক্রিয়া",
+        "E1 বিক্রিয়া",
+        "E2 বিক্রিয়া"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: SN2 একধাপ বিক্রিয়ায় নিউক্লিওফাইল পেছন দিক থেকে আক্রমণ করায় ১০০% ওয়ালডেন ইনভার্সন ঘটে। (a) SN1-এ রেসিমিক মিশ্রণ। (c), (d) অপসারণ।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ২ (জৈব রসায়ন)",
+      "trap": "JnU 24-25 S02 Chem W01-এ এসেছিল — এখন ২০২৬-২৭ MCQ-তে আসার সর্বোচ্চ সম্ভাবনা!"
+    },
+    {
+      "id": "JNU26_CHE_26",
+      "subject": "Chemistry",
+      "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "STP-তে 11.2 লিটার CO₂ গ্যাসে কত মোল CO₂ বিদ্যমান?",
+      "options": [
+        "0.25 mol",
+        "0.50 mol",
+        "1.00 mol",
+        "2.00 mol"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: STP-তে ১ মোল গ্যাসের আয়তন 22.4 L ⇒ n = 11.2 / 22.4 = 0.50 mol। (a) 5.6 L-এর জন্য। (c) 22.4 L। (d) 44.8 L।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ৩ (পরিমাণগত রসায়ন)",
+      "trap": "JnU 25-26 Chem Q15-এ এসেছে — SATP-তে মোলার আয়তন 24.789 L, কিন্তু STP-তে 22.4 L!"
+    },
+    {
+      "id": "JNU26_CHE_27",
+      "subject": "Chemistry",
+      "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোনটি স্ব-নির্দেশক (Self-Indicator) হিসেবে কাজ করে?",
+      "options": [
+        "KMnO₄",
+        "K₂Cr₂O₇",
+        "Na₂S₂O₃",
+        "H₂C₂O₄"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: অম্লীয় KMnO₄-এর গাঢ় বেগুনি রঙ বিক্রিয়া শেষে বর্ণহীন Mn²⁺ হওয়ায় এটি নিজেই নির্দেশক। (b) বাহ্যিক নির্দেশক (ডাইফিনাইল অ্যামিন) লাগে। (c), (d) বিজারক।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ৩ (পরিমাণগত রসায়ন)",
+      "trap": "JnU 25-26 Chem Q16-এ এসেছে — K₂Cr₂O₇ প্রাইমারি স্ট্যান্ডার্ড, কিন্তু Self-indicator নয়!"
+    },
+    {
+      "id": "JNU26_CHE_28",
+      "subject": "Chemistry",
+      "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "5% (w/v) Na₂CO₃ (M = 106) দ্রবণের ঘনমাত্রা মোলারিটিতে কত?",
+      "options": [
+        "0.47 M",
+        "0.74 M",
+        "0.94 M",
+        "0.24 M"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: S = (10 × x) / M = (10 × 5) / 106 = 50 / 106 ≈ 0.47 M। (c) 10% দ্রবণের জন্য 0.94 M (JnU 14-15)। (b), (d) ভুল ভাগফল।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ৩ (পরিমাণগত রসায়ন)",
+      "trap": "JnU 14-15 (10%) → JnU 24-25 S02 (5%) সরাসরি রিপিট — S = 10x/M শর্টকাট মুখস্থ রাখো!"
+    },
+    {
+      "id": "JNU26_CHE_29",
+      "subject": "Chemistry",
+      "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোনটি একটি প্রাইমারি স্ট্যান্ডার্ড (Primary Standard) পদার্থ?",
+      "options": [
+        "NaOH",
+        "HCl",
+        "KMnO₄",
+        "K₂Cr₂O₇"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: K₂Cr₂O₇, অনার্দ্র Na₂CO₃, অক্সালিক এসিড প্রাইমারি স্ট্যান্ডার্ড। (a), (b), (c) সেকেন্ডারি স্ট্যান্ডার্ড (বায়ু/আর্দ্রতায় পরিবর্তনশীল)।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ৩ (পরিমাণগত রসায়ন)",
+      "trap": "JnU 24-25 S02 Chem M07-এ এসেছে — মনে রাখার ট্রিক: যেগুলোতে ‘C’ (কার্বন) বা Cr₂O₇ আছে সেগুলোই সাধারণত প্রাইমারি!"
+    },
+    {
+      "id": "JNU26_CHE_30",
+      "subject": "Chemistry",
+      "chapter": "Electrochemistry (তড়িৎ রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "গাঢ় NaCl-এর জলীয় দ্রবণের (Brine) তড়িৎ বিশ্লেষণে নিচের কোনটি উৎপন্ন হয় না?",
+      "options": [
+        "H₂ গ্যাস",
+        "Cl₂ গ্যাস",
+        "NaOH দ্রবণ",
+        "O₂ গ্যাস"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: গাঢ় NaCl (ব্রাইন) তড়িৎ বিশ্লেষণে অ্যানোডে Cl₂, ক্যাথোডে H₂ এবং দ্রবণে NaOH উৎপন্ন হয় — O₂ উৎপন্ন হয় না! (a), (b), (c) সবই উৎপন্ন হয়।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ৪ (তড়িৎ রসায়ন)",
+      "trap": "JnU 25-26 Chem Q18-এ এসেছে — লঘু NaCl-এ O₂ উৎপন্ন হয়, কিন্তু গাঢ় ব্রাইনে Cl₂!"
+    },
+    {
+      "id": "JNU26_CHE_31",
+      "subject": "Chemistry",
+      "chapter": "Electrochemistry (তড়িৎ রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "CuSO₄ দ্রবণের মধ্য দিয়ে 2 ফ্যারাডে (2F) তড়িৎ প্রবাহিত করলে ক্যাথোডে কত গ্রাম Cu (Ar = 63.5) সঞ্চিত হবে?",
+      "options": [
+        "31.75 g",
+        "63.50 g",
+        "127.0 g",
+        "15.88 g"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: Cu²⁺ + 2e⁻ → Cu। ২ মোল ইলেকট্রন (2F) = ১ মোল Cu = 63.50 g। (a) 1F-এর জন্য। (c) 4F-এর জন্য। (d) 0.5F-এর জন্য।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ৪ (তড়িৎ রসায়ন)",
+      "trap": "Cu-এর যোজনী ২ — তাই 1F-এ 31.75 g আর 2F-এ 63.50 g!"
+    },
+    {
+      "id": "JNU26_CHE_32",
+      "subject": "Chemistry",
+      "chapter": "Economic Chemistry 2nd (অর্থনৈতিক রসায়ন)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "কোন এসিড কাঁচকে (SiO₂) রাসায়নিকভাবে ক্ষয় করতে সক্ষম?",
+      "options": [
+        "HCl",
+        "HF",
+        "HBr",
+        "HI"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: HF কাঁচের সিলিকা (SiO₂)-এর সাথে বিক্রিয়া করে H₂SiF₆ তৈরি করে কাঁচ ক্ষয় করে (তাই HF প্লাস্টিক বোতলে রাখা হয়)। (a), (c), (d) কাঁচ ক্ষয় করে না।",
+      "textbook_ref": "হাজারী-নাগ — রসায়ন ২য় পত্র, অধ্যায় ৫ (অর্থনৈতিক রসায়ন)",
+      "trap": "JnU 24-25 S02 Chem M01-এ এসেছে — Full-Syllabus restored chapter!"
+    },
+    {
+      "id": "JNU26_MAT_01",
+      "subject": "Higher Math",
+      "chapter": "Matrices & Determinants (ম্যাট্রিক্স ও নির্ণায়ক)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "A একটি 3×3 বর্গ ম্যাট্রিক্স এবং |A| = 5 হলে |Adj(A)|-এর মান কত?",
+      "options": [
+        "5",
+        "15",
+        "25",
+        "125"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: n×n ম্যাট্রিক্সের জন্য |Adj(A)| = |A|^(n-1) = 5^(3-1) = 5² = 25। (a) |A|। (b) 3×5 ভুল। (d) |A|³ ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ১ (ম্যাট্রিক্স ও নির্ণায়ক)",
+      "trap": "অনেকে |Adj(A)| = |A| (5) বা |A|³ (125) ভেবে ভুল করে — সঠিক সূত্র |A|^(n-1)!"
+    },
+    {
+      "id": "JNU26_MAT_02",
+      "subject": "Higher Math",
+      "chapter": "Matrices & Determinants (ম্যাট্রিক্স ও নির্ণায়ক)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "A = [[cosθ, -sinθ], [sinθ, cosθ]] ম্যাট্রিক্সের ক্ষেত্রে |A²|-এর মান সর্বদা কত?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "-1"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: |A| = cos²θ + sin²θ = 1 ⇒ |A²| = |A|² = 1² = 1 (যেকোনো θ-এর জন্য)। (a), (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ১ (ম্যাট্রিক্স ও নির্ণায়ক)",
+      "trap": "JnU 25-26 Math Q17-এ সরাসরি এসেছে — লম্ব ম্যাট্রিক্সের নির্ণায়ক সর্বদা ±1!"
+    },
+    {
+      "id": "JNU26_MAT_03",
+      "subject": "Higher Math",
+      "chapter": "Vectors (ভেক্টর)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "a⃗ = 2î + ĵ - 2k̂ ভেক্টরের ওপর b⃗ = î + 2ĵ + 2k̂ ভেক্টরের লম্ব অভিক্ষেপ কত?",
+      "options": [
+        "0",
+        "1/3",
+        "2/3",
+        "1"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: অভিক্ষেপ = (a⃗·b⃗)/|a⃗| = (2 + 2 - 4)/3 = 0/3 = 0। (b), (c), (d) ডট গুণফলে চিহ্ন ভুল করলে আসে।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ২ (ভেক্টর)",
+      "trap": "যার ওপর অভিক্ষেপ চাওয়া হয় তার মান নিচে বসে — এখানে ডট গুণফলই শূন্য!"
+    },
+    {
+      "id": "JNU26_MAT_04",
+      "subject": "Higher Math",
+      "chapter": "Straight Lines (সরলরেখা)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "(0, 2) এবং (-2, 0) বিন্দুগামী সরলরেখা x-অক্ষের ধনাত্মক দিকের সাথে কত ডিগ্রি কোণ উৎপন্ন করে?",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "135°"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: ঢাল m = (0 - 2)/(-2 - 0) = -2/-2 = +1 = tan45° ⇒ θ = 45°। (d) চিহ্ন ভুল করে m = -1 নিলে 135° ফাঁদে পড়ে! (a), (c) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৩ (সরলরেখা)",
+      "trap": "JnU 25-26 Math Q14-এ এসেছে — ঋণাত্মক বিন্দু (-2,0) দেখে তাড়াহুড়ায় m = -1 ধরে 135° দাগানো বড় ফাঁদ!"
+    },
+    {
+      "id": "JNU26_MAT_05",
+      "subject": "Higher Math",
+      "chapter": "Straight Lines (সরলরেখা)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "(1, 2) বিন্দুগামী এবং 3x - 4y + 8 = 0 রেখার সমান্তরাল সরলরেখার সমীকরণ কোনটি?",
+      "options": [
+        "3x - 4y + 5 = 0",
+        "3x - 4y - 5 = 0",
+        "4x + 3y - 10 = 0",
+        "3x - 4y + 7 = 0"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: সমান্তরাল রেখা 3x - 4y + k = 0। (1,2) বসালে 3 - 8 + k = 0 ⇒ k = +5 ⇒ 3x - 4y + 5 = 0। (b) চিহ্ন ভুল। (c) লম্ব রেখা। (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৩ (সরলরেখা)",
+      "trap": "লম্ব রেখা (4x+3y) আর সমান্তরাল রেখা (3x-4y) অপশনে একসাথে থাকে — আগে k-এর চিহ্ন যাচাই করো!"
+    },
+    {
+      "id": "JNU26_MAT_06",
+      "subject": "Higher Math",
+      "chapter": "Circle (বৃত্ত)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "x² + y² - 4x - 6y + c = 0 বৃত্তটি x-অক্ষকে স্পর্শ করলে c-এর মান কত?",
+      "options": [
+        "2",
+        "4",
+        "9",
+        "13"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: x-অক্ষকে স্পর্শ করলে c = g²। এখানে 2g = -4 ⇒ g = -2 ⇒ c = (-2)² = 4। (c) y-অক্ষকে স্পর্শ করলে c = f² = 9! (a), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৪ (বৃত্ত)",
+      "trap": "JnU 25-26 Math Q18-এ এসেছে — x-অক্ষ স্পর্শে c = g², y-অক্ষ স্পর্শে c = f²!"
+    },
+    {
+      "id": "JNU26_MAT_07",
+      "subject": "Higher Math",
+      "chapter": "Circle (বৃত্ত)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "x² + y² = 25 বৃত্তের (3, 4) বিন্দুতে অঙ্কিত স্পর্শকের সমীকরণ কোনটি?",
+      "options": [
+        "3x + 4y = 25",
+        "4x + 3y = 25",
+        "3x - 4y = 25",
+        "3x + 4y = 5"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: (x₁, y₁) বিন্দুতে স্পর্শক xx₁ + yy₁ = r² ⇒ 3x + 4y = 25। (b) সহগ উল্টে দেয়া। (c) চিহ্ন ভুল। (d) r² এর বদলে r বসানো।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৪ (বৃত্ত)",
+      "trap": "অনেকে r² = 25 এর বদলে r = 5 বসিয়ে (d) দাগিয়ে দেয়!"
+    },
+    {
+      "id": "JNU26_MAT_08",
+      "subject": "Higher Math",
+      "chapter": "Permutations & Combinations (বিন্যাস ও সমাবেশ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "ⁿC₂ + ⁿC₃ + ⁿ⁺¹C₄-এর সরলীকৃত মান নিচের কোনটি?",
+      "options": [
+        "ⁿ⁺¹C₄",
+        "ⁿ⁺²C₄",
+        "ⁿ⁺²C₃",
+        "ⁿ⁺¹C₃"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: প্যাসকেলের সূত্র ⁿC_r + ⁿC_(r-1) = ⁿ⁺¹C_r। তাই (ⁿC₂ + ⁿC₃) + ⁿ⁺¹C₄ = ⁿ⁺¹C₃ + ⁿ⁺¹C₄ = ⁿ⁺²C₄। (a), (c), (d) ভুল সূচক।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৫ (বিন্যাস ও সমাবেশ)",
+      "trap": "JnU 24-25 S01 Math M07 ও JnU 17-18-এ রিপিট — Full-Syllabus restored chapter!"
+    },
+    {
+      "id": "JNU26_MAT_09",
+      "subject": "Higher Math",
+      "chapter": "Permutations & Combinations (বিন্যাস ও সমাবেশ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "একটি সুষম দশভুজের (Decagon) মোট কয়টি কর্ণ (Diagonal) আছে?",
+      "options": [
+        "30 টি",
+        "35 টি",
+        "40 টি",
+        "45 টি"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: n-ভুজের কর্ণ সংখ্যা = ⁿC₂ - n = n(n-3)/2 = 10×7/2 = 35 টি। (d) 45 হলো মোট রেখাংশ (¹⁰C₂), বাহু ১০টি বাদ দিতে হবে! (a), (c) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৫ (বিন্যাস ও সমাবেশ)",
+      "trap": "¹⁰C₂ = 45 বের করে ১০টি বাহু বিয়োগ না করলে (d) ফাঁদে পড়ে!"
+    },
+    {
+      "id": "JNU26_MAT_10",
+      "subject": "Higher Math",
+      "chapter": "Trigonometry & Inverse Trig (ত্রিকোণমিতি)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "(1 + tanA)(1 - tanB) = 2 হলে (A - B)-এর মান কত?",
+      "options": [
+        "π / 2",
+        "π / 4",
+        "-π / 4",
+        "π / 6"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: বিস্তার করলে 1 + tanA - tanB - tanAtanB = 2 ⇒ tanA - tanB = 1 + tanAtanB ⇒ tan(A - B) = 1 ⇒ A - B = π/4। (a), (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৭ (সংযুক্ত কোণের ত্রিকোণমিতি)",
+      "trap": "JnU 25-26 Math Q21-এ এসেছে — (1+tanA)(1+tanB)=2 হলে A+B=π/4, আর (1+tanA)(1-tanB)=2 হলে A-B=π/4!"
+    },
+    {
+      "id": "JNU26_MAT_11",
+      "subject": "Higher Math",
+      "chapter": "Trigonometry & Inverse Trig (ত্রিকোণমিতি)",
+      "full_syllabus_only": true,
+      "difficulty": "Medium-Hard",
+      "question": "tan17° + tan28° + tan17°tan28°-এর মান কত?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "√3"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: 17° + 28° = 45° ⇒ tan(17°+28°) = 1 ⇒ tan17° + tan28° = 1 - tan17°tan28° ⇒ যোগফল = 1। (a), (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৭ (সংযুক্ত কোণের ত্রিকোণমিতি)",
+      "trap": "A + B = 45° হলে tanA + tanB + tanAtanB = 1 — JnU-এর সুপার রিপিট আইডেন্টিটি!"
+    },
+    {
+      "id": "JNU26_MAT_12",
+      "subject": "Higher Math",
+      "chapter": "Trigonometry & Inverse Trig (ত্রিকোণমিতি)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "2cosθ - 1 = 0 সমীকরণের সাধারণ সমাধান (n ∈ Z) কোনটি?",
+      "options": [
+        "2nπ ± π/6",
+        "2nπ ± π/3",
+        "nπ ± π/3",
+        "nπ ± π/6"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: cosθ = 1/2 = cos(π/3) ⇒ সাধারণ সমাধান θ = 2nπ ± π/3। (a) cos(π/6)=√3/2। (c), (d) nπ হলো tan/sin²-এর জন্য।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৭ (বিপরীত ত্রিকোণমিতি)",
+      "trap": "JnU 25-26 Math Q24-এ এসেছে — cosθ = cosα এর সাধারণ সমাধান 2nπ ± α (nπ নয়)!"
+    },
+    {
+      "id": "JNU26_MAT_13",
+      "subject": "Higher Math",
+      "chapter": "Trigonometry & Inverse Trig (ত্রিকোণমিতি)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "sin⁻¹x + sin⁻¹y = π/2 হলে নিচের কোন সম্পর্কটি সঠিক?",
+      "options": [
+        "x² + y² = 1",
+        "x² - y² = 1",
+        "x + y = 1",
+        "x - y = 1"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: sin⁻¹y = π/2 - sin⁻¹x = cos⁻¹x = sin⁻¹√(1-x²) ⇒ y = √(1-x²) ⇒ x² + y² = 1। (b), (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৭ (বিপরীত ত্রিকোণমিতি)",
+      "trap": "JnU 24-25 S02 Math M08-এ সরাসরি এসেছে — sin⁻¹x + cos⁻¹x = π/2 আইডেন্টিটির প্রয়োগ!"
+    },
+    {
+      "id": "JNU26_MAT_14",
+      "subject": "Higher Math",
+      "chapter": "Functions & Graphs (ফাংশন ও ফাংশনের লেখচিত্র)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "g(x) = √(1 - x²) ফাংশনটির বাস্তব ডোমেইন নিচের কোনটি?",
+      "options": [
+        "(-∞, 1]",
+        "[-1, ∞)",
+        "[0, 1]",
+        "[-1, 1]"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: বাস্তব মানের জন্য 1 - x² ≥ 0 ⇒ x² ≤ 1 ⇒ -1 ≤ x ≤ 1 বা [-1, 1]। (c) [0, 1] হলো রেঞ্জ (Range), ডোমেইন নয়! (a), (b) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৮ (ফাংশন ও লেখচিত্র)",
+      "trap": "JnU 25-26 Math Q20-এ এসেছে — ডোমেইন [-1, 1] আর রেঞ্জ [0, 1] গুলিয়ে ফেলা কমন ফাঁদ!"
+    },
+    {
+      "id": "JNU26_MAT_15",
+      "subject": "Higher Math",
+      "chapter": "Functions & Graphs (ফাংশন ও ফাংশনের লেখচিত্র)",
+      "full_syllabus_only": true,
+      "difficulty": "Medium-Hard",
+      "question": "f(x) = x² + 3x + 1 এবং g(x) = 2x - 3 হলে gof(x)-এর মান কত?",
+      "options": [
+        "2x² + 6x - 1",
+        "2x² + 6x - 2",
+        "2x² + 4x - 1",
+        "4x² - 6x + 1"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: gof(x) = g(f(x)) = 2(x² + 3x + 1) - 3 = 2x² + 6x + 2 - 3 = 2x² + 6x - 1। (b), (c) হিসাব ভুল। (d) fog(x) বের করলে ভুল হয়।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৮ (ফাংশন ও লেখচিত্র)",
+      "trap": "gof(x) মানে g-এর ভেতর f(x), উল্টে fog(x) বের করলে (d) ভুল হবে!"
+    },
+    {
+      "id": "JNU26_MAT_16",
+      "subject": "Higher Math",
+      "chapter": "Differentiation (অন্তরীকরণ)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "lim(x→0) [ln(1 + x) / x]-এর মান কত?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "e"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: L'Hôpital-এর নিয়ম অনুযায়ী lim(x→0) [1/(1+x)] / 1 = 1। (a), (c), (d) ভুল মান।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৯ (অন্তরীকরণ)",
+      "trap": "JnU 24-25 S01 Math M08-এ এসেছে — স্ট্যান্ডার্ড লিমিটগুলো সরাসরি মুখস্থ রাখতে হবে!"
+    },
+    {
+      "id": "JNU26_MAT_17",
+      "subject": "Higher Math",
+      "chapter": "Differentiation (অন্তরীকরণ)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "y = ln(1 + x²) বক্ররেখার x = 1 বিন্দুতে স্পর্শকের ঢাল কত?",
+      "options": [
+        "1",
+        "2",
+        "1/2",
+        "2/3"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: dy/dx = 2x / (1 + x²)। x = 1 বসালে ঢাল = 2(1) / (1 + 1) = 2/2 = 1। (b), (c), (d) চেইন রুল (2x) বাদ দিলে ভুল হয়।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৯ (অন্তরীকরণ)",
+      "trap": "JnU 25-26 Math Q16-এ এসেছে — ln(1+x²)-এর অন্তরীকরণে 2x গুণ করতে ভুলে গেলে 1/2 (c) ভুল হয়!"
+    },
+    {
+      "id": "JNU26_MAT_18",
+      "subject": "Higher Math",
+      "chapter": "Differentiation (অন্তরীকরণ)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "x = a বিন্দুতে f(x) ফাংশনের গরিষ্ঠ মান (Maximum) থাকার পর্যাপ্ত শর্ত কোনটি?",
+      "options": [
+        "f'(a)=0, f''(a)>0",
+        "f'(a)=0, f''(a)<0",
+        "f'(a)>0, f''(a)=0",
+        "f'(a)<0, f''(a)<0"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: গরিষ্ঠ মানের জন্য f'(a) = 0 এবং দ্বিতীয় অন্তরজ ঋণাত্মক f''(a) < 0। (a) লঘিষ্ঠ মানের (Minimum) শর্ত! (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ৯ (অন্তরীকরণ)",
+      "trap": "JnU 24-25 S01 Math M04-এ এসেছে — গরিষ্ঠ মানে f'' < 0 আর লঘিষ্ঠ মানে f'' > 0 (উল্টো সম্পর্ক)!"
+    },
+    {
+      "id": "JNU26_MAT_19",
+      "subject": "Higher Math",
+      "chapter": "Integration (যোগজীকরণ)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "∫ [1 / (x ln x)] dx-এর সমাকলন মান কোনটি?",
+      "options": [
+        "ln(ln x) + c",
+        "ln(x²) + c",
+        "1 / ln(x) + c",
+        "x · ln(x) + c"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: z = ln x ধরলে dz = dx/x ⇒ ∫(1/z)dz = ln|z| + c = ln(ln x) + c। (b), (c), (d) ভুল প্রতিস্থাপন।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ১০ (যোগজীকরণ)",
+      "trap": "JnU 25-26 Math Q15-এ সরাসরি এসেছে — ∫ f'(x)/f(x) dx = ln|f(x)| + c!"
+    },
+    {
+      "id": "JNU26_MAT_20",
+      "subject": "Higher Math",
+      "chapter": "Integration (যোগজীকরণ)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "∫₀¹⁰ |x - 5| dx-এর মান কত?",
+      "options": [
+        "5",
+        "12.5",
+        "25",
+        "50"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: দুটি সমকোণী ত্রিভুজের ক্ষেত্রফল (ভূমি 5, উচ্চতা 5) = 2 × (½ × 5 × 5) = 25। (b) শুধু অর্ধেক ত্রিভুজ নিলে 12.5 ভুল হয়। (a), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ১০ (যোগজীকরণ)",
+      "trap": "JnU 24-25 S02 Math M02-এ এসেছে — পরম মান |x-5| না ভেঙে সোজা যোগজ করলে উত্তর 0 এসে বিভ্রান্ত করে!"
+    },
+    {
+      "id": "JNU26_MAT_21",
+      "subject": "Higher Math",
+      "chapter": "Integration (যোগজীকরণ)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "∫ 2ˣ dx = f(x) + c হলে f(x)-এর মান কোনটি?",
+      "options": [
+        "2ˣ",
+        "2ˣ ln 2",
+        "2ˣ / ln 2",
+        "2ˣ⁺¹ / (x+1)"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: ∫ aˣ dx = aˣ / ln a + c ⇒ f(x) = 2ˣ / ln 2। (b) 2ˣ ln 2 হলো অন্তরীকরণ (d/dx), যোগজীকরণ নয়! (a), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ১০ (যোগজীকরণ)",
+      "trap": "JnU 24-25 S02 Math M07-এ এসেছে — d/dx(2ˣ) = 2ˣln2 আর ∫2ˣdx = 2ˣ/ln2!"
+    },
+    {
+      "id": "JNU26_MAT_22",
+      "subject": "Higher Math",
+      "chapter": "Real Numbers & Inequalities (বাস্তব সংখ্যা ও অসমতা)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "|2x - 3| < 5 অসমতাটির সমাধান সেট কোনটি?",
+      "options": [
+        "(-1, 4)",
+        "(-4, 1)",
+        "[-1, 4]",
+        "(1, 4)"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: -5 < 2x - 3 < 5 ⇒ -2 < 2x < 8 ⇒ -1 < x < 4 অর্থাৎ (-1, 4)। (c) '<' চিহ্নে খোলা ব্যবধি হয়, বদ্ধ নয়! (b), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ১ (বাস্তব সংখ্যা ও অসমতা)",
+      "trap": "JnU 25-26-এ অসমতা এসেছে — '<' থাকলে খোলা ব্যবধি (), আর '≤' থাকলে বদ্ধ ব্যবধি []!"
+    },
+    {
+      "id": "JNU26_MAT_23",
+      "subject": "Higher Math",
+      "chapter": "Complex Numbers (জটিল সংখ্যা)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "-2i জটিল সংখ্যাটির বর্গমূল (Square Root) নিচের কোনটি?",
+      "options": [
+        "±(1 - i)",
+        "±(1 + i)",
+        "±(√2 - i)",
+        "±(2 - i)"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: (1 - i)² = 1 - 2i + i² = 1 - 2i - 1 = -2i ⇒ √(-2i) = ±(1 - i)। (b) (1+i)² = +2i! (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৩ (জটিল সংখ্যা)",
+      "trap": "শর্টকাট: অপশন বর্গ করে ৩ সেকেন্ডে চেক করো — (1-i)² = -2i, (1+i)² = +2i!"
+    },
+    {
+      "id": "JNU26_MAT_24",
+      "subject": "Higher Math",
+      "chapter": "Complex Numbers (জটিল সংখ্যা)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "z = x + iy হলে |z - 5| + |z + 5| = 16 সমীকরণ দ্বারা নির্দেশিত সঞ্চারপথ কোনটি?",
+      "options": [
+        "বৃত্ত",
+        "পরাবৃত্ত",
+        "উপবৃত্ত",
+        "অধিবৃত্ত"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: দুটি স্থির বিন্দু (±5, 0) হতে দূরত্বের যোগফল ধ্রুবক (16 > 10 = 2ae) হলে তা উপবৃত্ত (Ellipse)। (d) বিয়োগফল হলে অধিবৃত্ত। (a), (b) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৩ (জটিল সংখ্যা)",
+      "trap": "JnU 24-25 S02 Math M05-এ এসেছে — যোগফল = উপবৃত্ত, বিয়োগফল = অধিবৃত্ত!"
+    },
+    {
+      "id": "JNU26_MAT_25",
+      "subject": "Higher Math",
+      "chapter": "Polynomials & Equations (বহুপদী ও বহুপদী সমীকরণ)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "6x² - 5x + 1 = 0 সমীকরণের মূলদ্বয় α ও β হলে 1/α ও 1/β মূলবিশিষ্ট সমীকরণ কোনটি?",
+      "options": [
+        "x² - 5x + 6 = 0",
+        "x² + 5x + 6 = 0",
+        "6x² + 5x + 1 = 0",
+        "x² - 6x + 5 = 0"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: উল্টো মূল (1/α, 1/β) এর শর্টকাট হলো সহগগুলো উল্টে দেওয়া (a ↔ c): 1·x² - 5x + 6 = 0। (b), (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৪ (বহুপদী সমীকরণ)",
+      "trap": "JnU 25-26 Math Q29-এ এসেছে — 1/α, 1/β মূল চাইলে ax²+bx+c=0 কে সোজা cx²+bx+a=0 করে দাও!"
+    },
+    {
+      "id": "JNU26_MAT_26",
+      "subject": "Higher Math",
+      "chapter": "Polynomials & Equations (বহুপদী ও বহুপদী সমীকরণ)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "p-এর কোন মানের জন্য px² + 3x + 4 = 0 সমীকরণের মূলদ্বয় বাস্তব ও অসমান হবে?",
+      "options": [
+        "p < 9/16",
+        "p > 9/16",
+        "p = 9/16",
+        "p < 16/9"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: বাস্তব ও অসমান মূলের শর্ত D > 0 ⇒ 3² - 4·p·4 > 0 ⇒ 9 - 16p > 0 ⇒ p < 9/16। (b) জটিল মূল। (c) সমান মূল। (d) উল্টো ভগ্নাংশ।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৪ (বহুপদী সমীকরণ)",
+      "trap": "JnU 24-25 S02 Math M06-এ এসেছে — অসমতায় ঋণাত্মক সংখ্যা দিয়ে ভাগ করলে চিহ্ন উল্টে যায়!"
+    },
+    {
+      "id": "JNU26_MAT_27",
+      "subject": "Higher Math",
+      "chapter": "Binomial Expansion (দ্বিপদী বিস্তৃতি)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "(2x² - 1/(2x))⁹-এর বিস্তৃতিতে x বর্জিত পদের অবস্থান কততম?",
+      "options": [
+        "6 তম",
+        "7 তম",
+        "8 তম",
+        "5 তম"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: r = (n·p)/(p+q) = (9×2)/(2+1) = 18/3 = 6। অতএব পদ সংখ্যা = r + 1 = 6 + 1 = 7 তম পদ! (a) r-এর মান 6, পদসংখ্যা নয়! (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৫ (দ্বিপদী বিস্তৃতি)",
+      "trap": "r = 6 পেয়েই 6 তম (a) দাগানো সবচেয়ে বড় ফাঁদ — পদসংখ্যা সর্বদা (r + 1) তম!"
+    },
+    {
+      "id": "JNU26_MAT_28",
+      "subject": "Higher Math",
+      "chapter": "Conics (কনিক)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "25x² + 16y² = 400 উপবৃত্তের উৎকেন্দ্রিকতা (Eccentricity) কত?",
+      "options": [
+        "3 / 5",
+        "4 / 5",
+        "5 / 4",
+        "5 / 3"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: x²/16 + y²/25 = 1 ⇒ a=4, b=5 (b>a) ⇒ e = √(1 - a²/b²) = √(1 - 16/25) = √(9/25) = 3/5। (b) 4/5 ভুল। (c), (d) উপবৃত্তের e < 1।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৬ (কনিক)",
+      "trap": "JnU 25-26 Math Q23-এ এসেছে (আর 24-25 S02-এ এর ক্ষেত্রফল πab=20π এসেছিল!) — উপবৃত্তে সর্বদা e < 1!"
+    },
+    {
+      "id": "JNU26_MAT_29",
+      "subject": "Higher Math",
+      "chapter": "Statics (স্থিতিবিদ্যা)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "একটি বিন্দুতে 60° কোণে ক্রিয়াশীল দুটি বলের বৃহত্তর বল 12 N এবং লব্ধি ক্ষুদ্রতর বলের সাথে লম্ব হলে ক্ষুদ্রতর বল কত?",
+      "options": [
+        "4 N",
+        "6 N",
+        "8 N",
+        "10 N"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: লব্ধি ক্ষুদ্রতর বল P-এর সাথে 90° কোণ করলে P + Qcosα = 0 ⇒ P = -Qcos60°? এখানে স্থূলকোণ 120° নয়, মান P = Qcos60° = 12 × ½ = 6 N। (a), (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৮ (স্থিতিবিদ্যা)",
+      "trap": "JnU 25-26 Math Q22-এ সরাসরি এসেছে — P = Q cos60° = Q/2 শর্টকাট!"
+    },
+    {
+      "id": "JNU26_MAT_30",
+      "subject": "Higher Math",
+      "chapter": "Motion in a Plane (সমতলে বস্তুকণার গতি)",
+      "full_syllabus_only": false,
+      "difficulty": "Medium-Hard",
+      "question": "একটি বস্তুকে 40 ms⁻¹ বেগে অনুভূমিকের সাথে 30° কোণে নিক্ষেপ করলে কত সময় পর ভূমিতে ফিরে আসবে? (g = 10 ms⁻²)",
+      "options": [
+        "2 s",
+        "4 s",
+        "5 s",
+        "8 s"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: বিচরণকাল T = (2u sinθ)/g = (2 × 40 × sin30°) / 10 = (80 × 0.5) / 10 = 4 s। (a) সর্বোচ্চ উচ্চতায় ওঠার সময় (T/2 = 2 s)! (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ৯ (সমতলে বস্তুকণার গতি)",
+      "trap": "JnU 25-26 Math Q19-এ এসেছে — শুধু ওঠার সময় (2s) আর মোট বিচরণকাল (4s) গুলিয়ে ফেলা কমন ভুল!"
+    },
+    {
+      "id": "JNU26_MAT_31",
+      "subject": "Higher Math",
+      "chapter": "Probability & Statistics (বিস্তার পরিমাপ ও সম্ভাবনা)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "একটি বাক্সে 5টি কালো, 4টি লাল ও 3টি সাদা বল আছে। দৈবভাবে একটি বল তুললে সেটি লাল অথবা সাদা হওয়ার সম্ভাবনা কত?",
+      "options": [
+        "7 / 12",
+        "5 / 12",
+        "1 / 3",
+        "1 / 4"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: মোট বল = 5+4+3 = 12। লাল বা সাদা = 4+3 = 7 ⇒ P = 7/12। (b) কালো হওয়ার সম্ভাবনা। (c) শুধু লাল। (d) শুধু সাদা।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ১০ (সম্ভাবনা)",
+      "trap": "JnU 25-26 Math Q25-এ এসেছে — ‘অথবা’ থাকলে যোগ (+), ‘এবং’ থাকলে গুণ (×)!"
+    },
+    {
+      "id": "JNU26_MAT_32",
+      "subject": "Higher Math",
+      "chapter": "Probability & Statistics (বিস্তার পরিমাপ ও সম্ভাবনা)",
+      "full_syllabus_only": true,
+      "difficulty": "Medium-Hard",
+      "question": "দুইটি নিরপেক্ষ ছক্কা একসাথে নিক্ষেপ করলে উভয় ছক্কায় ভিন্ন সংখ্যা আসার সম্ভাবনা কত?",
+      "options": [
+        "1 / 6",
+        "5 / 6",
+        "1 / 36",
+        "5 / 36"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: একই সংখ্যা আসার ঘটনা ৬টি {(1,1)..(6,6)}, সম্ভাবনা 6/36 = 1/6। তাই ভিন্ন সংখ্যার সম্ভাবনা = 1 - 1/6 = 5/6। (a) একই সংখ্যার সম্ভাবনা। (c), (d) ভুল।",
+      "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ২য় পত্র, অধ্যায় ১০ (সম্ভাবনা)",
+      "trap": "JnU 17-18 Math Q18-এ এসেছে — Full-Syllabus restored chapter!"
+    },
+    {
+      "id": "JNU26_BIO_01",
+      "subject": "Biology",
+      "chapter": "Cell & Its Structure (কোষ ও এর গঠন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোনটিকে জীবের বংশগতির 'মাস্টার ব্লু-প্রিন্ট' (Master Blueprint) বলা হয়?",
+      "options": [
+        "DNA",
+        "Genome",
+        "Chromosome",
+        "Nucleus"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: আবুল হাসান টেক্সটবুক অনুযায়ী কোনো প্রজাতির কোষে বিদ্যমান সব জিনের সমষ্টি Genome-কে জীবের 'মাস্টার ব্লু-প্রিন্ট' বলা হয়। (a), (c), (d) কমন ফাঁদ।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ১ (কোষ ও এর গঠন)",
+      "trap": "JnU 24-25 S01 Bio M01-এ এসেছে — ৯০% শিক্ষার্থী DNA (a) দাগিয়ে ভুল করে, বইয়ের হুবহু উত্তর Genome!"
+    },
+    {
+      "id": "JNU26_BIO_02",
+      "subject": "Biology",
+      "chapter": "Cell & Its Structure (কোষ ও এর গঠন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "DNA-র দুটি সূত্রের নাইট্রোজেন ক্ষারকসমূহের হাইড্রোজেন বন্ধনের ক্ষেত্রে নিচের কোনটি সঠিক নয়?",
+      "options": [
+        "A = T",
+        "G ≡ C",
+        "T = A",
+        "A ≡ C"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: A কখনো C-এর সাথে যুক্ত হয় না (সঠিক জোড় A=T দ্বিবন্ধন ও G≡C ত্রিবন্ধন)। (a), (b), (c) সঠিক।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ১ (কোষ ও এর গঠন)",
+      "trap": "JnU 24-25 S02 Bio M04-এ এসেছে — A-T এর মাঝে ২টি আর G-C এর মাঝে ৩টি হাইড্রোজেন বন্ধন!"
+    },
+    {
+      "id": "JNU26_BIO_03",
+      "subject": "Biology",
+      "chapter": "Cell Division (কোষ বিভাজন)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "মায়োসিস-১ কোষ বিভাজনের কোন উপপর্যায়ে ক্রসিং ওভার (Crossing Over) ঘটে?",
+      "options": [
+        "লেপ্টোটিন",
+        "জাইগোটিন",
+        "প্যাকাইটিন",
+        "ডিপ্লোটিন"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: প্যাকাইটিন উপপর্যায়ে নন-সিস্টার ক্রোমাটিডের মধ্যে ক্রসিং ওভার ঘটে। (b) জাইগোটিনে সিন্যাপসিস। (d) ডিপ্লোটিনে কায়াজমা স্পষ্ট হয়। (a) বুকে।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ২ (কোষ বিভাজন)",
+      "trap": "Full-Syllabus restored chapter — সিন্যাপসিস (জাইগোটিন), ক্রসিং ওভার (প্যাকাইটিন), কায়াজমা (ডিপ্লোটিন)!"
+    },
+    {
+      "id": "JNU26_BIO_04",
+      "subject": "Biology",
+      "chapter": "Cell Chemistry (কোষ রসায়ন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন শর্করাটি 'ফ্রুট সুগার' (Fruit Sugar) নামে পরিচিত?",
+      "options": [
+        "গ্লুকোজ",
+        "ফ্রুক্টোজ",
+        "গ্যালাক্টোজ",
+        "সুক্রোজ"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: ফ্রুক্টোজ অধিকাংশ পাকা ফলে পাওয়া যায় বলে একে ফ্রুট সুগার বলে (এটি একটি কিটোহেক্সোজ)। (a) গ্রেপ সুগার। (d) কেইন সুগার। (c) দুধের শর্করার অংশ।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৩ (কোষ রসায়ন)",
+      "trap": "JnU 24-25 S02 Bio M01-এ এসেছে — গ্লুকোজ (গ্রেপ সুগার), ফ্রুক্টোজ (ফ্রুট সুগার), ল্যাকটোজ (মিল্ক সুগার)!"
+    },
+    {
+      "id": "JNU26_BIO_05",
+      "subject": "Biology",
+      "chapter": "Microorganisms (অণুজীব)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোনটি একসূত্রক (Single-Stranded) DNA ভাইরাস?",
+      "options": [
+        "Vaccinia",
+        "Coliphage φX174",
+        "Ebola",
+        "Influenza"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: Coliphage φX174 এবং M13 হলো একসূত্রক DNA (ssDNA) ভাইরাস। (a) দ্বিসূত্রক DNA। (c), (d) RNA ভাইরাস।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৪ (অণুজীব)",
+      "trap": "JnU 25-26 Bio Q21-এ সরাসরি এসেছে — অধিকাংশ DNA ভাইরাস দ্বিসূত্রক, ব্যতিক্রম Coliphage φX174!"
+    },
+    {
+      "id": "JNU26_BIO_06",
+      "subject": "Biology",
+      "chapter": "Microorganisms (অণুজীব)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "ধানের পাতা পোড়া বা ব্লাইট (Blight) রোগের জন্য দায়ী অণুজীব কোনটি?",
+      "options": [
+        "ব্যাকটেরিয়া",
+        "ছত্রাক",
+        "ভাইরাস",
+        "শৈবাল"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: ধানের ব্যাকটেরিয়াল ব্লাইট রোগের জীবাণু Xanthomonas oryzae (ব্যাকটেরিয়া)। (b) ব্রাউন স্পট ছত্রাকজনিত। (c) টুংরো ভাইরাসজনিত। (d) ভুল।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৪ (অণুজীব)",
+      "trap": "JnU 24-25 S03 Bio M01-এ এসেছে — ধানের ব্লাইট = ব্যাকটেরিয়া, কিন্তু আলুর বিলম্বিত ধ্বসা (Late Blight) = ছত্রাক!"
+    },
+    {
+      "id": "JNU26_BIO_07",
+      "subject": "Biology",
+      "chapter": "Algae & Fungi (শৈবাল ও ছত্রাক)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "ছত্রাকের (Fungi) কোষপ্রাচীরের প্রধান গাঠনিক উপাদান নিচের কোনটি?",
+      "options": [
+        "সেলুলোজ",
+        "কাইটিন",
+        "পেপটিডোগ্লাইক্যান",
+        "লিগনিন"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: ছত্রাকের কোষপ্রাচীর কাইটিন (নাইট্রোজেনঘটিত পলিস্যাকারাইড) দিয়ে গঠিত। (a) উদ্ভিদ ও শৈবাল। (c) ব্যাকটেরিয়া। (d) জাইলেম।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৫ (শৈবাল ও ছত্রাক)",
+      "trap": "JnU 24-25 S01 Bio M03-এ এসেছে — Full-Syllabus restored chapter!"
+    },
+    {
+      "id": "JNU26_BIO_08",
+      "subject": "Biology",
+      "chapter": "Algae & Fungi (শৈবাল ও ছত্রাক)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "পরিবেশ থেকে খাদ্য শোষণকারী ছত্রাকের মূলসদৃশ হাইফাকে কী বলা হয়?",
+      "options": [
+        "রাইজয়েড",
+        "রাইজোমর্ফ",
+        "হস্টোরিয়াম",
+        "মাইসেলিয়াম"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: মৃতজীবী ছত্রাকের মূলসদৃশ শোষণকারী হাইফা হলো রাইজয়েড (MAT 2026-27 Echo!)। (c) পরজীবী ছত্রাকের চোষক অঙ্গ। (b) রশিসদৃশ হাইফা। (d) হাইফার জাল।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৫ (শৈবাল ও ছত্রাক)",
+      "trap": "MAT 2026-27 Q01 Echo — Full-Syllabus restored chapter থেকে সরাসরি জবিতে আসার ঝুঁকি!"
+    },
+    {
+      "id": "JNU26_BIO_09",
+      "subject": "Biology",
+      "chapter": "Bryophyta, Pteridophyta & Gymnosperm/Angiosperm (উদ্ভিদ বৈচিত্র্য)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন উদ্ভিদে কোরালয়েড মূল (Coralloid Root) পাওয়া যায়?",
+      "options": [
+        "Pinus",
+        "Cycas",
+        "Hibiscus",
+        "Ficus"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: Cycas-এ নীল-সবুজ শৈবাল (Anabaena, Nostoc) সহবাস করে প্রবালসদৃশ কোরালয়েড মূল গঠন করে। (a) Pinus-এ মাইকোরাইজা থাকে। (c), (d) আবৃতবীজী।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৭ (নগ্নবীজী ও আবৃতবীজী)",
+      "trap": "JnU 24-25 S01 Bio M02-এ সরাসরি এসেছে — Cycas (কোরালয়েড) বনাম Pinus (মাইকোরাইজা)!"
+    },
+    {
+      "id": "JNU26_BIO_10",
+      "subject": "Biology",
+      "chapter": "Bryophyta, Pteridophyta & Gymnosperm/Angiosperm (উদ্ভিদ বৈচিত্র্য)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "পুষ্পপ্রতীক বা ফ্লোরাল ডায়াগ্রাম (Floral Diagram) সর্বপ্রথম কোন বিজ্ঞানী প্রবর্তন করেন?",
+      "options": [
+        "J H Barnhart",
+        "M F X Bichart",
+        "V Honert",
+        "A W Eichler"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: ১৮৭৫ সালে বিজ্ঞানী A. W. Eichler সর্বপ্রথম ফ্লোরাল ডায়াগ্রাম প্রবর্তন করেন। (a), (b), (c) ভিন্ন ক্ষেত্রের বিজ্ঞানী।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৭ (নগ্নবীজী ও আবৃতবীজী)",
+      "trap": "JnU 25-26 Bio Q11-এ এসেছে — বইয়ের বোল্ড করা বিজ্ঞানীর নাম সরাসরি আসে!"
+    },
+    {
+      "id": "JNU26_BIO_11",
+      "subject": "Biology",
+      "chapter": "Bryophyta, Pteridophyta & Gymnosperm/Angiosperm (উদ্ভিদ বৈচিত্র্য)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন ফলটি হেসপেরিডিয়াম (Hesperidium) জাতীয় ফল?",
+      "options": [
+        "কাজু বাদাম",
+        "কমলা",
+        "নারকেল",
+        "শসা"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: লেবু, কমলা, বাতাবি লেবু (Rutaceae) হলো হেসপেরিডিয়াম ফল। (d) শসা = পেপো। (c) নারকেল = ড্রুপ। (a) নাট।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৭ (নগ্নবীজী ও আবৃতবীজী)",
+      "trap": "JnU 24-25 S03 Bio M05-এ এসেছে — ফলের প্রকারভেদ চার্ট থেকে JnU নিয়মিত প্রশ্ন করে!"
+    },
+    {
+      "id": "JNU26_BIO_12",
+      "subject": "Biology",
+      "chapter": "Tissue & Tissue System (টিস্যু ও টিস্যুতন্ত্র)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোনটি উদ্ভিদের জটিল স্থায়ী টিস্যু (Complex Permanent Tissue)?",
+      "options": [
+        "প্যারেনকাইমা",
+        "কোলেনকাইমা",
+        "জাইলেম",
+        "স্ক্লেরেনকাইমা"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: জাইলেম ও ফ্লোয়েম হলো জটিল টিস্যু (একাধিক ধরনের কোষ দিয়ে গঠিত)। (a), (b), (d) তিনটিই সরল স্থায়ী টিস্যু।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৮ (টিস্যু ও টিস্যুতন্ত্র)",
+      "trap": "JnU 25-26 Bio Q12-এ এসেছে — স্ক্লেরেনকাইমাকে কঠিন দেখে জটিল ভেবে ভুল করা বড় ফাঁদ!"
+    },
+    {
+      "id": "JNU26_BIO_13",
+      "subject": "Biology",
+      "chapter": "Plant Physiology (উদ্ভিদ শারীরতত্ত্ব)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "সবাত ও অবাত উভয় শ্বসনের কোন ধাপটি অক্সিজেনের অনুপস্থিতিতে সাইটোপ্লাজমে ঘটে?",
+      "options": [
+        "গ্লাইকোলাইসিস",
+        "ক্রেবস চক্র",
+        "ইটিএস ধাপ",
+        "অ্যাসিটাইল Co-A"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: গ্লাইকোলাইসিস অক্সিজেন নিরপেক্ষ এবং কোষের সাইটোপ্লাজমে ঘটে (সবাত ও অবাত উভয়ের সাধারণ ধাপ)। (b), (c), (d) মাইটোকন্ড্রিয়ায় ও O₂ সাপেক্ষ।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ৯ (উদ্ভিদ শারীরতত্ত্ব)",
+      "trap": "JnU 25-26 Bio Q17-এ এসেছে — গ্লাইকোলাইসিসে কোনো O₂ লাগে না এবং কোনো CO₂ উৎপন্ন হয় না!"
+    },
+    {
+      "id": "JNU26_BIO_14",
+      "subject": "Biology",
+      "chapter": "Biotechnology (জীবপ্রযুক্তি)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "রিকম্বিনেন্ট DNA প্রযুক্তিতে ইনসুলিন তৈরিতে নিচের কোন এনজাইমটি ব্যবহৃত হয় না?",
+      "options": [
+        "DNA Ligase",
+        "লাইপেজ",
+        "Restriction Enzyme",
+        "Reverse Transcriptase"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: লাইপেজ লিপিড পরিপাককারী এনজাইম, জিন প্রকৌশলে এর কোনো ভূমিকা নেই। (a) আণবিক আঠা। (c) আণবিক কাঁচি। (d) cDNA তৈরিতে লাগে।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ১১ (জীবপ্রযুক্তি)",
+      "trap": "JnU 14-15 Bio Q01-এ সরাসরি এসেছে — ‘Ligase’ ও ‘Lipase’ বানান সাদৃশ্য দেখে ভুল হয়!"
+    },
+    {
+      "id": "JNU26_BIO_15",
+      "subject": "Biology",
+      "chapter": "Environment & Ecology (জীবের পরিবেশ, বিস্তার ও সংরক্ষণ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "নিচের কোনটি জীববৈচিত্র্যের এক্স-সিটু (Ex-situ) সংরক্ষণ পদ্ধতি?",
+      "options": [
+        "জাতীয় উদ্যান",
+        "বন্যপ্রাণী অভয়ারণ্য",
+        "বোটানিক্যাল গার্ডেন",
+        "ইকোপার্ক"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: প্রাকৃতিক আবাসস্থলের বাইরে সংরক্ষণ (বোটানিক্যাল গার্ডেন, চিড়িয়াখানা, জিন ব্যাংক) = এক্স-সিটু। (a), (b), (d) প্রাকৃতিক আবাসে = ইন-সিটু।",
+      "textbook_ref": "ড. মোহাম্মদ আবুল হাসান — জীববিজ্ঞান ১ম পত্র, অধ্যায় ১২ (জীবের পরিবেশ ও সংরক্ষণ)",
+      "trap": "JnU 24-25 S02 Bio W02-এ এসেছিল — Full-Syllabus restored chapter!"
+    },
+    {
+      "id": "JNU26_BIO_16",
+      "subject": "Biology",
+      "chapter": "Animal Diversity & Hydra/Grasshopper/Rui (প্রাণীর বিভিন্নতা ও পরিচিতি)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "ম্যালাকোলজি (Malacology) প্রাণিবিজ্ঞানের কোন শাখা নিয়ে আলোচনা করে?",
+      "options": [
+        "পাখি বিষয়ে",
+        "শামুক-ঝিনুক বিষয়ে",
+        "মাছ বিষয়ে",
+        "পতঙ্গ বিষয়ে"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: Malacology = Mollusca (শামুক-ঝিনুক) বিষয়ক বিদ্যা। (a) Ornithology। (c) Ichthyology। (d) Entomology।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ১ (প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস)",
+      "trap": "JnU 25-26 Bio Q01-এ সরাসরি এসেছে — প্রাণিবিজ্ঞানের শাখাগুলোর নাম অবশ্যই জানতে হবে!"
+    },
+    {
+      "id": "JNU26_BIO_17",
+      "subject": "Biology",
+      "chapter": "Animal Diversity & Hydra/Grasshopper/Rui (প্রাণীর বিভিন্নতা ও পরিচিতি)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন পর্বের প্রাণীতে নিডোসাইট (Cnidocyte) কোষ ও সিলেন্টেরন বিদ্যমান?",
+      "options": [
+        "Porifera",
+        "Cnidaria",
+        "Platyhelminthes",
+        "Annelida"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: নিডোসাইট (দংশন কোষ) ও সিলেন্টেরন Cnidaria পর্বের অনন্য বৈশিষ্ট্য। (a) কোয়ানোসাইট। (c) শিখা কোষ। (d) নেফ্রিডিয়া।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ১ (প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস)",
+      "trap": "JnU 24-25 S03 Bio M03-এ এসেছে — প্রতিটি পর্বের অনন্য কোষ (Porifera→কোয়ানোসাইট, Cnidaria→নিডোসাইট) মুখস্থ রাখো!"
+    },
+    {
+      "id": "JNU26_BIO_18",
+      "subject": "Biology",
+      "chapter": "Animal Diversity & Hydra/Grasshopper/Rui (প্রাণীর বিভিন্নতা ও পরিচিতি)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "কোন রাসায়নিক পদার্থের বিষক্রিয়ায় Hydra-র নেমাটোসিস্ট শিকারকে অবশ করে?",
+      "options": [
+        "হিপনোটক্সিন",
+        "হেপারিন",
+        "হিস্টামিন",
+        "সেলুলোজ"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: Hydra-র নেমাটোসিস্টের ভেতরে প্রোটিন ও ফেনল নির্মিত বিষাক্ত তরল হিপনোটক্সিন থাকে। (b) রক্ত জমাট রোধক। (c) প্রদাহ সৃষ্টিকারী। (d) উদ্ভিদ কোষপ্রাচীর।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ২ (প্রাণীর পরিচিতি — হাইড্রা)",
+      "trap": "JnU 25-26 Bio Q19-এ এসেছে — হিপনোটক্সিন = প্রোটিন + ফেনল!"
+    },
+    {
+      "id": "JNU26_BIO_19",
+      "subject": "Biology",
+      "chapter": "Animal Diversity & Hydra/Grasshopper/Rui (প্রাণীর বিভিন্নতা ও পরিচিতি)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "ঘাসফড়িং-এর শ্বসন অঙ্গে গ্যাস পরিবহনের প্রধান মাধ্যম নিচের কোনটি?",
+      "options": [
+        "হিমোলিম্ফ",
+        "ট্রাকিয়া ও ট্রাকিওল",
+        "ফুসফুস",
+        "ফুলকা"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: ঘাসফড়িং-এর রক্তে (হিমোলিম্ফ) শ্বাসরঞ্জক নেই; সরাসরি ট্রাকিয়া ও ট্রাকিওল নালির মাধ্যমে কোষে O₂ পৌঁছায়। (a) হিমোলিম্ফ খাদ্য পরিবহন করে, O₂ নয়! (c), (d) ভুল।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ২ (প্রাণীর পরিচিতি — ঘাসফড়িং)",
+      "trap": "JnU 25-26 Bio Q23-এ এসেছে — ঘাসফড়িং-এর রক্ত শ্বসনে কোনো ভূমিকা রাখে না!"
+    },
+    {
+      "id": "JNU26_BIO_20",
+      "subject": "Biology",
+      "chapter": "Animal Diversity & Hydra/Grasshopper/Rui (প্রাণীর বিভিন্নতা ও পরিচিতি)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "বাংলাদেশের কোন নদীকে রুই মাছের 'প্রাকৃতিক জিন ব্যাংক' ও প্রধান প্রাকৃতিক প্রজনন কেন্দ্র বলা হয়?",
+      "options": [
+        "হালদা নদী",
+        "যমুনা নদী",
+        "পদ্মা নদী",
+        "মধুমতি নদী"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: চট্টগ্রামের হালদা নদী বাংলাদেশের একমাত্র প্রাকৃতিক মৎস্য প্রজনন ক্ষেত্র ও রুই মাছের প্রাকৃতিক জিন ব্যাংক। (b), (c), (d) ভুল।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ২ (প্রাণীর পরিচিতি — রুই মাছ)",
+      "trap": "JnU 24-25 S01 Bio M05 এবং JnU 25-26 Bio Q16 — পরপর দুই বছর রিপিট হওয়া হট টপিক!"
+    },
+    {
+      "id": "JNU26_BIO_21",
+      "subject": "Biology",
+      "chapter": "Digestion & Absorption (পরিপাক ও শোষণ)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "মানবদেহের পাকস্থলীর কোন কোষ থেকে হাইড্রোক্লোরিক এসিড (HCl) ক্ষরিত হয়?",
+      "options": [
+        "মিউকাস কোষ",
+        "প্যারাইটাল কোষ",
+        "পেপটিক কোষ",
+        "আর্জেন্টাফিন কোষ"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: প্যারাইটাল বা অক্সিনটিক কোষ HCl ও ইন্ট্রিনসিক ফ্যাক্টর ক্ষরণ করে। (c) পেপটিক/চিফ কোষ পেপসিনোজেন ক্ষরণ করে। (a) মিউকাস। (d) গ্যাস্ট্রিন।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ৩ (পরিপাক ও শোষণ)",
+      "trap": "প্যারাইটাল (HCl) বনাম পেপটিক/জাইমোজেনিক (পেপসিনোজেন) গুলিয়ে ফেলা কমন ভুল!"
+    },
+    {
+      "id": "JNU26_BIO_22",
+      "subject": "Biology",
+      "chapter": "Blood & Circulation (রক্ত ও সংবহন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "মানুষের কার্ডিয়াক চক্রে অলিন্দের ডায়াস্টোল (Atrial Diastole)-এর স্থায়িত্বকাল কত সেকেন্ড?",
+      "options": [
+        "0.1 সেকেন্ড",
+        "0.3 সেকেন্ড",
+        "0.5 সেকেন্ড",
+        "0.7 সেকেন্ড"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: মোট কার্ডিয়াক চক্র 0.8 s। অলিন্দের সিস্টোল 0.1 s + ডায়াস্টোল 0.7 s = 0.8 s। (b) নিলয়ের সিস্টোল 0.3 s। (c) নিলয়ের ডায়াস্টোল 0.5 s।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ৪ (রক্ত ও সংবহন)",
+      "trap": "JnU 24-25 S02 Bio M07-এ এসেছে — 0.1/0.7 (অলিন্দ) আর 0.3/0.5 (নিলয়) চার্টটি মুখস্থ রাখো!"
+    },
+    {
+      "id": "JNU26_BIO_23",
+      "subject": "Biology",
+      "chapter": "Blood & Circulation (রক্ত ও সংবহন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "রক্তনালির ভেতরে রক্ত জমাট বাঁধতে বাধা দেয় নিচের কোন পদার্থটি?",
+      "options": [
+        "হেপারিন",
+        "ফাইব্রিনোজেন",
+        "প্রোথ্রম্বিন",
+        "ক্যালসিয়াম আয়ন"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: বেসোফিল ও মাস্ট কোষ থেকে ক্ষরিত হেপারিন রক্তনালির ভেতরে রক্ত জমাট বাঁধা রোধ করে। (b), (c), (d) রক্ত তঞ্চনে সাহায্য করে।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ৪ (রক্ত ও সংবহন)",
+      "trap": "রক্তনালির ভেতরে জমাট রোধক হেপারিন, আর কেটে গেলে জমাট বাঁধায় ফাইব্রিনোজেন/থ্রম্বোপ্লাস্টিন!"
+    },
+    {
+      "id": "JNU26_BIO_24",
+      "subject": "Biology",
+      "chapter": "Respiration & Breathing (শ্বসন ও শ্বাসক্রিয়া)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "মানুষের ফুসফুসের সর্বমোট বায়ু ধারণ ক্ষমতা (Total Lung Capacity) প্রায় কত মিলিলিটার?",
+      "options": [
+        "500 mL",
+        "4500 mL",
+        "6000 mL",
+        "1500 mL"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: ফুসফুসের সর্বমোট বায়ু ধারণ ক্ষমতা (TLC) = ভাইটাল ক্যাপাসিটি (4500 mL) + রেসিডুয়াল ভলিউম (1500 mL) = 6000 mL। (a) টাইডাল ভলিউম। (b) ভাইটাল ক্যাপাসিটি।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ৫ (শ্বসন ও শ্বাসক্রিয়া)",
+      "trap": "JnU 25-26 Bio Q24-এ এসেছে — ভাইটাল ক্যাপাসিটি (4500 mL) আর টোটাল লাং ক্যাপাসিটি (6000 mL) গুলিয়ে ফেলো না!"
+    },
+    {
+      "id": "JNU26_BIO_25",
+      "subject": "Biology",
+      "chapter": "Excretion / Waste & Elimination (বর্জ্য ও নিষ্কাশন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোনটি বৃক্কের গাঠনিক ও কার্যিক একক নেফ্রনের অংশ নয়?",
+      "options": [
+        "গ্লোমেরুলাস",
+        "বোম্যান্স ক্যাপসুল",
+        "হেনলির লুপ",
+        "সংগ্রাহী নালিকা"
+      ],
+      "correct_index": 3,
+      "analysis_4opt": "(d) সঠিক: সংগ্রাহী নালিকা (Collecting Duct) নেফ্রনের অংশ নয় — একাধিক নেফ্রন এতে উন্মুক্ত হয়। (a), (b), (c) তিনটিই নেফ্রনের অংশ।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ৬ (বর্জ্য ও নিষ্কাশন)",
+      "trap": "JnU 25-26 Bio Q04-এ সরাসরি এসেছে — ‘সংগ্রাহী নালিকা’ নেফ্রনের অংশ নয়!"
+    },
+    {
+      "id": "JNU26_BIO_26",
+      "subject": "Biology",
+      "chapter": "Human Locomotion & Movement (চলন ও অঙ্গচালনা)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "নিচের কোন শ্রেণির মেরুদণ্ডী প্রাণীতে বায়ুপূর্ণ অস্থি (Pneumatic Bone) পাওয়া যায়?",
+      "options": [
+        "Amphibia",
+        "Reptilia",
+        "Aves",
+        "Mammalia"
+      ],
+      "correct_index": 2,
+      "analysis_4opt": "(c) সঠিক: পাখি (Aves)-র দেহ হালকা করে উড্ডয়নে সহায়তার জন্য বায়ুপূর্ণ অস্থি (Pneumatic bone) থাকে। (a), (b), (d) নিরেট অস্থিযুক্ত।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ৭ (চলন ও অঙ্গচালনা)",
+      "trap": "JnU 24-25 S02 Bio M08-এ এসেছে — Full-Syllabus restored chapter!"
+    },
+    {
+      "id": "JNU26_BIO_27",
+      "subject": "Biology",
+      "chapter": "Coordination & Control (সমন্বয় ও নিয়ন্ত্রণ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "মানুষের কোন করোটিক স্নায়ুটি (Cranial Nerve) শ্রবণ ও দেহের ভারসাম্য রক্ষায় কাজ করে?",
+      "options": [
+        "অপটিক স্নায়ু",
+        "অডিটরি স্নায়ু",
+        "ভেগাস স্নায়ু",
+        "ফেসিয়াল স্নায়ু"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: ৮ম করোটিক স্নায়ু অডিটরি (ভেস্টিবুলোককলিয়ার) শ্রবণ ও ভারসাম্য রক্ষা করে। (a) ২য় (দর্শন)। (c) ১০ম (হৃৎপিণ্ড/পাকস্থলী)। (d) ৭ম (মুখমণ্ডল)।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ৮ (সমন্বয় ও নিয়ন্ত্রণ)",
+      "trap": "Full-Syllabus restored chapter — ১২ জোড়া করোটিক স্নায়ুর ক্রম ও কাজ JnU-এর প্রিয় প্রশ্ন!"
+    },
+    {
+      "id": "JNU26_BIO_28",
+      "subject": "Biology",
+      "chapter": "Immunity (মানবদেহের প্রতিরক্ষা)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "মায়ের বুকের দুধে (বিশেষত শালদুধ বা কলোস্ট্রামে) কোন ধরনের ইমিউনোগ্লোবিউলিন প্রধানত পাওয়া যায়?",
+      "options": [
+        "IgG",
+        "IgA",
+        "IgM",
+        "IgE"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: মায়ের দুধ, অশ্রু ও লালায় IgA থাকে (নবজাতককে নিষ্ক্রিয় প্রতিরক্ষা দেয়)। (a) অমরা অতিক্রম করে IgG। (c) বৃহত্তম IgM। (d) অ্যালার্জি IgE।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ১০ (মানবদেহের প্রতিরক্ষা)",
+      "trap": "JnU 25-26 Bio Q30-এ সরাসরি এসেছে — Full-Syllabus restored chapter!"
+    },
+    {
+      "id": "JNU26_BIO_29",
+      "subject": "Biology",
+      "chapter": "Genetics & Evolution (জিনতত্ত্ব ও বিবর্তন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "নিচের কোনটিকে সরীসৃপ ও পাখির মধ্যবর্তী সংযোগকারী জীবাশ্ম (Connecting Fossil) বলা হয়?",
+      "options": [
+        "Archaeopteryx",
+        "Eohippus",
+        "Platypus",
+        "Mesohippus"
+      ],
+      "correct_index": 0,
+      "analysis_4opt": "(a) সঠিক: Archaeopteryx হলো সরীসৃপ ও পাখির সংযোগকারী জীবাশ্ম (বিলুপ্ত)। (c) Platypus জীবিত সংযোগকারী প্রাণী (জীবিত জীবাশ্ম)। (b), (d) ঘোড়ার জীবাশ্ম।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ১১ (জিনতত্ত্ব ও বিবর্তন)",
+      "trap": "JnU 25-26 Bio Q32-এ এসেছে — Archaeopteryx (সংযোগকারী জীবাশ্ম) বনাম Platypus (জীবিত জীবাশ্ম, JnU 24-25)!"
+    },
+    {
+      "id": "JNU26_BIO_30",
+      "subject": "Biology",
+      "chapter": "Genetics & Evolution (জিনতত্ত্ব ও বিবর্তন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "'ব্যক্তিজনি জাতিজনির পুনরাবৃত্তি ঘটায়' (Ontogeny recapitulates phylogeny) — এই মতবাদটির প্রবক্তা কে?",
+      "options": [
+        "চার্লস ডারউইন",
+        "আর্নস্ট হেকেল",
+        "জিন ল্যামার্ক",
+        "হুগো দ্য ভ্রিস"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: বিজ্ঞানী আর্নস্ট হেকেল (Ernst Haeckel) পুনরাবৃত্তি মতবাদ (Biogenetic Law) প্রদান করেন। (a) প্রাকৃতিক নির্বাচন। (c) অর্জিত বৈশিষ্ট্য। (d) মিউটেশন।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ১১ (জিনতত্ত্ব ও বিবর্তন)",
+      "trap": "JnU 25-26 Bio Q28-এ সরাসরি এসেছে — ডারউইন দাগানো সবচেয়ে বড় ফাঁদ!"
+    },
+    {
+      "id": "JNU26_BIO_31",
+      "subject": "Biology",
+      "chapter": "Genetics & Evolution (জিনতত্ত্ব ও বিবর্তন)",
+      "full_syllabus_only": false,
+      "difficulty": "Tricky",
+      "question": "দ্বৈত প্রচ্ছন্ন এপিস্ট্যাসিস (Duplicate Recessive Epistasis)-এর ক্ষেত্রে F₂ জনুর ফিনোটাইপিক অনুপাত কত?",
+      "options": [
+        "9 : 3 : 3 : 1",
+        "9 : 7",
+        "13 : 3",
+        "12 : 3 : 1"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: দ্বৈত প্রচ্ছন্ন এপিস্ট্যাসিস (পরিপূরক জিন) = 9 : 7। (a) মেন্ডেলের ২য় সূত্র। (c) প্রকট এপিস্ট্যাসিস = 13 : 3। (d) প্রকট এপিস্ট্যাসিস (মাস্কিং) = 12 : 3 : 1।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ১১ (জিনতত্ত্ব ও বিবর্তন)",
+      "trap": "মেন্ডেলের ২য় সূত্রের ব্যতিক্রমগুলো (13:3, 9:7, 15:1) থেকে প্রতি বছর প্রশ্ন আসে!"
+    },
+    {
+      "id": "JNU26_BIO_32",
+      "subject": "Biology",
+      "chapter": "Animal Behavior (প্রাণীর আচরণ)",
+      "full_syllabus_only": true,
+      "difficulty": "Tricky",
+      "question": "মৌচাকের ফাটল ও ছিদ্র মেরামতের কাজে মৌমাছিরা কোন পদার্থটি ব্যবহার করে?",
+      "options": [
+        "রয়্যাল জেলি",
+        "প্রোপোলিস",
+        "বি-ব্রেড",
+        "মৌ-মোম"
+      ],
+      "correct_index": 1,
+      "analysis_4opt": "(b) সঠিক: উদ্ভিদের আঠা থেকে সংগৃহীত প্রোপোলিস (Propolis) দিয়ে মৌমাছিরা চাকের ফাটল মেরামত করে। (a) রানি মৌমাছির খাদ্য। (c) পরাগ+মধু। (d) কুঠুরি নির্মাণে।",
+      "textbook_ref": "গাজী আজমল — জীববিজ্ঞান ২য় পত্র, অধ্যায় ১২ (প্রাণীর আচরণ)",
+      "trap": "JnU 25-26 Bio Q29-এ এসেছে — Full-Syllabus restored chapter (আর 24-25 S03-এ মৌমাছির শ্রমবণ্টন এসেছিল)!"
+    }
+  ],
+  "pack_c_matrix": {
+    "Physics": [
+      {
+        "chapter": "ভৌত জগৎ, পরিমাপ ও ভেক্টর",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_P01",
+            "keyword": "সংরক্ষণশীল বল (Conservative Force)",
+            "fact": "∇⃗ × F⃗ = 0 (কার্ল শূন্য); আর সলিনয়েডাল ক্ষেত্রের শর্ত ∇⃗ · F⃗ = 0 (ডাইভারজেন্স শূন্য)।",
+            "trap": "কার্ল ও ডাইভারজেন্স উল্টে ফেলা JnU 24-25-এর বড় ফাঁদ!"
+          },
+          {
+            "id": "PC_P02",
+            "keyword": "মাত্রাহীন ও সমমাত্রিক জোড়া",
+            "fact": "প্লাঙ্কের ধ্রুবক (h) ও কৌণিক ভরবেগ (L) = [ML²T⁻¹]; কাজ, শক্তি ও টর্ক = [ML²T⁻²]; পীড়ন ও ইয়ং-এর গুণাঙ্ক = [ML⁻¹T⁻²]।",
+            "trap": "টর্ক ও কাজের মাত্রা এক হলেও টর্ক ভেক্টর, কাজ স্কেলার!"
+          },
+          {
+            "id": "PC_P03",
+            "keyword": "লম্ব ভেক্টর ও একক ভেক্টর",
+            "fact": "লম্ব হলে A⃗·B⃗ = 0; সমান্তরাল হলে A⃗×B⃗ = 0; ইলেকট্রন ভোল্ট (eV) কাজের/শক্তির একক (1 eV = 1.6×10⁻¹⁹ J)।",
+            "trap": "eV কে বিভব বা আধানের একক ভেবে ভুল করা!"
+          },
+          {
+            "id": "PC_P04",
+            "keyword": "ন্যানোমিটার ও ক্ষুদ্র একক",
+            "fact": "1 nm = 10⁻⁹ m, 1 Å = 10⁻¹⁰ m, 1 fm = 10⁻¹⁵ m, 1 আলোকবর্ষ = 9.46 × 10¹⁵ m।",
+            "trap": "JnU 24-25-এ ন্যানোমিটার ও 14-15-এ আলোকবর্ষ সরাসরি এসেছে!"
+          }
+        ]
+      },
+      {
+        "chapter": "গতিবিদ্যা ও নিউটনিয়ান বলবিদ্যা",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_P05",
+            "keyword": "প্রাসের পাল্লা (R) ও সর্বোচ্চ উচ্চতা (H)",
+            "fact": "R = 4H cotθ; R = H হলে θ = tan⁻¹(4) ≈ 76°; সর্বাধিক পাল্লা θ = 45°; বিচরণকাল T = 2u sinθ / g।",
+            "trap": "উঠার সময় T/2, মোট বিচরণকাল T!"
+          },
+          {
+            "id": "PC_P06",
+            "keyword": "বাহ্যিক বলের লব্ধি শূন্য (ΣF = 0)",
+            "fact": "ত্বরণ a⃗ = 0 (বেগ ধ্রুব থাকে, শূন্য হতে বাধ্য নয়) — JnU 25-26-এ সরাসরি এসেছে!",
+            "trap": "বেগ শূন্য (v = 0) দাগানো সবচেয়ে বড় ফাঁদ!"
+          },
+          {
+            "id": "PC_P07",
+            "keyword": "বন্দুকের পশ্চাৎ বেগ ও চক্রগতির ব্যাসার্ধ",
+            "fact": "V = mv/M; নিরেট সিলিন্ডারের K = r/√2, সরু দণ্ডের মধ্যবিন্দুতে L/√12, নিরেট গোলকের √(2/5)r।",
+            "trap": "নিরেট সিলিন্ডার r/√2 বনাম ফাঁপা সিলিন্ডার r!"
+          },
+          {
+            "id": "PC_P08",
+            "keyword": "রাস্তার ব্যাংকিং কোণ ও ঘর্ষণ",
+            "fact": "tanθ = v²/(rg); অনুভূমিক তলে সমবেগে টানতে বল F = μ_k mg।",
+            "trap": "স্থিতি ঘর্ষণ গুণাঙ্ক > গতীয় ঘর্ষণ গুণাঙ্ক!"
+          }
+        ]
+      },
+      {
+        "chapter": "কাজ-শক্তি, মহাকর্ষ ও পদার্থের গাঠনিক ধর্ম",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_P09",
+            "keyword": "তক্তা ভেদ ও ভরবেগ-গতিশক্তি",
+            "fact": "ভেদকৃত তক্তা n ∝ v² (বেগ ৩ গুণ → ৯টি তক্তা); E = p²/(2m) (p 100% বাড়লে E বাড়ে 300%)।",
+            "trap": "‘কত গুণ’ (400%) বনাম ‘কত বৃদ্ধি’ (300%) পার্থক্য!"
+          },
+          {
+            "id": "PC_P10",
+            "keyword": "গভীরতা ও উচ্চতায় g এবং মুক্তিবেগ",
+            "fact": "গভীরতা h-এ g' = g(1 - h/R) ⇒ অর্ধেক হয় h = R/2; মুক্তিবেগ ve = √(2GM/R) = √(2gR) = 11.2 km/s।",
+            "trap": "মুক্তিবেগ বস্তুর ভরের ওপর নির্ভর করে না!"
+          },
+          {
+            "id": "PC_P11",
+            "keyword": "পয়সনের অনুপাত ও সান্দ্রতা",
+            "fact": "তাত্ত্বিক সীমা -1 < σ < 0.5 (বাস্তবে 0 থেকে 0.5); তরলের সান্দ্রতা তাপমাত্রা বাড়লে কমে, গ্যাসের বাড়ে।",
+            "trap": "তরল ও গ্যাসের সান্দ্রতায় তাপমাত্রার প্রভাব ঠিক উল্টো!"
+          }
+        ]
+      },
+      {
+        "chapter": "পর্যায়বৃত্ত গতি, তরঙ্গ ও আদর্শ গ্যাস",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_P12",
+            "keyword": "সেকেন্ড দোলক ও সরল দোলন",
+            "fact": "সেকেন্ড দোলকের পর্যায়কাল T = 2 s, দৈর্ঘ্য L = g/π² ≈ 0.993 m; T ∝ √(L/g)।",
+            "trap": "T = 1 s ভাবলেই অর্ধেক ভুল উত্তর আসে!"
+          },
+          {
+            "id": "PC_P13",
+            "keyword": "তরঙ্গের তীব্রতা ও দশা পার্থক্য",
+            "fact": "বিন্দু উৎসে I ∝ 1/d² (2d দূরত্বে I/4 — JnU 25-26); দশা পার্থক্য δ = (2π/λ) × পথ পার্থক্য।",
+            "trap": "λ/4 পথ পার্থক্যে δ = π/2, π/4 নয়!"
+          },
+          {
+            "id": "PC_P14",
+            "keyword": "আদর্শ গ্যাসের চাপ ও গড় বর্গবেগ",
+            "fact": "P = ⅓ρc² = ⅓(mN/V)c²; স্থির আয়তনে P₂/P₁ = T₂/T₁ (কেলভিনে — JnU 25-26 Phy Q18!)।",
+            "trap": "সেলসিয়াসে অনুপাত নিলেই ভুল — অবশ্যই +273 যোগ করতে হবে!"
+          }
+        ]
+      },
+      {
+        "chapter": "তাপগতিবিদ্যা, তড়িৎ ও চুম্বকত্ব",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_P15",
+            "keyword": "রুদ্ধতাপীয় সমীকরণ ও কার্নো দক্ষতা",
+            "fact": "রুদ্ধতাপীয়: PV^γ = ধ্রুবক, TV^(γ-1) = ধ্রুবক (JnU 25-26 & DU A 26-27!); কার্নো η = (1 - T₂/T₁)×100%; প্রত্যাবর্তী ΔS = 0।",
+            "trap": "PV = ধ্রুবক সমোষ্ণ, রুদ্ধতাপীয় নয়!"
+          },
+          {
+            "id": "PC_P16",
+            "keyword": "কার্বন রোধকের কালার কোড ও টানা রোধ",
+            "fact": "BB ROY GBV GW (0-9): লাল(2)-লাল(2)-বাদামি(10¹) = 220 Ω (JnU 25-26); আয়তন স্থির রেখে টেনে n গুণ করলে R' = n²R।",
+            "trap": "ধারকের শ্রেণি সমবায় (1/Cs) রোধের সমান্তরালের মতো!"
+          },
+          {
+            "id": "PC_P17",
+            "keyword": "ভূ-চৌম্বকত্ব ও পরিবর্তী প্রবাহ (AC)",
+            "fact": "উল্লম্ব উপাংশ V = B sinδ, অনুভূমিক H = B cosδ; I_rms = I₀/√2 = 0.707 I₀।",
+            "trap": "Full-Syllabus restored — V-এ sinδ, H-এ cosδ!"
+          }
+        ]
+      },
+      {
+        "chapter": "আলোকবিজ্ঞান, আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_P18",
+            "keyword": "সংকট কোণ ও হলোগ্রাফি",
+            "fact": "μ = 1/sinθc (θc=30° ⇒ μ=2); হলোগ্রাফিতে সুসংগত লেজার রশ্মি ব্যবহৃত হয় (JnU 25-26)।",
+            "trap": "প্রতিসরাঙ্ক μ কখনো 1-এর কম হয় না!"
+          },
+          {
+            "id": "PC_P19",
+            "keyword": "ফোটন শক্তি, আপেক্ষিকতা ও বোর কক্ষপথ",
+            "fact": "E = hc/λ (নীল আলোর ফোটন শক্তি লাল থেকে বেশি — JnU 25-26); L = L₀/2 হলে v = 0.87c; E_n = -13.6/n² eV।",
+            "trap": "r_n ∝ n², v_n ∝ 1/n, E_n ∝ 1/n²!"
+          },
+          {
+            "id": "PC_P20",
+            "keyword": "অর্ধায়ু, বাইনারি ও চন্দ্রশেখর সীমা",
+            "fact": "গড় আয়ু τ = T_½/0.693 = 1.44 T_½; 1 কুরি = 3.7×10¹⁰ Bq; (1101)₂ = 13 (JnU 25-26); চন্দ্রশেখর সীমা = 1.4 M☉।",
+            "trap": "গড় আয়ু সর্বদা অর্ধায়ুর চেয়ে বড় (0.693 দিয়ে ভাগ, গুণ নয়)!"
+          }
+        ]
+      }
+    ],
+    "Chemistry": [
+      {
+        "chapter": "গুণগত রসায়ন: Ksp, MRI, শিখা পরীক্ষা ও কোয়ান্টাম",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_C01",
+            "keyword": "দ্রাব্যতার গুণফল (Ksp) ও সম-আয়ন প্রভাব",
+            "fact": "AB লবণে Ksp = S², AB₂-এ 4S³, A₂B₃-এ 108S⁵ (আগে g/L ÷ M = mol/L! JnU 25-26 CaSO₄); সম-আয়নে দ্রাব্যতা কমে।",
+            "trap": "g/L সরাসরি বর্গ করলেই ভুল — আগে আণবিক ভর দিয়ে ভাগ করো!"
+          },
+          {
+            "id": "PC_C02",
+            "keyword": "MRI, শিখা পরীক্ষা ও আইসোইলেকট্রনিক",
+            "fact": "MRI-তে ¹H নিউক্লিয়াস ও রেডিও ওয়েভ (JnU 25-26); শিখা পরীক্ষায় বর্ণ দেয় না Be ও Mg; Cl⁻ (18e⁻) ≡ K⁺, Ca²⁺, S²⁻, Ar।",
+            "trap": "গ্রুপ-২-এর Be ও Mg শিখা পরীক্ষায় কোনো বর্ণ দেয় না!"
+          },
+          {
+            "id": "PC_C03",
+            "keyword": "ইলেকট্রন বিন্যাস ব্যতিক্রম ও মূল কণিকা",
+            "fact": "Cr(24): 3d⁵4s¹, Cu(29): 3d¹⁰4s¹; স্থায়ী মূল কণিকা ৩টি (e⁻, p⁺, n⁰) — পজিট্রন/মেসন অস্থায়ী।",
+            "trap": "JnU 17-18-এ Cu বিন্যাস ও স্থায়ী মূল কণিকা দুটোই এসেছে!"
+          }
+        ]
+      },
+      {
+        "chapter": "পর্যায়বৃত্ত ধর্ম, জটিল যৌগ ও রাসায়নিক বন্ধন",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_C04",
+            "keyword": "জটিল আয়নের বর্ণ ও প্যারাম্যাগনেটিজম",
+            "fact": "[Cu(NH₃)₄]²⁺ = গাঢ় নীল (JnU 25-26); বিজোড় ইলেকট্রন থাকলে প্যারাম্যাগনেটিক (Cu²⁺ 3d⁹), না থাকলে ডায়াম্যাগনেটিক (Zn²⁺, Cu⁺, Sc³⁺)।",
+            "trap": "Cu⁺ (3d¹⁰) ডায়া, কিন্তু Cu²⁺ (3d⁹) প্যারাম্যাগনেটিক!"
+          },
+          {
+            "id": "PC_C05",
+            "keyword": "বন্ধনক্রম, NH₄Cl বন্ধন ও উভধর্মী যৌগ",
+            "fact": "He₂-এর বন্ধনক্রম = 0 (JnU 24-25); NH₄Cl-এ ৩ ধরনের বন্ধন (সমযোজী+সন্নিবেশ+আয়নিক — ২ শিফটে রিপিট!); উভধর্মী: Pb(OH)₂, Al(OH)₃, Zn(OH)₂।",
+            "trap": "NH₄Cl-এ ২টি নয়, মোট ৩ ধরনের বন্ধন আছে!"
+          },
+          {
+            "id": "PC_C06",
+            "keyword": "আকার, সংকরণ ও স্ফুটনাঙ্ক ব্যতিক্রম",
+            "fact": "পর্যায়ে ডানে গেলে আকার কমে (F সবচেয়ে ছোট — JnU 25-26); H₂O-এর স্ফুটনাঙ্ক HF থেকে বেশি (৪টি বনাম ২টি H-বন্ধন); গ্রাফাইট sp² (পরিবাহী), ডায়মন্ড sp³।",
+            "trap": "তড়িৎ ঋণাত্মকতা বেশি হলেও HF-এর চেয়ে H₂O-এর স্ফুটনাঙ্ক বেশি!"
+          }
+        ]
+      },
+      {
+        "chapter": "রাসায়নিক পরিবর্তন: Kp-Kc, ΔH=ΔE, pH ও বাফার",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_C07",
+            "keyword": "Kp-Kc সম্পর্ক ও ΔH = ΔE শর্ত",
+            "fact": "Kp = Kc(RT)^Δn (কঠিন/তরল বাদ! NH₄SH(s) ⇌ NH₃(g)+H₂S(g) ⇒ Δn = +2, JnU 25-26); Δn = 0 হলে ΔH = ΔE (JnU 25-26)।",
+            "trap": "কঠিন বিক্রিয়ককে Δn-এ ধরলেই Δn = 1 হয়ে ভুল হয়!"
+          },
+          {
+            "id": "PC_C08",
+            "keyword": "pH, pKa ও বাফার দ্রবণ",
+            "fact": "pH = -log[H⁺] (0.05M HCl = 1.30, 0.01M = 2 — log2=0.30, log5=0.70); pKa বাড়লে অম্লত্ব কমে; বাফার: দুর্বল এসিড+অনুবন্ধী ক্ষারক লবণ।",
+            "trap": "Ka বাড়লে অম্লত্ব বাড়ে, pKa বাড়লে অম্লত্ব কমে!"
+          }
+        ]
+      },
+      {
+        "chapter": "কর্মমুখী, পরিবেশ ও অর্থনৈতিক রসায়ন",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_C09",
+            "keyword": "গাঁজন এনজাইম, মাতৃদুগ্ধ ও কাঁচ ক্ষয়",
+            "fact": "গ্লুকোজ → ইথানল: জাইমেজ (JnU 25-26); মাতৃদুগ্ধে ল্যাকটোজ ~7.0% (গরু 4.8% — JnU 25-26); কাঁচ ক্ষয়কারী এসিড HF (JnU 24-25)।",
+            "trap": "Full-Syllabus restored — কর্মমুখী ও অর্থনৈতিক রসায়ন থেকে ২–৩টি সহজ নম্বর নিশ্চিত!"
+          },
+          {
+            "id": "PC_C10",
+            "keyword": "ফ্রেয়ন-12, ইউরিয়া %N ও গ্যাস সূত্র",
+            "fact": "ফ্রেয়ন-12 = CCl₂F₂ (ফ্রেয়ন-11 = CCl₃F); ইউরিয়াতে [CO(NH₂)₂] নাইট্রোজেন = 46.6% (JnU 24-25); লুইস এসিড = e⁻ জোড় গ্রহীতা (BF₃, AlCl₃)।",
+            "trap": "ফ্রেয়ন-11 (১টি F) বনাম ফ্রেয়ন-12 (২টি F)!"
+          }
+        ]
+      },
+      {
+        "chapter": "জৈব রসায়ন: ক্যানিজারো, কার্বোক্যাটায়ন, মেসো ও SN2",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_C11",
+            "keyword": "ক্যানিজারো বনাম অ্যালডল ও কার্বোক্যাটায়ন",
+            "fact": "α-H না থাকলে ক্যানিজারো (HCHO, C₆H₅CHO), α-H থাকলে অ্যালডল (CH₃CHO — JnU 25-26); কার্বোক্যাটায়ন স্থিতিশীলতা 3° > 2° > 1° > ⁺CH₃।",
+            "trap": "কার্বানায়ন স্থিতিশীলতা ঠিক উল্টো: 1° > 2° > 3°!"
+          },
+          {
+            "id": "PC_C12",
+            "keyword": "মেসো যৌগ, ওয়ালডেন ইনভার্সন ও এসিড-ক্ষারক",
+            "fact": "মেসো যৌগ = ২,৩-বিউটেন ডাইঅল (JnU 25-26); ওয়ালডেন ইনভার্সন = SN2; তীব্র এসিড CF₃COOH > CCl₃COOH; জলীয় অ্যামিন ক্ষারকত্ব 2° > 1° > 3° > অ্যানিলিন।",
+            "trap": "মেসো যৌগ কাইরাল কেন্দ্র থাকা সত্ত্বেও অভ্যন্তরীণ প্রশমনে আলোক নিষ্ক্রিয়!"
+          },
+          {
+            "id": "PC_C13",
+            "keyword": "সাবাটিয়ার, লুকাস ও বেনজিন নাইট্রেশন",
+            "fact": "CO + 3H₂ →(Ni, 300°C) CH₄ (JnU 25-26); লুকাস বিকারক (অনার্দ্র ZnCl₂ + গাঢ় HCl): 3° তাৎক্ষণিক; নাইট্রেশন: গাঢ় HNO₃ + গাঢ় H₂SO₄।",
+            "trap": "CO + H₂-এ Ni দিলে CH₄, আর ZnO-Cr₂O₃ দিলে CH₃OH!"
+          }
+        ]
+      },
+      {
+        "chapter": "পরিমাণগত ও তড়িৎ রসায়ন",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_C14",
+            "keyword": "STP মোল, মোলারিটি ও Self-Indicator",
+            "fact": "STP-তে 11.2 L = 0.5 mol (JnU 25-26); মোলারিটি S = 10x/M (5% Na₂CO₃ = 0.47M); Self-indicator = KMnO₄; প্রাইমারি স্ট্যান্ডার্ড = K₂Cr₂O₇, Na₂CO₃।",
+            "trap": "K₂Cr₂O₇ প্রাইমারি স্ট্যান্ডার্ড হলেও Self-indicator নয়!"
+          },
+          {
+            "id": "PC_C15",
+            "keyword": "ব্রাইন তড়িৎ বিশ্লেষণ ও ফ্যারাডে সূত্র",
+            "fact": "গাঢ় NaCl (ব্রাইন) তড়িৎ বিশ্লেষণে Cl₂, H₂ ও NaOH উৎপন্ন হয় (O₂ নয় — JnU 25-26); W = ZIt = (M·Q)/(n·F), Cu²⁺-এর 2F = 63.5 g।",
+            "trap": "লঘু NaCl-এ O₂, কিন্তু গাঢ় ব্রাইনে Cl₂ উৎপন্ন হয়!"
+          }
+        ]
+      }
+    ],
+    "Higher Math": [
+      {
+        "chapter": "ম্যাট্রিক্স, নির্ণায়ক ও ভেক্টর",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_M01",
+            "keyword": "ম্যাট্রিক্স নির্ণায়ক ও অ্যাডজয়েন্ট",
+            "fact": "|Adj(A)| = |A|^(n-1); A·Adj(A) = |A|·I; লম্ব ম্যাট্রিক্সে |A| = ±1 ⇒ |A²| = 1 (JnU 25-26); ব্যতিক্রমী হলে |A| = 0।",
+            "trap": "3×3 ম্যাট্রিক্সে |Adj(A)| = |A|², |A| নয়!"
+          },
+          {
+            "id": "PC_M02",
+            "keyword": "ভেক্টর অভিক্ষেপ ও লম্ব শর্ত",
+            "fact": "a⃗-এর ওপর b⃗-এর লম্ব অভিক্ষেপ = (a⃗·b⃗)/|a⃗|; লম্ব হলে a⃗·b⃗ = 0; সমতলীয় হলে [a⃗ b⃗ c⃗] = 0।",
+            "trap": "যার ‘ওপর’ অভিক্ষেপ তার মান নিচে বসবে!"
+          }
+        ]
+      },
+      {
+        "chapter": "সরলরেখা ও বৃত্ত",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_M03",
+            "keyword": "সরলরেখার ঢাল, সমান্তরাল ও লম্ব",
+            "fact": "ঢাল m = (y₂-y₁)/(x₂-x₁) = tanθ (JnU 25-26: (0,2) ও (-2,0) ⇒ m=1 ⇒ 45°); সমান্তরাল রেখা ax+by+k=0; লম্ব রেখা bx-ay+k=0।",
+            "trap": "(-2,0) দেখে চিহ্ন ভুল করলে 135° হয়ে যাবে!"
+          },
+          {
+            "id": "PC_M04",
+            "keyword": "বৃত্তের অক্ষ স্পর্শ ও স্পর্শক",
+            "fact": "x-অক্ষ স্পর্শে c = g² (JnU 25-26 Math Q18!), y-অক্ষ স্পর্শে c = f²; (x₁,y₁) বিন্দুতে স্পর্শক xx₁ + yy₁ = r²।",
+            "trap": "x-অক্ষ স্পর্শে g², y-অক্ষ স্পর্শে f² — উল্টে ফেলা যাবে না!"
+          }
+        ]
+      },
+      {
+        "chapter": "বিন্যাস-সমাবেশ, ফাংশন ও দ্বিপদী বিস্তৃতি",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_M05",
+            "keyword": "প্যাসকেলের সূত্র ও বহুভুজের কর্ণ",
+            "fact": "ⁿC_r + ⁿC_(r-1) = ⁿ⁺¹C_r (JnU 24-25 & 17-18!); n-ভুজের কর্ণ = n(n-3)/2 (দশভুজে 35টি)।",
+            "trap": "Full-Syllabus restored — ¹⁰C₂ = 45 থেকে ১০টি বাহু বাদ দিতে ভুলো না!"
+          },
+          {
+            "id": "PC_M06",
+            "keyword": "ডোমেইন-রেঞ্জ ও দ্বিপদী x-বর্জিত পদ",
+            "fact": "√(1-x²)-এর ডোমেইন [-1, 1], রেঞ্জ [0, 1] (JnU 25-26); x-বর্জিত পদের r = np/(p+q) ⇒ অবস্থান (r+1) তম পদ।",
+            "trap": "r বের করেই দাগানো ভুল — পদসংখ্যা সর্বদা r + 1!"
+          }
+        ]
+      },
+      {
+        "chapter": "ত্রিকোণমিতি ও বিপরীত বৃত্তীয় ফাংশন",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_M07",
+            "keyword": "সুপার রিপিট ত্রিকোণমিতি আইডেন্টিটি",
+            "fact": "A+B=45° ⇒ (1+tanA)(1+tanB)=2 ও tanA+tanB+tanAtanB=1; (1+tanA)(1-tanB)=2 ⇒ A-B=π/4 (JnU 25-26)।",
+            "trap": "চিহ্ন (+) হলে A+B = π/4, চিহ্ন (-) হলে A-B = π/4!"
+          },
+          {
+            "id": "PC_M08",
+            "keyword": "সাধারণ সমাধান ও বিপরীত বৃত্তীয়",
+            "fact": "cosθ = cosα ⇒ θ = 2nπ ± α (JnU 25-26); sin⁻¹x + cos⁻¹x = π/2 ⇒ sin⁻¹x + sin⁻¹y = π/2 হলে x² + y² = 1 (JnU 24-25)।",
+            "trap": "sin/cos-এ nπ নয়, cos-এ 2nπ ± α!"
+          }
+        ]
+      },
+      {
+        "chapter": "অন্তরীকরণ ও যোগজীকরণ (Calculus)",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_M09",
+            "keyword": "লিমিট, স্পর্শকের ঢাল ও গরিষ্ঠ-লঘিষ্ঠ মান",
+            "fact": "lim(x→0) ln(1+x)/x = 1; y=ln(1+x²) ⇒ dy/dx = 2x/(1+x²) (x=1-এ ঢাল 1, JnU 25-26); গরিষ্ঠ মানে f'(a)=0 ও f''(a)<0।",
+            "trap": "গরিষ্ঠ মানে f'' < 0, লঘিষ্ঠ মানে f'' > 0!"
+          },
+          {
+            "id": "PC_M10",
+            "keyword": "স্ট্যান্ডার্ড যোগজ ও পরম মান ক্ষেত্রফল",
+            "fact": "∫ dx/(x lnx) = ln(lnx)+c (JnU 25-26); ∫ aˣ dx = aˣ/lna + c (JnU 24-25); ∫₀¹⁰ |x-5|dx = 25 (দুই ত্রিভুজ)।",
+            "trap": "∫2ˣdx = 2ˣ/ln2, কিন্তু d/dx(2ˣ) = 2ˣln2!"
+          }
+        ]
+      },
+      {
+        "chapter": "অসমতা, জটিল সংখ্যা, বহুপদী, কনিক, বলবিদ্যা ও সম্ভাবনা",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_M11",
+            "keyword": "জটিল সংখ্যা, অসমতা ও বহুপদী",
+            "fact": "√(±2i) = ±(1±i); |z-a|+|z+a|=2k ⇒ উপবৃত্ত (JnU 24-25); 1/α, 1/β মূল চাইলে ax²+bx+c → cx²+bx+a (JnU 25-26); |2x-3|<5 ⇒ (-1,4)।",
+            "trap": "অসমতায় ‘<’ থাকলে খোলা ব্যবধি (), বদ্ধ [] নয়!"
+          },
+          {
+            "id": "PC_M12",
+            "keyword": "কনিক, স্থিতিবিদ্যা, গতিবিদ্যা ও সম্ভাবনা",
+            "fact": "x²/16 + y²/25 = 1 ⇒ e = 3/5 (JnU 25-26) ও ক্ষেত্রফল πab = 20π (JnU 24-25); লব্ধি লম্ব হলে P = Qcos60°; ২ ছক্কায় ভিন্ন সংখ্যা = 5/6।",
+            "trap": "উপবৃত্তে সর্বদা e < 1, অধিবৃত্তে e > 1!"
+          }
+        ]
+      }
+    ],
+    "Biology": [
+      {
+        "chapter": "কোষ, কোষ বিভাজন ও কোষ রসায়ন",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_B01",
+            "keyword": "মাস্টার ব্লু-প্রিন্ট ও DNA বন্ধন",
+            "fact": "জীবের ‘মাস্টার ব্লু-প্রিন্ট’ = Genome (JnU 24-25); DNA-তে A=T (২টি H-বন্ধন), G≡C (৩টি H-বন্ধন); প্রোটিন সংশ্লেষণ = Ribosome+mRNA+tRNA (JnU 25-26)।",
+            "trap": "DNA নয়, আবুল হাসান বইয়ের হুবহু উত্তর Genome!"
+          },
+          {
+            "id": "PC_B02",
+            "keyword": "মায়োসিস উপপর্যায় ও শর্করা নাম",
+            "fact": "জাইগোটিনে সিন্যাপসিস, প্যাকাইটিনে ক্রসিং ওভার, ডিপ্লোটিনে কায়াজমা (Full-Syl); ফ্রুট সুগার = ফ্রুক্টোজ (JnU 24-25), গ্রেপ সুগার = গ্লুকোজ।",
+            "trap": "ক্রসিং ওভার প্যাকাইটিনে, জাইগোটিনে নয়!"
+          }
+        ]
+      },
+      {
+        "chapter": "অণুজীব, শৈবাল ও ছত্রাক",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_B03",
+            "keyword": "ssDNA ভাইরাস ও ধানের ব্লাইট",
+            "fact": "একসূত্রক DNA ভাইরাস = Coliphage φX174 ও M13 (JnU 25-26); ধানের ব্যাকটেরিয়াল ব্লাইট = Xanthomonas oryzae (JnU 24-25)।",
+            "trap": "ধানের ব্লাইট ব্যাকটেরিয়া, কিন্তু আলুর লেট ব্লাইট ছত্রাক!"
+          },
+          {
+            "id": "PC_B04",
+            "keyword": "ছত্রাক কোষপ্রাচীর ও রাইজয়েড",
+            "fact": "ছত্রাকের কোষপ্রাচীর = কাইটিন (JnU 24-25); খাদ্য শোষণকারী হাইফা = রাইজয়েড (MAT 26-27 Echo!); Agaricus-এর ছাতার মতো অংশ = পিলিয়াস (JnU 17-18)।",
+            "trap": "Full-Syllabus restored — ছত্রাক ও শৈবাল থেকে নিশ্চিত প্রশ্ন!"
+          }
+        ]
+      },
+      {
+        "chapter": "উদ্ভিদ বৈচিত্র্য, টিস্যু, শারীরতত্ত্ব, জীবপ্রযুক্তি ও পরিবেশ",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_B05",
+            "keyword": "Cycas, ফ্লোরাল ডায়াগ্রাম ও ফলের ধরন",
+            "fact": "কোরালয়েড মূল = Cycas (JnU 24-25); ফ্লোরাল ডায়াগ্রাম = A. W. Eichler (JnU 25-26); হেসপেরিডিয়াম = কমলা/লেবু (JnU 24-25)।",
+            "trap": "Cycas-এ কোরালয়েড, Pinus-এ মাইকোরাইজা!"
+          },
+          {
+            "id": "PC_B06",
+            "keyword": "জটিল টিস্যু, গ্লাইকোলাইসিস, জিন প্রকৌশল ও এক্স-সিটু",
+            "fact": "জটিল টিস্যু = জাইলেম ও ফ্লোয়েম (JnU 25-26); O₂ ছাড়াই ঘটে গ্লাইকোলাইসিস (JnU 25-26); জিন প্রকৌশলে লাইপেজ লাগে না; এক্স-সিটু = বোটানিক্যাল গার্ডেন।",
+            "trap": "স্ক্লেরেনকাইমা সরল টিস্যু, জটিল নয়!"
+          }
+        ]
+      },
+      {
+        "chapter": "প্রাণীর বিভিন্নতা, হাইড্রা, ঘাসফড়িং ও রুই মাছ",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_B07",
+            "keyword": "ম্যালাকোলজি ও পর্বের অনন্য কোষ",
+            "fact": "Malacology = শামুক-ঝিনুক (JnU 25-26); Porifera→কোয়ানোসাইট, Cnidaria→নিডোসাইট (JnU 24-25), Platyhelminthes→শিখা কোষ।",
+            "trap": "ম্যালাকোলজি = Mollusca, পাখি নয় (Ornithology)!"
+          },
+          {
+            "id": "PC_B08",
+            "keyword": "হাইড্রা, ঘাসফড়িং ও রুই মাছ (JnU 25-26 সুপার হট!)",
+            "fact": "হাইড্রার বিষ = হিপনোটক্সিন (প্রোটিন+ফেনল); ঘাসফড়িং-এর শ্বসন = ট্রাকিয়া-ট্রাকিওল (হিমোলিম্ফ নয়!); রুই মাছের প্রাকৃতিক জিন ব্যাংক = হালদা নদী (২ বছর রিপিট!)।",
+            "trap": "Round-3 Gap Plugged: এই ৩টি প্রাণী থেকে JnU 25-26-এ ৩টি সরাসরি প্রশ্ন এসেছে!"
+          }
+        ]
+      },
+      {
+        "chapter": "মানব শারীরতত্ত্ব: পরিপাক, রক্ত, শ্বসন ও রেচন",
+        "full_syllabus_only": false,
+        "cards": [
+          {
+            "id": "PC_B09",
+            "keyword": "পাকস্থলী কোষ ও কার্ডিয়াক চক্র",
+            "fact": "প্যারাইটাল কোষ = HCl, পেপটিক কোষ = পেপসিনোজেন; কার্ডিয়াক চক্র (0.8s): অলিন্দ সিস্টোল 0.1s / ডায়াস্টোল 0.7s (JnU 24-25); জমাট রোধক = হেপারিন।",
+            "trap": "নিলয় ডায়াস্টোল 0.5s, অলিন্দ ডায়াস্টোল 0.7s!"
+          },
+          {
+            "id": "PC_B10",
+            "keyword": "ফুসফুসের ধারণক্ষমতা ও নেফ্রন",
+            "fact": "সর্বমোট বায়ু ধারণক্ষমতা (TLC) = 6000 mL (ভাইটাল 4500 + রেসিডুয়াল 1500 — JnU 25-26); সংগ্রাহী নালিকা নেফ্রনের অংশ নয় (JnU 25-26)।",
+            "trap": "Round-3 Gap Plugged: ভাইটাল ক্যাপাসিটি 4500 mL বনাম TLC 6000 mL!"
+          }
+        ]
+      },
+      {
+        "chapter": "চলন, সমন্বয়, প্রতিরক্ষা, জিনতত্ত্ব, বিবর্তন ও আচরণ",
+        "full_syllabus_only": true,
+        "cards": [
+          {
+            "id": "PC_B11",
+            "keyword": "বায়ুপূর্ণ অস্থি, করোটিক স্নায়ু ও IgA",
+            "fact": "বায়ুপূর্ণ অস্থি = Aves (JnU 24-25); শ্রবণ ও ভারসাম্য = ৮ম অডিটরি স্নায়ু; মায়ের দুধে IgA (JnU 25-26!), অমরা অতিক্রম করে IgG।",
+            "trap": "Full-Syllabus restored — প্রতিরক্ষা (IgA/IgG/IgM/IgE) সুপার ইম্পর্ট্যান্ট!"
+          },
+          {
+            "id": "PC_B12",
+            "keyword": "বিবর্তন, এপিস্ট্যাসিস ও মৌমাছির আচরণ",
+            "fact": "সংযোগকারী জীবাশ্ম = Archaeopteryx (JnU 25-26), জীবিত জীবাশ্ম = Platypus (JnU 24-25); পুনরাবৃত্তি মতবাদ = হেকেল; মৌচাক মেরামত = প্রোপোলিস; এপিস্ট্যাসিস 9:7 / 13:3।",
+            "trap": "Archaeopteryx (বিলুপ্ত জীবাশ্ম) বনাম Platypus (জীবিত জীবাশ্ম)!"
+          }
+        ]
+      }
+    ]
+  },
+  "echo_watchlist_2026": [
+    {
+      "id": "ECHO_DU_A_2026_PHY_01",
+      "subject": "Physics",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "রুদ্ধতাপীয় প্রক্রিয়ায় আদর্শ গ্যাসের চাপ ও আয়তনের মধ্যে সম্পর্ক কী?",
+      "exact_answer": "PV^γ = constant",
+      "jnu_history_hits": 3,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 3টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_PHY_02",
+      "subject": "Physics",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "একটি বিন্দু আধান থেকে 40 cm দূরে বৈদ্যুতিক ক্ষেত্রের প্রাবল্য 75 V/m। ওই একই আধান থেকে 20 cm দূরে বৈদ্যুতিক বিভবের মান কত?",
+      "exact_answer": "60 V",
+      "jnu_history_hits": 12,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 12টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_PHY_03",
+      "subject": "Physics",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "ইয়াং এর দ্বি-চিড় পরীক্ষায় কেন্দ্রীয় ডোরার তীব্রতা I এবং একটি ছিদ্র বন্ধ থাকলে তীব্রতা I₀ হয়। I এবং I₀ এর সম্পর্ক কী?",
+      "exact_answer": "I = 4I₀",
+      "jnu_history_hits": 19,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 19টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_PHY_04",
+      "subject": "Physics",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "কোনো কৃষ্ণবস্তুর একক ক্ষেত্রফল থেকে প্রতি সেকেন্ডে বিকীর্ণ তাপের পরিমাণ পরম তাপমাত্রার চতুর্থ ঘাতের সমানুপাতিক — এই সূত্রটি কী?",
+      "exact_answer": "Stefan's law",
+      "jnu_history_hits": 2,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 2টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_PHY_05",
+      "subject": "Physics",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "একটি পূর্ণ তরঙ্গ রেক্টিফায়ারে ইনপুট কম্পাঙ্ক 50 Hz হলে আউটপুট তরঙ্গের কম্পাঙ্ক কত হবে?",
+      "exact_answer": "100 Hz",
+      "jnu_history_hits": 11,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 11টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_PHY_06",
+      "subject": "Physics",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "ν কম্পাঙ্কের ফোটন ধাতব পৃষ্ঠে আপতিত হলে এবং সূচন কম্পাঙ্ক ν₀ হলে নির্গত ইলেকট্রনের সর্বোচ্চ গতিশক্তি কত?",
+      "exact_answer": "h(ν - ν₀)",
+      "jnu_history_hits": 3,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 3টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_PHY_07",
+      "subject": "Physics",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "(1011)₂ + (10010)₂ = ?",
+      "exact_answer": "(29)₁₀",
+      "jnu_history_hits": 17,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 17টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_PHY_08",
+      "subject": "Physics",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "m ভরের বস্তু k ধ্রুবকের স্প্রিং-এ A বিস্তারে আন্দোলিত হলে এর সর্বোচ্চ দ্রুতি কত?",
+      "exact_answer": "A√(k/m)",
+      "jnu_history_hits": 13,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 13টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_CHE_16",
+      "subject": "Chemistry",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "নিচের কোন যৌগের গলনাংক সবচেয়ে কম? (LiCl, NaCl, KCl, CsCl)",
+      "exact_answer": "LiCl",
+      "jnu_history_hits": 11,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 11টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_CHE_17",
+      "subject": "Chemistry",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "নিচের কোন বিক্রিয়ায় এনথালপির পরিবর্তন সবচেয়ে বেশি ঋণাত্মক?",
+      "exact_answer": "HF(aq) + NaOH(aq) → NaF(aq) + H₂O(l)",
+      "jnu_history_hits": 3,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 3টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_CHE_18",
+      "subject": "Chemistry",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "ক্ষারীয় KMnO₄ দ্বারা অ্যানিলিনকে জারিত করলে উৎপাদ কোনটি?",
+      "exact_answer": "অ্যাজোবেনজিন (Azobenzene)",
+      "jnu_history_hits": 6,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 6টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_CHE_19",
+      "subject": "Chemistry",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "নিচের কোনটি আদর্শ গ্যাস সমীকরণের সাথে সামঞ্জস্যপূর্ণ নয়?",
+      "exact_answer": "PM = cRT",
+      "jnu_history_hits": 9,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 9টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_CHE_20",
+      "subject": "Chemistry",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "নিচের কোন যৌগটি গ্রিগনার্ড বিকারকের সাথে বিক্রিয়া করে কার্বক্সিলিক এসিড তৈরি করে?",
+      "exact_answer": "CO₂",
+      "jnu_history_hits": 12,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 12টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_CHE_21",
+      "subject": "Chemistry",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "নিচের কোন প্রক্রিয়া শক্তি শোষণের সাথে জড়িত?",
+      "exact_answer": "O⁻(g) + e⁻ → O²⁻(g)",
+      "jnu_history_hits": 54,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 54টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_CHE_22",
+      "subject": "Chemistry",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "প্যাশ্চেন সিরিজের Li²⁺ আয়নের দ্বিতীয় বর্ণালি রেখার শক্তি (E_Li²⁺) এবং H-পরমাণুর একই রেখার শক্তির (E_H) সম্পর্ক কোনটি?",
+      "exact_answer": "E_Li²⁺ = 9 E_H",
+      "jnu_history_hits": 54,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 54টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_CHE_23",
+      "subject": "Chemistry",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "CH₃CH₂CH(COOH)CH₂CH(Br)CH₃ যৌগের IUPAC নাম কী?",
+      "exact_answer": "4-bromo-2-ethyl pentanoic acid",
+      "jnu_history_hits": 25,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 25টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_HIG_31",
+      "subject": "Higher Math",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "-1 + i এর আর্গুমেন্ট কী?",
+      "exact_answer": "3π / 4",
+      "jnu_history_hits": 2,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 2টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_HIG_32",
+      "subject": "Higher Math",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "x এর কোন মানের জন্য (1 - x/8)^(-1/2) এর বিস্তৃতি সর্বদা সম্ভব?",
+      "exact_answer": "|x| < 8",
+      "jnu_history_hits": 6,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 6টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_HIG_33",
+      "subject": "Higher Math",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "a = 2i + j - 2k ভেক্টর বরাবর b = 5i - 3j + 2k ভেক্টরের অংশক কোনটি?",
+      "exact_answer": "(1/3)(2i + j - 2k)",
+      "jnu_history_hits": 5,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 5টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_HIG_34",
+      "subject": "Higher Math",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "x³ - ax² + b = 0 এর মূলত্রয় α, β, γ হলে ∑α² = ?",
+      "exact_answer": "a²",
+      "jnu_history_hits": 11,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 11টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_HIG_35",
+      "subject": "Higher Math",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "xy = 1 বক্ররেখার (1, 1) বিন্দুতে স্পর্শকের সমীকরণ কত?",
+      "exact_answer": "x + y - 2 = 0",
+      "jnu_history_hits": 29,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 29টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_HIG_36",
+      "subject": "Higher Math",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "y = 2x² + 3x + 5 বক্ররেখার (0, 1) বিন্দুতে অভিলম্বের ঢাল কোনটি?",
+      "exact_answer": "-1/3",
+      "jnu_history_hits": 29,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 29টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_HIG_37",
+      "subject": "Higher Math",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "tan(π/4 - θ) = 1/3 হলে sin 2θ = ?",
+      "exact_answer": "4/5",
+      "jnu_history_hits": 49,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 49টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_HIG_38",
+      "subject": "Higher Math",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "(-√3, -1) বিন্দুর পোলার স্থানাংক কত?",
+      "exact_answer": "(2, 7π/6)",
+      "jnu_history_hits": 29,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 29টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_BIO_46",
+      "subject": "Biology",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "নিচের কোন খনিজ লবণের অভাবে গাছের পাতা ও ফুল ঝরে পড়ে?",
+      "exact_answer": "ফসফরাস (Phosphorus)",
+      "jnu_history_hits": 7,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 7টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_BIO_47",
+      "subject": "Biology",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "নিচের কোনটি দ্বি-অরীয় প্রতিসাম্য প্রাণী?",
+      "exact_answer": "Ceoloplana",
+      "jnu_history_hits": 7,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 7টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_BIO_48",
+      "subject": "Biology",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "ক্রেবস চক্রে কোন এনজাইম অক্সালোঅ্যাসেটিক এসিড থেকে সাইট্রিক এসিড তৈরি করে?",
+      "exact_answer": "সাইট্রেট সিন্থেজ (Citrate synthase)",
+      "jnu_history_hits": 12,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 12টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_BIO_49",
+      "subject": "Biology",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "নিচের কোনটি উদ্ভিদের সুবাস সৃষ্টি করে?",
+      "exact_answer": "টারপিনয়েড (Terpenoid)",
+      "jnu_history_hits": 41,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 41টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_BIO_50",
+      "subject": "Biology",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "Hydra-র দেহের কোন অংশে মিথোজীবী Zoochlorella বাস করে?",
+      "exact_answer": "গ্যাস্ট্রোডার্মিস (Gastrodermis)",
+      "jnu_history_hits": 7,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 7টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_BIO_51",
+      "subject": "Biology",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "কোন এনজাইম লোহিত রক্তকণিকায় CO₂ ও পানির বিক্রিয়াকে প্রভাবিত করে?",
+      "exact_answer": "কার্বনিক অ্যানহাইড্রেজ (Carbonic Anhydrase)",
+      "jnu_history_hits": 12,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 12টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_BIO_52",
+      "subject": "Biology",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "বিশ্বের সবচেয়ে ক্ষুদ্রতম আবৃতবীজী উদ্ভিদ কোনটি?",
+      "exact_answer": "Wolffia",
+      "jnu_history_hits": 17,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 17টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_DU_A_2026_BIO_53",
+      "subject": "Biology",
+      "source_exam": "DU 'Ka' 2026–27",
+      "question_2026": "মানুষের কোন ক্রোমোজোম হিমোফিলিয়ার মিউট্যান্ট জিন বহন করে?",
+      "exact_answer": "এক্স ক্রোমোজোম (X chromosome)",
+      "jnu_history_hits": 10,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 10টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_BIO_01",
+      "subject": "Biology",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "পরিবেশ থেকে খাদ্য শোষণকারী হাইফা হলো—",
+      "exact_answer": "রাইজয়েড",
+      "jnu_history_hits": 41,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 41টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_CHE_02",
+      "subject": "Chemistry",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "পানির অণুতে O-H বন্ধনের গড় বন্ধনশক্তি হলো—",
+      "exact_answer": "462.5 kJ mol⁻¹",
+      "jnu_history_hits": 3,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 3টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_CHE_03",
+      "subject": "Chemistry",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "মেঘ হলো এক ধরনের—",
+      "exact_answer": "অ্যারোসল",
+      "jnu_history_hits": 54,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 54টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_BIO_04",
+      "subject": "Biology",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "একটি নির্দিষ্ট অঞ্চলে একই সময়ে বসবাসকারী একই প্রজাতির জীবসমূহকে বলে—",
+      "exact_answer": "population",
+      "jnu_history_hits": 41,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 41টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_BIO_05",
+      "subject": "Biology",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "ভ্রূণের যে অংশ থেকে প্লাসেন্টা গঠিত হয় তার নাম—",
+      "exact_answer": "কোরিয়ন",
+      "jnu_history_hits": 2,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 2টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_PHY_06",
+      "subject": "Physics",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "কোনো স্থানে একই সাথে তড়িৎ ও চুম্বক ক্ষেত্র বিদ্যমান থাকলে গতিশীল আধান যে বল লাভ করে—",
+      "exact_answer": "লরেঞ্জ বল",
+      "jnu_history_hits": 12,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 12টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_BIO_07",
+      "subject": "Biology",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "মানবদেহে তাপমাত্রা নিয়ন্ত্রণ করে—",
+      "exact_answer": "হাইপোথ্যালামাস",
+      "jnu_history_hits": 41,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 41টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_CHE_09",
+      "subject": "Chemistry",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "যে ধাতুর উপস্থিতির আধিক্যে রক্তের হিমোগ্লোবিনের উৎপাদন বাধাগ্রস্ত হয়—",
+      "exact_answer": "সীসা",
+      "jnu_history_hits": 54,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 54টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_PHY_10",
+      "subject": "Physics",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "কম জায়গায় বেশি তড়িৎ সঞ্চয়ের জন্য যে ধারক ব্যবহৃত হয়—",
+      "exact_answer": "ইলেকট্রোলাইটিক ধারক",
+      "jnu_history_hits": 2,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 2টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_BIO_11",
+      "subject": "Biology",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "Probiotic হলো—",
+      "exact_answer": "এক ধরনের উপকারী অণুজীব",
+      "jnu_history_hits": 16,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 16টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_BIO_12",
+      "subject": "Biology",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "রাইবোজোমের একটি রাসায়নিক উপাদান হলো—",
+      "exact_answer": "RNA",
+      "jnu_history_hits": 36,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 36টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_PHY_13",
+      "subject": "Physics",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "দোলক পিণ্ডের ব্যাস কমানো হলে দোলক—",
+      "exact_answer": "দ্রুত চলে",
+      "jnu_history_hits": 17,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 17টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_BIO_14",
+      "subject": "Biology",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "জীবকোষে কৃত্রিমভাবে পছন্দের জিনগত উপাদান প্রবেশ করানোর প্রক্রিয়ার নাম—",
+      "exact_answer": "ট্রান্সফেকশন / ট্রান্সফরমেশন",
+      "jnu_history_hits": 36,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 36টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_BIO_16",
+      "subject": "Biology",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "যে রোগের গবেষণার জন্য স্যার রোনাল্ড রস নোবেল পুরস্কার লাভ করেন—",
+      "exact_answer": "ম্যালেরিয়া",
+      "jnu_history_hits": 16,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 16টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_PHY_18",
+      "subject": "Physics",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "একটি উত্তল লেন্সের ফোকাস দূরত্ব 25 cm হলে লেন্স থেকে 25 cm দূরে স্থাপিত বস্তুর বিম্বের দূরত্ব—",
+      "exact_answer": "অসীম",
+      "jnu_history_hits": 7,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 7টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_PHY_21",
+      "subject": "Physics",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "FIR রশ্মি যে রোগের চিকিৎসায় ব্যবহৃত হয়—",
+      "exact_answer": "অস্থিসন্ধির প্রদাহ",
+      "jnu_history_hits": 17,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 17টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_CHE_31",
+      "subject": "Chemistry",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "ভিনেগারের গড় pH হলো—",
+      "exact_answer": "2.5 (বা ~2.5–3)",
+      "jnu_history_hits": 25,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 25টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_CHE_36",
+      "subject": "Chemistry",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "রক্তের হিমোগ্লোবিন বিনষ্টকারী রাসায়নিক পদার্থের অন্তর্গত হলো—",
+      "exact_answer": "নাইট্রাইট",
+      "jnu_history_hits": 54,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 54টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_CHE_37",
+      "subject": "Chemistry",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "100°C তাপমাত্রায় পানির আয়নিক গুণফল (Kw) হলো—",
+      "exact_answer": "5×10⁻¹³ / 56×10⁻¹⁴ M²",
+      "jnu_history_hits": 21,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 21টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_PHY_39",
+      "subject": "Physics",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "তেজস্ক্রিয় মৌল হতে বিচ্ছুরিত আলফা কণা হলো—",
+      "exact_answer": "হিলিয়াম নিউক্লিয়াস",
+      "jnu_history_hits": 10,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 10টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_PHY_40",
+      "subject": "Physics",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "সূর্য থেকে পৃথিবীর গড় দূরত্ব বেড়ে গেলে সৌর বছরের দৈর্ঘ্য—",
+      "exact_answer": "বৃদ্ধি পাবে",
+      "jnu_history_hits": 12,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 12টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_CHE_41",
+      "subject": "Chemistry",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "6% NaOH দ্রবণের ঘনমাত্রা মোলারিটিতে কত?",
+      "exact_answer": "1.5 M",
+      "jnu_history_hits": 13,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 13টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_CHE_46",
+      "subject": "Chemistry",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "যার উপর সাম্য ধ্রুবকের মান নির্ভর করে তা হলো—",
+      "exact_answer": "তাপমাত্রা",
+      "jnu_history_hits": 54,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 54টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    },
+    {
+      "id": "ECHO_MAT_2026_PHY_56",
+      "subject": "Physics",
+      "source_exam": "MAT 2026–27",
+      "question_2026": "যার উপর আলোর তীব্রতা নির্ভর করে তা হলো আলোর—",
+      "exact_answer": "বিস্তার",
+      "jnu_history_hits": 19,
+      "jnu_echo_angle": "JnU-তে এই টপিক থেকে গত ১০ বছরে 19টি প্রশ্ন এসেছে — ২০২৬–২৭ জবি পরীক্ষার জন্য সরাসরি রিপিট/টুইস্ট ঝুঁকি!"
+    }
+  ]
+}

@@ -1,0 +1,1121 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  Landmark,
+  CheckCircle2,
+  XCircle,
+  Clock,
+  RotateCcw,
+  BookOpen,
+  Layers,
+  ChevronDown,
+  ChevronUp,
+  ChevronLeft,
+  ChevronRight,
+  AlertTriangle,
+  Sparkles,
+  Award,
+  Radio,
+  ShieldCheck,
+  FlipHorizontal2,
+  ListChecks,
+} from 'lucide-react';
+import rawData from '../data/jnu_final_master_2026.json';
+
+type JnuSubject = 'Physics' | 'Chemistry' | 'Higher Math' | 'Biology';
+type PackTab = 'pack_b' | 'pack_a' | 'pack_c';
+type ExamTrack = 'math' | 'bio';
+
+interface PackAItem {
+  id: string;
+  subject: JnuSubject;
+  chapter: string;
+  year_tag: string;
+  full_syllabus_only: boolean;
+  question: string;
+  options: string[];
+  correct_index: number;
+  micro_concept: string;
+  repeat_strength: string;
+}
+
+interface PackBItem {
+  id: string;
+  subject: JnuSubject;
+  chapter: string;
+  full_syllabus_only: boolean;
+  difficulty: string;
+  question: string;
+  options: string[];
+  correct_index: number;
+  analysis_4opt: string;
+  textbook_ref: string;
+  trap: string;
+}
+
+interface MatrixCard {
+  id: string;
+  keyword: string;
+  fact: string;
+  trap: string;
+}
+
+interface MatrixChapter {
+  chapter: string;
+  full_syllabus_only: boolean;
+  cards: MatrixCard[];
+}
+
+interface EchoItem {
+  id: string;
+  subject: JnuSubject;
+  source_exam: string;
+  question_2026: string;
+  exact_answer: string;
+  jnu_history_hits: number;
+  jnu_echo_angle: string;
+}
+
+interface JnuMasterData {
+  meta: {
+    title: string;
+    subtitle: string;
+    marks_distribution: {
+      total_marks: number;
+      total_questions_answered: number;
+      marks_per_q: number;
+      negative_per_wrong: number;
+      duration_minutes: number;
+      written_abolished: boolean;
+    };
+    backtest_summary: {
+      total_real_jnu_extracted: number;
+      years_covered: string;
+      rounds: { round: number; holdout: string; n: number; exact_pct: number; topic_pct: number; combined_pct: number }[];
+      pack_c_coverage: Record<string, { covered: number; total: number; pct: number; pass: boolean }>;
+      anti_leak_audit: {
+        pack_a: Record<string, { count: number; len_ratio: number; paren_leaks: number; pass: boolean }>;
+        pack_b: Record<string, { count: number; len_ratio: number; paren_leaks: number; pass: boolean }>;
+        passed: boolean;
+      };
+    };
+  };
+  pack_a_vault: PackAItem[];
+  pack_b_model: PackBItem[];
+  pack_c_matrix: Record<JnuSubject, MatrixChapter[]>;
+  echo_watchlist_2026: EchoItem[];
+}
+
+const DATA = rawData as unknown as JnuMasterData;
+const SUBJECTS: JnuSubject[] = ['Physics', 'Chemistry', 'Higher Math', 'Biology'];
+const SUBJ_BN: Record<JnuSubject, string> = {
+  Physics: 'পদার্থবিজ্ঞান',
+  Chemistry: 'রসায়ন',
+  'Higher Math': 'উচ্চতর গণিত',
+  Biology: 'জীববিজ্ঞান',
+};
+const OPT_LABELS = ['A', 'B', 'C', 'D'];
+
+const STORAGE_PACK_B = 'jnu_final_2026_pack_b_ans_v1';
+const STORAGE_PACK_A = 'jnu_final_2026_pack_a_ans_v1';
+const STORAGE_PACK_C_KNOWN = 'jnu_final_2026_pack_c_known_v1';
+
+function loadMap(key: string): Record<string, number> {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function loadBoolMap(key: string): Record<string, boolean> {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+export const JnUFinalView: React.FC = () => {
+  const [activePack, setActivePack] = useState<PackTab>('pack_b');
+  const [showAudit, setShowAudit] = useState(false);
+
+  // Pack B state (Practice + 60-Min Exam Mode)
+  const [bSubject, setBSubject] = useState<JnuSubject>('Physics');
+  const [bPracticeAns, setBPracticeAns] = useState<Record<string, number>>(() => loadMap(STORAGE_PACK_B));
+  const [isExamMode, setIsExamMode] = useState(false);
+  const [examTrack, setExamTrack] = useState<ExamTrack>('math');
+  const [examStarted, setExamStarted] = useState(false);
+  const [examSubmitted, setExamSubmitted] = useState(false);
+  const [examAns, setExamAns] = useState<Record<string, number>>({});
+  const [secondsLeft, setSecondsLeft] = useState(60 * 60);
+
+  // Pack A state
+  const [aSubject, setASubject] = useState<JnuSubject>('Physics');
+  const [aAns, setAAns] = useState<Record<string, number>>(() => loadMap(STORAGE_PACK_A));
+
+  // Pack C state (1-Chapter-at-a-Time: Flip Flashcard vs Cheat-Sheet + Collapsed Echo Watchlist)
+  const [cSubject, setCSubject] = useState<JnuSubject>('Physics');
+  const [cChapterIdx, setCChapterIdx] = useState(0);
+  const [cMode, setCMode] = useState<'flashcard' | 'cheatsheet'>('flashcard');
+  const [cardIdx, setCardIdx] = useState(0);
+  const [cardFlipped, setCardFlipped] = useState(false);
+  const [knownCards, setKnownCards] = useState<Record<string, boolean>>(() => loadBoolMap(STORAGE_PACK_C_KNOWN));
+
+  // Echo Watchlist (collapsed by default!)
+  const [echoOpen, setEchoOpen] = useState(false);
+  const [echoSubj, setEchoSubj] = useState<JnuSubject | 'All'>('All');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_PACK_B, JSON.stringify(bPracticeAns));
+    } catch {
+      // ignore
+    }
+  }, [bPracticeAns]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_PACK_A, JSON.stringify(aAns));
+    } catch {
+      // ignore
+    }
+  }, [aAns]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_PACK_C_KNOWN, JSON.stringify(knownCards));
+    } catch {
+      // ignore
+    }
+  }, [knownCards]);
+
+  // 60-min Exam Mode countdown
+  useEffect(() => {
+    if (!isExamMode || !examStarted || examSubmitted) return;
+    const t = setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setExamSubmitted(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(t);
+  }, [isExamMode, examStarted, examSubmitted]);
+
+  const packBFiltered = useMemo(
+    () => DATA.pack_b_model.filter((q) => q.subject === bSubject),
+    [bSubject]
+  );
+
+  const examQuestions = useMemo(() => {
+    const allowed: JnuSubject[] =
+      examTrack === 'math'
+        ? ['Physics', 'Chemistry', 'Higher Math']
+        : ['Physics', 'Chemistry', 'Biology'];
+    return DATA.pack_b_model.filter((q) => allowed.includes(q.subject));
+  }, [examTrack]);
+
+  const examScore = useMemo(() => {
+    let correct = 0;
+    let wrong = 0;
+    for (const q of examQuestions) {
+      const sel = examAns[q.id];
+      if (sel === undefined) continue;
+      if (sel === q.correct_index) correct++;
+      else wrong++;
+    }
+    const skipped = examQuestions.length - correct - wrong;
+    const marks = correct * 0.75 - wrong * 0.25;
+    return { correct, wrong, skipped, marks: Number(marks.toFixed(2)) };
+  }, [examQuestions, examAns]);
+
+  const packAFiltered = useMemo(
+    () => DATA.pack_a_vault.filter((q) => q.subject === aSubject),
+    [aSubject]
+  );
+
+  const cChapters = DATA.pack_c_matrix[cSubject] || [];
+  const safeChapterIdx = Math.min(cChapterIdx, Math.max(0, cChapters.length - 1));
+  const activeChapter = cChapters[safeChapterIdx];
+  const activeCards = activeChapter?.cards || [];
+  const safeCardIdx = Math.min(cardIdx, Math.max(0, activeCards.length - 1));
+  const currentCard = activeCards[safeCardIdx];
+
+  const filteredEchoes = useMemo(
+    () =>
+      echoSubj === 'All'
+        ? DATA.echo_watchlist_2026
+        : DATA.echo_watchlist_2026.filter((e) => e.subject === echoSubj),
+    [echoSubj]
+  );
+
+  const fmtTime = (s: number) => {
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  };
+
+  const handleSelectCSubject = (s: JnuSubject) => {
+    setCSubject(s);
+    setCChapterIdx(0);
+    setCardIdx(0);
+    setCardFlipped(false);
+  };
+
+  const handleSelectCChapter = (idx: number) => {
+    setCChapterIdx(idx);
+    setCardIdx(0);
+    setCardFlipped(false);
+  };
+
+  const handleCardStatus = (known: boolean) => {
+    if (!currentCard) return;
+    setKnownCards((prev) => ({ ...prev, [currentCard.id]: known }));
+    setCardFlipped(false);
+    if (safeCardIdx < activeCards.length - 1) {
+      setCardIdx(safeCardIdx + 1);
+    }
+  };
+
+  const startExam = () => {
+    setExamAns({});
+    setSecondsLeft(60 * 60);
+    setExamSubmitted(false);
+    setExamStarted(true);
+  };
+
+  const bPracticeSolved = Object.keys(bPracticeAns).length;
+  const bPracticeCorrect = DATA.pack_b_model.filter(
+    (q) => bPracticeAns[q.id] !== undefined && bPracticeAns[q.id] === q.correct_index
+  ).length;
+
+  return (
+    <div className="max-w-5xl mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-5 pb-24">
+      {/* HERO HEADER */}
+      <div className="rounded-3xl bg-gradient-to-br from-indigo-900 via-violet-800 to-indigo-700 text-white p-5 sm:p-6 shadow-xl border border-indigo-400/30">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div className="space-y-2">
+            <div className="inline-flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-black tracking-wide">
+                <Landmark className="w-3.5 h-3.5" />
+                JnU UNIT A (ক) · 2026–27 VIP PACK
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[11px] font-bold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                0% Option-Leak Audited
+              </span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight">
+              🏛️ জগন্নাথ বিশ্ববিদ্যালয় ‘ক’ ইউনিট — ২০২৬–২৭ ফাইনাল মাস্টার প্যাক
+            </h1>
+            <p className="text-xs sm:text-sm text-indigo-100/90 max-w-2xl">
+              ১০ বছরের ১,১২০টি আসল জবি প্রশ্ন বিশ্লেষণ · ৩-রাউন্ড ব্লাইন্ড ব্যাকটেস্ট ভেরিফায়েড · ২০২৫–২৬ মানবণ্টনে লকড (লিখিত বাতিল, ১০০% MCQ)
+            </p>
+          </div>
+          <button
+            onClick={() => setShowAudit((v) => !v)}
+            className="self-start inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition cursor-pointer shrink-0"
+          >
+            <Award className="w-4 h-4 text-amber-300" />
+            <span>ব্যাকটেস্ট ও অডিট রিপোর্ট</span>
+            {showAudit ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
+        </div>
+
+        {/* CONFIRMED 2025-26 MARKS DISTRIBUTION PILLS */}
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="rounded-2xl bg-black/20 border border-white/15 px-3.5 py-2.5">
+            <div className="text-[11px] text-indigo-200 font-semibold">পরীক্ষা পদ্ধতি</div>
+            <div className="text-sm sm:text-base font-black text-amber-300">১০০% MCQ (লিখিত বাদ)</div>
+          </div>
+          <div className="rounded-2xl bg-black/20 border border-white/15 px-3.5 py-2.5">
+            <div className="text-[11px] text-indigo-200 font-semibold">মোট প্রশ্ন ও নম্বর</div>
+            <div className="text-sm sm:text-base font-black">৯৬ × ০.৭৫ = ৭২ নম্বর</div>
+          </div>
+          <div className="rounded-2xl bg-black/20 border border-white/15 px-3.5 py-2.5">
+            <div className="text-[11px] text-indigo-200 font-semibold">সময় ও নেগেটিভ</div>
+            <div className="text-sm sm:text-base font-black">১ ঘণ্টা · −০.২৫ কাটা</div>
+          </div>
+          <div className="rounded-2xl bg-black/20 border border-white/15 px-3.5 py-2.5">
+            <div className="text-[11px] text-indigo-200 font-semibold">বিষয় বিন্যাস</div>
+            <div className="text-sm sm:text-base font-black">Phy 32 + Chem 32 + Math/Bio 32</div>
+          </div>
+        </div>
+
+        {/* COLLAPSIBLE BACKTEST & AUDIT DETAILS */}
+        {showAudit && (
+          <div className="mt-4 rounded-2xl bg-slate-950/50 border border-white/15 p-4 space-y-3 text-xs">
+            <div className="font-bold text-amber-300">
+              📊 ৩-রাউন্ড ব্লাইন্ড ওয়াক-ফরোয়ার্ড ব্যাকটেস্ট (Science-4 Core, Uninflated):
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {DATA.meta.backtest_summary.rounds.map((r) => (
+                <div key={r.round} className="rounded-xl bg-white/10 p-3 border border-white/10">
+                  <div className="font-black text-white">Round {r.round} · {r.holdout}</div>
+                  <div className="text-indigo-200 mt-1">
+                    N={r.n} · Exact {r.exact_pct}% + Topic {r.topic_pct}% ={' '}
+                    <span className="font-black text-emerald-300">{r.combined_pct}%</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2 pt-1 text-[11px] text-indigo-100">
+              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 font-bold">
+                Pack C 3-Yr Holdout Coverage: {DATA.meta.backtest_summary.pack_c_coverage.overall.pct}% (2017–18: {DATA.meta.backtest_summary.pack_c_coverage['2017-18'].pct}%, 2024–25: {DATA.meta.backtest_summary.pack_c_coverage['2024-25'].pct}%, 2025–26: {DATA.meta.backtest_summary.pack_c_coverage['2025-26'].pct}%)
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/30 font-bold">
+                Anti-Leak Gate: 0 Parenthetical Leaks · All Ratios 0.88–1.04 (≤ 1.15 PASS)
+              </span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 3 MAIN PACK TABS */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button
+          onClick={() => setActivePack('pack_b')}
+          className={`flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-black text-sm transition-all border cursor-pointer ${
+            activePack === 'pack_b'
+              ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-600/25'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+          }`}
+        >
+          <Sparkles className="w-4 h-4" />
+          <span>🎯 Pack B: ১২৮ ট্রিকি মডেল MCQ</span>
+        </button>
+        <button
+          onClick={() => setActivePack('pack_a')}
+          className={`flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-black text-sm transition-all border cursor-pointer ${
+            activePack === 'pack_a'
+              ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-600/25'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+          }`}
+        >
+          <BookOpen className="w-4 h-4" />
+          <span>🏛️ Pack A: ৮০ আসল জবি রিপিট ভল্ট</span>
+        </button>
+        <button
+          onClick={() => setActivePack('pack_c')}
+          className={`flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-black text-sm transition-all border cursor-pointer ${
+            activePack === 'pack_c'
+              ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-600/25'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+          }`}
+        >
+          <Layers className="w-4 h-4" />
+          <span>🧠 Pack C: টপ-৮৫% ফ্ল্যাশকার্ড ও ইকো</span>
+        </button>
+      </div>
+
+      {/* ============================================================
+          PACK B: 128 ANTI-LEAK MODEL MCQs (PRACTICE + 60-MIN EXAM MODE)
+      ============================================================ */}
+      {activePack === 'pack_b' && (
+        <div className="space-y-4">
+          {/* Mode Switcher Bar */}
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setIsExamMode(false)}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer ${
+                  !isExamMode
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                📖 প্র্যাকটিস মোড (১২৮ MCQ)
+              </button>
+              <button
+                onClick={() => setIsExamMode(true)}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-1.5 ${
+                  isExamMode
+                    ? 'bg-rose-600 text-white shadow-sm'
+                    : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+                }`}
+              >
+                <Clock className="w-4 h-4" />
+                <span>⏱️ ৬০ মি. পূর্ণাঙ্গ এক্সাম (৯৬ MCQ)</span>
+              </button>
+            </div>
+            {!isExamMode && (
+              <div className="flex items-center gap-3 text-xs font-bold">
+                <span className="text-slate-600 dark:text-slate-300">
+                  সমাধান: <b className="text-indigo-600 dark:text-indigo-400">{bPracticeSolved}/128</b> · সঠিক:{' '}
+                  <b className="text-emerald-600 dark:text-emerald-400">{bPracticeCorrect}</b>
+                </span>
+                {bPracticeSolved > 0 && (
+                  <button
+                    onClick={() => setBPracticeAns({})}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-600 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" /> রিসেট
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          {!isExamMode ? (
+            <>
+              {/* Subject Tabs (Phy 32 / Chem 32 / Math 32 / Bio 32) */}
+              <div className="flex flex-wrap gap-2">
+                {SUBJECTS.map((s) => {
+                  const cnt = DATA.pack_b_model.filter((q) => q.subject === s).length;
+                  const done = DATA.pack_b_model.filter((q) => q.subject === s && bPracticeAns[q.id] !== undefined).length;
+                  return (
+                    <button
+                      key={s}
+                      onClick={() => setBSubject(s)}
+                      className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition border cursor-pointer ${
+                        bSubject === s
+                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                      }`}
+                    >
+                      {SUBJ_BN[s]} ({done}/{cnt})
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Practice Question Cards */}
+              <div className="space-y-4">
+                {packBFiltered.map((q, idx) => {
+                  const chosen = bPracticeAns[q.id];
+                  const answered = chosen !== undefined;
+                  return (
+                    <div
+                      key={q.id}
+                      className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-xs space-y-3.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-black">
+                            Q{idx + 1}
+                          </span>
+                          <span className="text-slate-500 dark:text-slate-400 font-semibold">{q.chapter}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          {q.full_syllabus_only && (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-black text-[11px]">
+                              Full-Syl 26–27
+                            </span>
+                          )}
+                          <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[11px]">
+                            {q.difficulty}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+                        {q.question}
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {q.options.map((opt, oi) => {
+                          let cls =
+                            'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-indigo-400';
+                          if (answered) {
+                            if (oi === q.correct_index) {
+                              cls =
+                                'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-500/40';
+                            } else if (oi === chosen) {
+                              cls =
+                                'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200';
+                            } else {
+                              cls = 'bg-slate-50/50 dark:bg-slate-900 border-slate-200/60 dark:border-slate-800 text-slate-400';
+                            }
+                          }
+                          return (
+                            <button
+                              key={oi}
+                              disabled={answered}
+                              onClick={() => setBPracticeAns((prev) => ({ ...prev, [q.id]: oi }))}
+                              className={`text-left px-3.5 py-3 rounded-xl border text-sm sm:text-base font-semibold transition flex items-center gap-2.5 ${
+                                answered ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'
+                              } ${cls}`}
+                            >
+                              <span className="w-6 h-6 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-current/20 flex items-center justify-center text-xs font-black shrink-0">
+                                {OPT_LABELS[oi]}
+                              </span>
+                              <span className="flex-1">{opt}</span>
+                              {answered && oi === q.correct_index && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
+                              {answered && oi === chosen && oi !== q.correct_index && <XCircle className="w-4 h-4 text-rose-600 shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* Hidden 4-Option Solution Block (Only revealed AFTER answering!) */}
+                      {answered && (
+                        <div className="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/60 p-3.5 space-y-2 text-sm">
+                          <div className="font-bold text-indigo-900 dark:text-indigo-200">
+                            💡 ৪-অপশন বিশ্লেষণ: <span className="font-medium text-slate-800 dark:text-slate-200">{q.analysis_4opt}</span>
+                          </div>
+                          <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                            📚 রেফারেন্স: {q.textbook_ref}
+                          </div>
+                          <div className="rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 px-3 py-2 text-xs sm:text-sm font-bold text-rose-800 dark:text-rose-200 flex items-start gap-2">
+                            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+                            <span>পরীক্ষার ফাঁদ: {q.trap}</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            /* 60-MIN EXAM MODE (96 MCQs, 0.75 marks each = 72 marks, -0.25 negative) */
+            <div className="space-y-4">
+              {!examStarted ? (
+                <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-center space-y-5">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-black">
+                    <Clock className="w-4 h-4" /> JnU ২০২৫–২৬ আসল মানবণ্টন সিমুলেটর
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                    তোমার ঐচ্ছিক ট্র্যাক নির্বাচন করো (৯৬ MCQ · ৬০ মিনিট · ৭২ নম্বর)
+                  </h2>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+                    প্রতিটি সঠিক উত্তরে <b>+০.৭৫ নম্বর</b> এবং প্রতিটি ভুল উত্তরে <b>−০.২৫ নম্বর</b> কাটা যাবে। সাবমিট করার পর সম্পূর্ণ ৪-অপশন বিশ্লেষণ দেখতে পাবে।
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+                    <button
+                      onClick={() => setExamTrack('math')}
+                      className={`p-4 rounded-2xl border-2 text-left transition cursor-pointer ${
+                        examTrack === 'math'
+                          ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/40'
+                          : 'border-slate-200 dark:border-slate-800'
+                      }`}
+                    >
+                      <div className="font-black text-base text-slate-900 dark:text-white">📐 ম্যাথ ট্র্যাক (৯৬ MCQ)</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                        Physics (32) + Chemistry (32) + Higher Math (32)
+                      </div>
+                    </button>
+                    <button
+                      onClick={() => setExamTrack('bio')}
+                      className={`p-4 rounded-2xl border-2 text-left transition cursor-pointer ${
+                        examTrack === 'bio'
+                          ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/40'
+                          : 'border-slate-200 dark:border-slate-800'
+                      }`}
+                    >
+                      <div className="font-black text-base text-slate-900 dark:text-white">🧬 বায়োলজি ট্র্যাক (৯৬ MCQ)</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                        Physics (32) + Chemistry (32) + Biology (32)
+                      </div>
+                    </button>
+                  </div>
+                  <button
+                    onClick={startExam}
+                    className="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-indigo-600 text-white font-black text-base shadow-lg hover:opacity-95 transition cursor-pointer"
+                  >
+                    🚀 ৬০ মিনিটের পরীক্ষা শুরু করো
+                  </button>
+                </div>
+              ) : (
+                <>
+                  {/* Sticky Exam Timer & Submit Bar */}
+                  <div className="sticky top-16 z-20 rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-lg flex flex-wrap items-center justify-between gap-3 border border-slate-700">
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-600 font-black text-sm">
+                        <Clock className="w-4 h-4" /> {fmtTime(secondsLeft)}
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold text-slate-200">
+                        দাগানো: <b className="text-amber-300">{Object.keys(examAns).length}/96</b>
+                      </span>
+                    </div>
+                    {!examSubmitted ? (
+                      <button
+                        onClick={() => setExamSubmitted(true)}
+                        className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm cursor-pointer"
+                      >
+                        ✅ সাবমিট করো ও ফলাফল দেখো
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          setExamStarted(false);
+                          setExamSubmitted(false);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs sm:text-sm cursor-pointer"
+                      >
+                        🔄 নতুন করে দাও
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Exam Scorecard */}
+                  {examSubmitted && (
+                    <div className="rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-5 sm:p-6 shadow-lg grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                      <div className="rounded-2xl bg-black/20 p-3">
+                        <div className="text-xs text-emerald-100">মোট প্রাপ্ত নম্বর</div>
+                        <div className="text-2xl font-black text-amber-300">{examScore.marks} / 72</div>
+                      </div>
+                      <div className="rounded-2xl bg-black/20 p-3">
+                        <div className="text-xs text-emerald-100">সঠিক (+0.75)</div>
+                        <div className="text-2xl font-black">{examScore.correct}</div>
+                      </div>
+                      <div className="rounded-2xl bg-black/20 p-3">
+                        <div className="text-xs text-emerald-100">ভুল (−0.25)</div>
+                        <div className="text-2xl font-black text-rose-200">{examScore.wrong}</div>
+                      </div>
+                      <div className="rounded-2xl bg-black/20 p-3">
+                        <div className="text-xs text-emerald-100">বাদ দেয়া</div>
+                        <div className="text-2xl font-black">{examScore.skipped}</div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* All 96 Exam Questions */}
+                  <div className="space-y-3.5">
+                    {examQuestions.map((q, idx) => {
+                      const sel = examAns[q.id];
+                      return (
+                        <div
+                          key={q.id}
+                          className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3"
+                        >
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-black text-indigo-700 dark:text-indigo-300">
+                              #{idx + 1} · {SUBJ_BN[q.subject]}
+                            </span>
+                            <span className="text-slate-500">{q.chapter}</span>
+                          </div>
+                          <div className="text-base font-bold text-slate-900 dark:text-white">{q.question}</div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            {q.options.map((opt, oi) => {
+                              let cls =
+                                sel === oi
+                                  ? 'bg-indigo-600 text-white border-indigo-600'
+                                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
+                              if (examSubmitted) {
+                                if (oi === q.correct_index) {
+                                  cls = 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+                                } else if (sel === oi) {
+                                  cls = 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-200';
+                                } else {
+                                  cls = 'bg-slate-50/40 dark:bg-slate-900 border-slate-200/50 dark:border-slate-800 text-slate-400';
+                                }
+                              }
+                              return (
+                                <button
+                                  key={oi}
+                                  disabled={examSubmitted}
+                                  onClick={() => setExamAns((prev) => ({ ...prev, [q.id]: oi }))}
+                                  className={`text-left px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition flex items-center gap-2 ${
+                                    examSubmitted ? 'cursor-default' : 'cursor-pointer'
+                                  } ${cls}`}
+                                >
+                                  <span className="font-black text-xs">{OPT_LABELS[oi]}.</span>
+                                  <span>{opt}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {examSubmitted && (
+                            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 text-xs sm:text-sm space-y-1">
+                              <div className="font-semibold text-slate-800 dark:text-slate-200">💡 {q.analysis_4opt}</div>
+                              <div className="text-rose-700 dark:text-rose-300 font-bold">⚠️ ফাঁদ: {q.trap}</div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ============================================================
+          PACK A: VERBATIM REAL JnU REPEAT VAULT (80 PAST MCQs)
+      ============================================================ */}
+      {activePack === 'pack_a' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-2">
+              {SUBJECTS.map((s) => {
+                const cnt = DATA.pack_a_vault.filter((q) => q.subject === s).length;
+                const done = DATA.pack_a_vault.filter((q) => q.subject === s && aAns[q.id] !== undefined).length;
+                return (
+                  <button
+                    key={s}
+                    onClick={() => setASubject(s)}
+                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition border cursor-pointer ${
+                      aSubject === s
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                    }`}
+                  >
+                    {SUBJ_BN[s]} ({done}/{cnt})
+                  </button>
+                );
+              })}
+            </div>
+            {Object.keys(aAns).length > 0 && (
+              <button
+                onClick={() => setAAns({})}
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> রিসেট
+              </button>
+            )}
+          </div>
+
+          <div className="space-y-4">
+            {packAFiltered.map((q, idx) => {
+              const chosen = aAns[q.id];
+              const answered = chosen !== undefined;
+              return (
+                <div
+                  key={q.id}
+                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-xs space-y-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-2.5 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-black">
+                        #{idx + 1} · {q.year_tag}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">
+                        🔁 {q.repeat_strength}
+                      </span>
+                    </div>
+                    <span className="text-slate-500 dark:text-slate-400 font-medium">{q.chapter}</span>
+                  </div>
+
+                  <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+                    {q.question}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {q.options.map((opt, oi) => {
+                      let cls =
+                        'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-indigo-400';
+                      if (answered) {
+                        if (oi === q.correct_index) {
+                          cls =
+                            'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-500/40';
+                        } else if (oi === chosen) {
+                          cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200';
+                        } else {
+                          cls = 'bg-slate-50/50 dark:bg-slate-900 border-slate-200/60 dark:border-slate-800 text-slate-400';
+                        }
+                      }
+                      return (
+                        <button
+                          key={oi}
+                          disabled={answered}
+                          onClick={() => setAAns((prev) => ({ ...prev, [q.id]: oi }))}
+                          className={`text-left px-3.5 py-3 rounded-xl border text-sm sm:text-base font-semibold transition flex items-center gap-2.5 ${
+                            answered ? 'cursor-default' : 'cursor-pointer'
+                          } ${cls}`}
+                        >
+                          <span className="w-6 h-6 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-current/20 flex items-center justify-center text-xs font-black shrink-0">
+                            {OPT_LABELS[oi]}
+                          </span>
+                          <span className="flex-1">{opt}</span>
+                          {answered && oi === q.correct_index && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
+                          {answered && oi === chosen && oi !== q.correct_index && <XCircle className="w-4 h-4 text-rose-600 shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================
+          PACK C: 1-CHAPTER-AT-A-TIME FLIP FLASHCARDS + BIG-FONT CHEAT-SHEET + COLLAPSED ECHO WATCHLIST
+      ============================================================ */}
+      {activePack === 'pack_c' && (
+        <div className="space-y-5">
+          {/* Subject Selector */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              {SUBJECTS.map((s) => (
+                <button
+                  key={s}
+                  onClick={() => handleSelectCSubject(s)}
+                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition border cursor-pointer ${
+                    cSubject === s
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                  }`}
+                >
+                  {SUBJ_BN[s]}
+                </button>
+              ))}
+            </div>
+
+            {/* Flashcard vs Cheat-Sheet Toggle */}
+            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+              <button
+                onClick={() => setCMode('flashcard')}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-black transition cursor-pointer ${
+                  cMode === 'flashcard'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                <FlipHorizontal2 className="w-4 h-4" />
+                <span>📇 ফ্লিপ ফ্ল্যাশকার্ড</span>
+              </button>
+              <button
+                onClick={() => setCMode('cheatsheet')}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-black transition cursor-pointer ${
+                  cMode === 'cheatsheet'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                <ListChecks className="w-4 h-4" />
+                <span>📋 অধ্যায় চিট-শিট</span>
+              </button>
+            </div>
+          </div>
+
+          {/* 1-Chapter-at-a-Time Chapter Selector Pills */}
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+            <div className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              অধ্যায় নির্বাচন করো (একবারে ১টি অধ্যায় — পরিষ্কার ও ফোকাসড রিভিশন):
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {cChapters.map((ch, idx) => {
+                const knownInCh = ch.cards.filter((c) => knownCards[c.id]).length;
+                return (
+                  <button
+                    key={ch.chapter}
+                    onClick={() => handleSelectCChapter(idx)}
+                    className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border cursor-pointer flex items-center gap-1.5 ${
+                      safeChapterIdx === idx
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                        : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                    }`}
+                  >
+                    <span>{ch.chapter}</span>
+                    <span className="opacity-75 text-[11px]">({knownInCh}/{ch.cards.length})</span>
+                    {ch.full_syllabus_only && (
+                      <span className="px-1.5 py-0.5 rounded bg-amber-400/25 text-[10px] font-black">FS</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* (a) ONE-BY-ONE FLIP FLASHCARD MODE */}
+          {cMode === 'flashcard' && currentCard && (
+            <div className="max-w-2xl mx-auto space-y-4">
+              <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400">
+                <span>
+                  কার্ড <b className="text-indigo-600 dark:text-indigo-400">{safeCardIdx + 1}</b> / {activeCards.length}
+                </span>
+                <span>
+                  {knownCards[currentCard.id] === true
+                    ? '✅ পারি হিসেবে মার্ক করা'
+                    : knownCards[currentCard.id] === false
+                    ? '🔁 পরে দেখব'
+                    : 'ট্যাপ করে উত্তর দেখো'}
+                </span>
+              </div>
+
+              <div
+                onClick={() => setCardFlipped((f) => !f)}
+                className="min-h-[280px] sm:min-h-[320px] rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-800 p-6 sm:p-8 shadow-md flex flex-col justify-between cursor-pointer select-none transition hover:border-indigo-400 active:scale-[0.995]"
+              >
+                <div className="flex items-center justify-between text-xs font-black text-indigo-600 dark:text-indigo-400">
+                  <span>{activeChapter.chapter}</span>
+                  <span className="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950">
+                    {cardFlipped ? 'উত্তর (ফ্লিপ করা)' : 'ট্যাপ করে উত্তর দেখো 👆'}
+                  </span>
+                </div>
+
+                {!cardFlipped ? (
+                  <div className="my-auto py-8 text-center space-y-3">
+                    <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">
+                      {currentCard.keyword}
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                      মনে মনে সূত্র/তথ্যটি বলো, তারপর কার্ডে ট্যাপ করো
+                    </p>
+                  </div>
+                ) : (
+                  <div className="my-auto py-4 space-y-4">
+                    <div className="text-sm font-black text-indigo-600 dark:text-indigo-400">
+                      {currentCard.keyword}
+                    </div>
+                    <div className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed">
+                      {currentCard.fact}
+                    </div>
+                    <div className="rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 px-4 py-3 text-sm font-bold text-rose-800 dark:text-rose-200">
+                      ⚠️ ফাঁদ: {currentCard.trap}
+                    </div>
+                  </div>
+                )}
+
+                <div className="text-center text-[11px] text-slate-400 font-semibold">
+                  {cardFlipped ? 'আবার ট্যাপ করলে প্রশ্নে ফিরে যাবে' : 'Tap anywhere on card to reveal'}
+                </div>
+              </div>
+
+              {/* Action Controls */}
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <button
+                  disabled={safeCardIdx === 0}
+                  onClick={() => {
+                    setCardIdx((i) => Math.max(0, i - 1));
+                    setCardFlipped(false);
+                  }}
+                  className="inline-flex items-center gap-1 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold disabled:opacity-40 cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" /> আগেরটি
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => handleCardStatus(false)}
+                    className="px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-800 text-sm font-black cursor-pointer hover:opacity-90"
+                  >
+                    🔁 পরে দেখব
+                  </button>
+                  <button
+                    onClick={() => handleCardStatus(true)}
+                    className="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-black cursor-pointer hover:bg-emerald-500 shadow-sm"
+                  >
+                    ✅ পারি
+                  </button>
+                </div>
+
+                <button
+                  disabled={safeCardIdx >= activeCards.length - 1}
+                  onClick={() => {
+                    setCardIdx((i) => Math.min(activeCards.length - 1, i + 1));
+                    setCardFlipped(false);
+                  }}
+                  className="inline-flex items-center gap-1 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold disabled:opacity-40 cursor-pointer"
+                >
+                  পরেরটি <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* (b) CLEAN BIG-FONT CHAPTER CHEAT-SHEET (1 CHAPTER AT A TIME) */}
+          {cMode === 'cheatsheet' && activeChapter && (
+            <div className="space-y-3">
+              {activeCards.map((c, idx) => (
+                <div
+                  key={c.id}
+                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-2.5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="text-lg sm:text-xl font-black text-indigo-700 dark:text-indigo-300">
+                      {idx + 1}. {c.keyword}
+                    </div>
+                    {knownCards[c.id] && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-black shrink-0">
+                        ✅ পারি
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+                    → {c.fact}
+                  </div>
+                  <div className="text-sm font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 rounded-xl px-3.5 py-2 border border-rose-200/70 dark:border-rose-900/50">
+                    ⚠️ ফাঁদ: {c.trap}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* 2026-27 CROSS-EXAM ECHO WATCHLIST (COLLAPSED BY DEFAULT, BIG READABLE FONT WHEN OPENED) */}
+          <div className="rounded-3xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900/60 overflow-hidden shadow-xs">
+            <button
+              onClick={() => setEchoOpen((v) => !v)}
+              className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left bg-gradient-to-r from-indigo-50 to-amber-50 dark:from-indigo-950/50 dark:to-amber-950/30 hover:opacity-95 transition cursor-pointer"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                  <Radio className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+                    📡 ২০২৬–২৭ ক্রস-এক্সাম ইকো ওয়াচলিস্ট (DU ‘Ka’ + MAT 2026–27)
+                  </div>
+                  <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                    {DATA.echo_watchlist_2026.length}টি আসল ২০২৬–২৭ প্রশ্ন যেগুলো জবিতে রিপিট/টুইস্ট হওয়ার উচ্চ ঝুঁকিতে আছে
+                  </div>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-black text-indigo-700 dark:text-indigo-300 shrink-0">
+                {echoOpen ? 'বন্ধ করো' : 'খুলুন'}
+                {echoOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </span>
+            </button>
+
+            {echoOpen && (
+              <div className="p-5 space-y-4 border-t border-slate-200 dark:border-slate-800">
+                <div className="flex flex-wrap gap-2">
+                  {(['All', ...SUBJECTS] as const).map((s) => (
+                    <button
+                      key={s}
+                      onClick={() => setEchoSubj(s)}
+                      className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition border cursor-pointer ${
+                        echoSubj === s
+                          ? 'bg-indigo-600 text-white border-indigo-600'
+                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                      }`}
+                    >
+                      {s === 'All' ? `সব (${DATA.echo_watchlist_2026.length})` : SUBJ_BN[s]}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="space-y-3">
+                  {filteredEchoes.map((e) => (
+                    <div
+                      key={e.id}
+                      className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 sm:p-5 space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-black">
+                        <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                          {e.source_exam}
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                          {SUBJ_BN[e.subject]}
+                        </span>
+                      </div>
+                      <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+                        {e.question_2026}
+                      </div>
+                      <div className="text-base sm:text-lg font-black text-emerald-700 dark:text-emerald-300">
+                        ✅ সঠিক উত্তর: {e.exact_answer}
+                      </div>
+                      <div className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
+                        🎯 {e.jnu_echo_angle}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

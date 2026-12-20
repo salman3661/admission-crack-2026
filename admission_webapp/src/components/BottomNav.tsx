@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Archive,
   Sprout,
+  Landmark,
   LayoutDashboard,
   User,
 } from 'lucide-react';
@@ -25,6 +26,14 @@ interface BottomNavItem {
 }
 
 const NAV_ITEMS: BottomNavItem[] = [
+  {
+    id: 'jnu_final',
+    path: '/jnu-final',
+    mode: 'jnu_final',
+    label: '🏛️ JnU FINAL',
+    vip: true,
+    icon: <Landmark className="w-[19px] h-[19px]" />,
+  },
   {
     id: 'agri_final',
     path: '/agri-final',
