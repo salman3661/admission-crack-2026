@@ -3,9 +3,6 @@ import {
   Archive,
   Sprout,
   LayoutDashboard,
-  Flame,
-  Calendar,
-  FileText,
   User,
 } from 'lucide-react';
 import type { AppMode } from '../types';
@@ -32,7 +29,7 @@ const NAV_ITEMS: BottomNavItem[] = [
     id: 'agri_final',
     path: '/agri-final',
     mode: 'agri_final',
-    label: '🌾 AGRI FINAL',
+    label: '🌾 AGRI',
     vipEmerald: true,
     icon: <Sprout className="w-[19px] h-[19px]" />,
   },
@@ -42,27 +39,6 @@ const NAV_ITEMS: BottomNavItem[] = [
     mode: 'decks',
     label: 'হোম',
     icon: <LayoutDashboard className="w-[19px] h-[19px]" />,
-  },
-  {
-    id: 'do_or_die',
-    path: '/do-or-die',
-    mode: 'do_or_die',
-    label: '🔥 DO OR DIE',
-    icon: <Flame className="w-[19px] h-[19px]" />,
-  },
-  {
-    id: 'weekly',
-    path: '/weekly',
-    mode: 'weekly',
-    label: 'Weekly',
-    icon: <Calendar className="w-[19px] h-[19px]" />,
-  },
-  {
-    id: 'paper_final',
-    path: '/paper-final',
-    mode: 'paper_final',
-    label: 'Paper Final',
-    icon: <FileText className="w-[19px] h-[19px]" />,
   },
   {
     id: 'archive',

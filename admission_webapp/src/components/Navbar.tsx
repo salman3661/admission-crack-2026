@@ -3,14 +3,10 @@ import {
   Archive,
   Sprout,
   GraduationCap,
-  Flame,
   Sun,
   Moon,
   LogOut,
   Settings,
-  Sparkles,
-  Layers,
-  Target,
   Bookmark as BookmarkIcon,
   User,
   RefreshCw,
@@ -21,7 +17,6 @@ import {
   getSolvedQuestionsMap,
   getMockTracker,
   getBookmarks,
-  type SourceType,
 } from '../lib/library';
 import type { AppMode, SubjectType, WeekFilterType, UserProfile, TrackType } from '../types';
 
@@ -123,17 +118,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     currentMode === 'slides' ||
     currentMode === 'flashcards' ||
     currentMode === 'vault';
-
-  // Fix 4: Dynamic Tier badge counts from BANK_INDEX.papers (hide when 0)
-  const countByType = (t: SourceType) =>
-    BANK_INDEX.papers
-      .filter((p) => p.source_types.includes(t))
-      .reduce((n, p) => n + p.count, 0);
-
-  const weeklyCount = countByType('weekly_solve');
-  const pfCount = countByType('paper_final');
-  const sfCount = countByType('subject_final');
-  const mtCount = countByType('model_test');
 
   // Account corner live progress stats
   const solvedCount = Object.keys(getSolvedQuestionsMap()).length;
@@ -243,53 +227,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Archive className="w-3.5 h-3.5" />
             <span>📦 Archive (2026)</span>
-          </button>
-
-          <button
-            onClick={() => (onNavigate ? onNavigate('/do-or-die') : onSelectMode('do_or_die'))}
-            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
-              currentMode === 'do_or_die'
-                ? 'bg-gradient-to-r from-orange-600 to-rose-600 text-white border-orange-500 shadow-md shadow-orange-600/30'
-                : 'bg-gradient-to-r from-orange-500/15 to-rose-500/15 text-orange-700 dark:text-orange-300 border-orange-400/50 dark:border-orange-500/40 hover:from-orange-500/25 hover:to-rose-500/25'
-            }`}
-            title="🔥 DO OR DIE — ১৬ দিনের ফাইনাল স্প্রিন্ট (৪১৫ MCQ/দিন)"
-          >
-            <Flame className="w-3.5 h-3.5 fill-current" />
-            <span>DO OR DIE</span>
-          </button>
-
-          <button
-            onClick={() => (onNavigate ? onNavigate('/matcher') : onSelectMode('decks'))}
-            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer active:scale-95 bg-indigo-500/10 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-300 border-indigo-300/60 dark:border-indigo-800/60 hover:bg-indigo-500/20"
-            title="প্রশ্ন ম্যাচার (F17)"
-          >
-            <Target className="w-3.5 h-3.5" />
-            <span>প্রশ্ন ম্যাচার</span>
-          </button>
-
-          <button
-            onClick={() => onSelectMode('blueprint')}
-            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer active:scale-95 ${
-              currentMode === 'blueprint'
-                ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                : 'bg-emerald-500/10 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-300/60 dark:border-emerald-800/60 hover:bg-emerald-500/20'
-            }`}
-            title="অধ্যায় ও টপিক ড্রিল"
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>অধ্যায় ও টপিক</span>
-          </button>
-
-          <button
-            onClick={() => onSelectMode('predictor')}
-            className={`hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer active:scale-95 ${
-              currentMode === 'predictor'
-                ? 'bg-amber-500 text-white border-amber-600 shadow-sm'
-                : 'bg-amber-500/10 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border-amber-300/60 dark:border-amber-800/60 hover:bg-amber-500/20'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 fill-current" />
-            <span>Master Sets</span>
           </button>
 
           <button
@@ -467,46 +404,18 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-6xl mx-auto px-2.5 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {[
             {
+              id: 'agri_final' as AppMode,
+              label: '🌾 AGRI FINAL',
+              count: 160,
+              vip: true,
+              activeCls: 'bg-gradient-to-r from-emerald-600 to-lime-600 text-white shadow-sm',
+            },
+            {
               id: 'archive' as AppMode,
               label: '📦 Archive (2026)',
               count: 3,
               vip: false,
               activeCls: 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs',
-            },
-            {
-              id: 'do_or_die' as AppMode,
-              label: '🔥 DO OR DIE',
-              count: 415,
-              vip: false,
-              activeCls: 'bg-gradient-to-r from-orange-600 to-rose-600 text-white shadow-xs',
-            },
-            {
-              id: 'weekly' as AppMode,
-              label: 'Tier 1: Weekly Mode',
-              count: weeklyCount,
-              vip: false,
-              activeCls: 'bg-emerald-600 text-white shadow-xs',
-            },
-            {
-              id: 'paper_final' as AppMode,
-              label: 'Tier 2: Paper Final',
-              count: pfCount,
-              vip: false,
-              activeCls: 'bg-indigo-600 text-white shadow-xs',
-            },
-            {
-              id: 'subject_final' as AppMode,
-              label: 'Tier 3: Subject Final',
-              count: sfCount,
-              vip: false,
-              activeCls: 'bg-teal-600 text-white shadow-xs',
-            },
-            {
-              id: 'full_mock' as AppMode,
-              label: 'Tier 4: Final Model Test',
-              count: mtCount,
-              vip: false,
-              activeCls: 'bg-rose-600 text-white shadow-xs',
             },
           ].map((tier) => {
             const isActive = currentMode === tier.id;
