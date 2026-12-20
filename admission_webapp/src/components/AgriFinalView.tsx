@@ -163,12 +163,15 @@ export const AgriFinalView: React.FC = () => {
 
   // --- PACK C STATE (Tricky Matrix + 2026-27 Echo Watchlist) ---
   const [matrixSub, setMatrixSub] = useState<string>('Biology');
+  const [packCMode, setPackCMode] = useState<'mcq' | 'cards'>('mcq');
+  const [packCAnswers, setPackCAnswers] = useState<Record<string, number>>({});
+  const [showAllC, setShowAllC] = useState(false);
   const [selfTestMode, setSelfTestMode] = useState(false);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [unmemorizedOnly, setUnmemorizedOnly] = useState(false);
   const [fullOnlyFilter, setFullOnlyFilter] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [showEchoList, setShowEchoList] = useState(true);
+  const [showEchoList, setShowEchoList] = useState(false);
   const [memorized, setMemorized] = useState<Record<string, boolean>>(() => {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_MEMORIZED) || '{}');
@@ -382,6 +385,122 @@ export const AgriFinalView: React.FC = () => {
     }
     return { cue: null, body: detail };
   };
+
+  // Build deterministic, real sibling-option 4-Option MCQs directly from Pack C facts (0 fake data)
+  const packCMcqs = useMemo(() => {
+    const allSubFacts = activeMatrixSubject.facts;
+    const parsedAll = allSubFacts.map((f) => {
+      const baseTitle = f.title.replace(/\s*\(\d+\/\d+\)\s*$/, '').trim();
+      const { cue, body } = splitCueAndBody(f.detail);
+      return { f, baseTitle, cue, body };
+    });
+
+    const filteredIds = new Set(groupedMatrixChapters.flatMap((g) => g.facts.map((f) => f.id)));
+
+    const hashStr = (s: string) => {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    };
+
+    return parsedAll
+      .filter((item) => filteredIds.has(item.f.id))
+      .map((item) => {
+        const { f, baseTitle, cue, body } = item;
+        const cleanCue = cue ? cue.replace(/[:=→⇒]\s*$/, '').trim() : '';
+        const question = cue
+          ? `${baseTitle} — "${cleanCue}" এর ক্ষেত্রে নিচের কোনটি সঠিক?`
+          : `${baseTitle} — নিচের কোন তথ্যটি সঠিক?`;
+        const correctOpt = cue ? body : f.detail;
+
+        // Gather distractors: Priority 1 = same topic siblings, Priority 2 = same chapter, Priority 3 = same subject closest length
+        const seen = new Set<string>([correctOpt.trim()]);
+        const distractors: string[] = [];
+
+        const tryAdd = (candText: string) => {
+          const t = candText.trim();
+          if (!t || seen.has(t)) return;
+          seen.add(t);
+          distractors.push(t);
+        };
+
+        // 1. Same topic siblings
+        for (const other of parsedAll) {
+          if (distractors.length >= 3) break;
+          if (other.f.id !== f.id && other.baseTitle === baseTitle) {
+            tryAdd(other.cue ? other.body : other.f.detail);
+          }
+        }
+
+        // 2. Same chapter
+        if (distractors.length < 3) {
+          const sameCh = parsedAll
+            .filter((o) => o.f.id !== f.id && o.f.chapter === f.chapter && o.baseTitle !== baseTitle)
+            .sort(
+              (a, b) =>
+                Math.abs((a.cue ? a.body : a.f.detail).length - correctOpt.length) -
+                Math.abs((b.cue ? b.body : b.f.detail).length - correctOpt.length)
+            );
+          for (const other of sameCh) {
+            if (distractors.length >= 3) break;
+            tryAdd(other.cue ? other.body : other.f.detail);
+          }
+        }
+
+        // 3. Same subject (length-matched to prevent length-leak)
+        if (distractors.length < 3) {
+          const sameSub = parsedAll
+            .filter((o) => o.f.id !== f.id && o.f.chapter !== f.chapter)
+            .sort(
+              (a, b) =>
+                Math.abs((a.cue ? a.body : a.f.detail).length - correctOpt.length) -
+                Math.abs((b.cue ? b.body : b.f.detail).length - correctOpt.length)
+            );
+          for (const other of sameSub) {
+            if (distractors.length >= 3) break;
+            tryAdd(other.cue ? other.body : other.f.detail);
+          }
+        }
+
+        const rawOpts = [correctOpt, ...distractors.slice(0, 3)];
+        const seed = hashStr(f.id);
+        // Deterministic Fisher-Yates shuffle
+        const indices = rawOpts.map((_, i) => i);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = (seed + i * 7) % (i + 1);
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        const options = indices.map((idx) => rawOpts[idx]);
+        const ans = indices.indexOf(0);
+
+        return {
+          id: f.id,
+          chapter: f.chapter,
+          baseTitle,
+          isFullOnly: f.is_full_only,
+          question,
+          options,
+          ans,
+          fullFact: f.detail,
+        };
+      });
+  }, [activeMatrixSubject, groupedMatrixChapters]);
+
+  const packCStats = useMemo(() => {
+    let correct = 0;
+    let wrong = 0;
+    for (const q of packCMcqs) {
+      const picked = packCAnswers[q.id];
+      if (picked !== undefined) {
+        if (picked === q.ans) correct += 1;
+        else wrong += 1;
+      }
+    }
+    return { correct, wrong, attempted: correct + wrong };
+  }, [packCMcqs, packCAnswers]);
 
   const tagStyle = (tag: string) => {
     if (tag === '2026-ECHO')
@@ -860,48 +979,49 @@ export const AgriFinalView: React.FC = () => {
         </div>
       )}
 
-      {/* ==================== TAB 3: PACK C (TRICKY MATRIX + 2026-27 ECHO WATCHLIST) ==================== */}
+      {/* ==================== TAB 3: PACK C (TRICKY MATRIX MCQ DRILL + 2026-27 ECHO WATCHLIST) ==================== */}
       {activeTab === 'pack_c' && (
         <div className="space-y-4">
-          {/* 🔥 2026-27 Cross-Exam Echo Watchlist Card */}
+          {/* 🔥 2026-27 Cross-Exam Echo Watchlist Card (Collapsed by default, big readable font when opened) */}
           <div className="rounded-2xl bg-gradient-to-br from-rose-50 via-amber-50/70 to-orange-50 dark:from-rose-950/30 dark:via-amber-950/20 dark:to-slate-900 border border-amber-300/70 dark:border-amber-800/60 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm sm:text-base font-black text-rose-800 dark:text-amber-300 flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4" /> 🔥 2026–27 Cross-Exam Echo Watchlist ({DATA.pack_c.echo_watchlist.length})
                 </h2>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400">
-                  চলতি ২০২৬–২৭ সেশনের আসল DU 'Ka', MAT ও DU 'Kha' পরীক্ষায় আসা যে ২৫টি কনসেপ্ট কৃষি গুচ্ছে ইকো হতে পারে!
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-0.5">
+                  চলতি ২০২৬–২৭ সেশনের আসল DU 'Ka', MAT ও DU 'Kha' পরীক্ষায় আসা যে ২৫টি কনসেপ্ট কৃষি গুচ্ছে ইকো হতে পারে।
                 </p>
               </div>
               <button
                 onClick={() => setShowEchoList((v) => !v)}
-                className="px-3 py-1 rounded-xl bg-white/80 dark:bg-slate-800 border border-amber-300/60 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-amber-300/80 dark:border-slate-700 text-xs sm:text-sm font-black text-rose-700 dark:text-amber-300 shadow-2xs cursor-pointer"
               >
-                {showEchoList ? 'সংকুচিত করো' : 'দেখো (২৫টি)'}
+                {showEchoList ? 'বন্ধ করো ▲' : 'দেখো (২৫টি) ▼'}
               </button>
             </div>
 
             {showEchoList && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                 {DATA.pack_c.echo_watchlist.map((ec) => (
                   <div
                     key={ec.id}
-                    className="rounded-xl bg-white/90 dark:bg-slate-900/90 border border-amber-200/80 dark:border-slate-800 p-2.5 text-xs space-y-1"
+                    className="rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/90 dark:border-slate-800 p-3.5 space-y-2 shadow-2xs"
                   >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="px-1.5 py-0.5 rounded-md bg-rose-500/15 text-rose-700 dark:text-rose-300 text-[10px] font-black">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-300 text-[11px] font-black">
                         {ec.source}
                       </span>
-                      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
                         {SUB_LABELS[ec.subject] || ec.subject}
                       </span>
                     </div>
-                    <div className="font-bold text-slate-900 dark:text-white">
+                    <div className="text-sm sm:text-[15px] font-black text-slate-900 dark:text-white leading-snug">
                       <MathText text={ec.concept} />
                     </div>
-                    <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                      → <MathText text={ec.agri_angle} />
+                    <div className="rounded-xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200/70 dark:border-amber-800/50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-amber-100 leading-relaxed">
+                      <span className="text-amber-700 dark:text-amber-300 font-black mr-1">কৃষি অ্যাঙ্গেল:</span>
+                      <MathText text={ec.agri_angle} />
                     </div>
                   </div>
                 ))}
@@ -910,16 +1030,61 @@ export const AgriFinalView: React.FC = () => {
           </div>
 
           {/* Matrix Sticky Controls */}
-          <div className="sticky top-14 z-30 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-sm space-y-2.5">
-            {/* Coverage proof pill + toggles */}
+          <div className="sticky top-14 z-30 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm space-y-3">
+            {/* Mode Switcher: MCQ Practice (Default) vs Big-Font Q&A Cards */}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+                <button
+                  onClick={() => setPackCMode('mcq')}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black transition-all cursor-pointer ${
+                    packCMode === 'mcq'
+                      ? 'bg-emerald-600 text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  🎯 MCQ প্র্যাকটিস ({packCMcqs.length})
+                </button>
+                <button
+                  onClick={() => setPackCMode('cards')}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black transition-all cursor-pointer ${
+                    packCMode === 'cards'
+                      ? 'bg-emerald-600 text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  📖 বড় ফন্ট Q&amp;A কার্ড
+                </button>
+              </div>
+
+              {packCMode === 'mcq' ? (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-black">
+                    ✓ {packCStats.correct} · ✗ {packCStats.wrong}
+                  </span>
+                  <button
+                    onClick={() => setShowAllC((v) => !v)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+                  >
+                    {showAllC ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    <span>{showAllC ? 'উত্তর লুকাও' : 'সব উত্তর'}</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      setPackCAnswers({});
+                      setShowAllC(false);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" /> রিসেট
+                  </button>
+                </div>
+              ) : (
                 <button
                   onClick={() => {
                     setSelfTestMode((v) => !v);
                     setRevealedIds({});
                   }}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
                     selfTestMode
                       ? 'bg-indigo-600 text-white border-indigo-600'
                       : 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-300/60 dark:border-indigo-700'
@@ -928,7 +1093,12 @@ export const AgriFinalView: React.FC = () => {
                   <Brain className="w-3.5 h-3.5" />
                   <span>🧠 Self-Test: {selfTestMode ? 'ON (ট্যাপ করে দেখো)' : 'OFF'}</span>
                 </button>
+              )}
+            </div>
 
+            {/* Filters + Search */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   onClick={() => setUnmemorizedOnly((v) => !v)}
                   className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
@@ -952,14 +1122,14 @@ export const AgriFinalView: React.FC = () => {
                 </button>
               </div>
 
-              <div className="relative w-full sm:w-52">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <div className="relative w-full sm:w-56">
+                <Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="ফ্যাক্ট বা অধ্যায় খুঁজো..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-emerald-500"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-emerald-500"
                 />
               </div>
             </div>
@@ -972,7 +1142,7 @@ export const AgriFinalView: React.FC = () => {
                   <button
                     key={s.id}
                     onClick={() => setMatrixSub(s.subject)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border cursor-pointer ${
                       matrixSub === s.subject
                         ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                         : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -985,175 +1155,291 @@ export const AgriFinalView: React.FC = () => {
             </div>
           </div>
 
-          {/* Chapter-Grouped Topic & Option-Style Visual Cards */}
-          <div className="space-y-5">
-            {groupedMatrixChapters.length === 0 ? (
-              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">
-                এই ফিল্টারে কোনো ফ্যাক্ট বাকি নেই! 🎉
-              </div>
-            ) : (
-              groupedMatrixChapters.map((grp) => {
-                const chMemCount = grp.facts.filter((f) => memorized[f.id]).length;
-                return (
-                  <div
-                    key={grp.chapter}
-                    className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs"
-                  >
-                    {/* Chapter Header */}
-                    <div className="px-4 py-3 bg-gradient-to-r from-emerald-50 via-teal-50/60 to-transparent dark:from-emerald-950/50 dark:via-teal-950/30 dark:to-transparent border-b border-emerald-200/70 dark:border-emerald-900/50 flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-xs sm:text-sm font-black text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5">
-                        <span>📌</span>
-                        <span>{grp.chapter}</span>
-                      </h3>
-                      <div className="flex items-center gap-2 text-[11px] font-bold">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
-                          {chMemCount}/{grp.facts.length} মুখস্থ
-                        </span>
-                        <span className="text-slate-500 dark:text-slate-400">
-                          {grp.topics.length} টপিক
-                        </span>
+          {/* ==================== PACK C MODE 1: INTERACTIVE 4-OPTION MCQ PRACTICE ==================== */}
+          {packCMode === 'mcq' && (
+            <div className="space-y-4">
+              {packCMcqs.length === 0 ? (
+                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm sm:text-base text-slate-500">
+                  এই ফিল্টারে কোনো প্রশ্ন বাকি নেই! 🎉
+                </div>
+              ) : (
+                packCMcqs.map((q, idx) => {
+                  const picked = packCAnswers[q.id];
+                  const reveal = showAllC || picked !== undefined;
+                  const isMem = !!memorized[q.id];
+
+                  return (
+                    <div
+                      key={q.id}
+                      className={`rounded-2xl bg-white dark:bg-slate-900 border p-4 sm:p-5 space-y-3.5 shadow-xs transition-colors ${
+                        isMem
+                          ? 'border-emerald-300/80 dark:border-emerald-800/80'
+                          : 'border-slate-200/90 dark:border-slate-800'
+                      }`}
+                    >
+                      {/* Top Meta Row */}
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-black">
+                            M#{idx + 1}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">
+                            📌 {q.chapter}
+                          </span>
+                          {q.isFullOnly && (
+                            <span className="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-black">
+                              FULL-SYLLABUS
+                            </span>
+                          )}
+                        </div>
+
+                        <button
+                          onClick={() => toggleMemorized(q.id)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black border cursor-pointer transition-all ${
+                            isMem
+                              ? 'bg-emerald-600 text-white border-emerald-600'
+                              : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+                          }`}
+                        >
+                          <Check className="w-3.5 h-3.5" />
+                          <span>{isMem ? 'মুখস্থ' : 'মার্ক'}</span>
+                        </button>
                       </div>
+
+                      {/* Large Readable Question Stem */}
+                      <div className="text-[15px] sm:text-base font-extrabold text-slate-900 dark:text-white leading-relaxed">
+                        <MathText text={q.question} />
+                      </div>
+
+                      {/* 4 Big Option Buttons */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {q.options.map((opt, i) => {
+                          const isSelected = picked === i;
+                          const isCorrect = i === q.ans;
+                          let cls =
+                            'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-emerald-400 hover:bg-emerald-50/30 dark:hover:bg-slate-800';
+                          if (reveal) {
+                            if (isCorrect) {
+                              cls =
+                                'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-950 dark:text-emerald-100 font-bold shadow-2xs';
+                            } else if (isSelected) {
+                              cls =
+                                'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-200 font-semibold';
+                            } else {
+                              cls =
+                                'bg-slate-50/50 dark:bg-slate-900/40 border-slate-200/70 dark:border-slate-800 text-slate-500 dark:text-slate-400';
+                            }
+                          }
+                          return (
+                            <button
+                              key={i}
+                              onClick={() => {
+                                setPackCAnswers((prev) => ({ ...prev, [q.id]: i }));
+                                if (i === q.ans) {
+                                  setMemorized((prev) => ({ ...prev, [q.id]: true }));
+                                }
+                              }}
+                              className={`text-left px-3.5 py-3 rounded-xl border text-sm sm:text-[15px] leading-snug flex items-start justify-between gap-2.5 transition-all cursor-pointer ${cls}`}
+                            >
+                              <span className="flex items-start gap-2.5 min-w-0">
+                                <span
+                                  className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${
+                                    reveal && isCorrect
+                                      ? 'bg-emerald-600 text-white'
+                                      : reveal && isSelected
+                                      ? 'bg-rose-600 text-white'
+                                      : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                                  }`}
+                                >
+                                  {LETTERS[i]}
+                                </span>
+                                <span className="break-words">
+                                  <MathText text={opt} />
+                                </span>
+                              </span>
+                              {reveal && isCorrect && (
+                                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                              )}
+                              {reveal && isSelected && !isCorrect && (
+                                <XCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* Revealed Full Fact Box */}
+                      {reveal && (
+                        <div className="rounded-xl bg-emerald-50/80 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-emerald-100 leading-relaxed">
+                          <span className="text-emerald-700 dark:text-emerald-300 font-black mr-1.5">
+                            ✔ সঠিক তথ্য ({LETTERS[q.ans]}):
+                          </span>
+                          <MathText text={q.fullFact} />
+                        </div>
+                      )}
                     </div>
+                  );
+                })
+              )}
+            </div>
+          )}
 
-                    {/* Topic Cards inside Chapter */}
-                    <div className="p-3 sm:p-4 space-y-3.5 bg-slate-50/40 dark:bg-slate-950/30">
-                      {grp.topics.map((topic) => {
-                        const topicIds = topic.facts.map((f) => f.id);
-                        const topicMem = topic.facts.filter((f) => memorized[f.id]).length;
-                        const allTopicMem = topicMem === topic.facts.length && topic.facts.length > 0;
-                        const isMulti = topic.facts.length > 1;
+          {/* ==================== PACK C MODE 2: BIG-FONT Q&A CARDS ==================== */}
+          {packCMode === 'cards' && (
+            <div className="space-y-5">
+              {groupedMatrixChapters.length === 0 ? (
+                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm sm:text-base text-slate-500">
+                  এই ফিল্টারে কোনো ফ্যাক্ট বাকি নেই! 🎉
+                </div>
+              ) : (
+                groupedMatrixChapters.map((grp) => {
+                  const chMemCount = grp.facts.filter((f) => memorized[f.id]).length;
+                  return (
+                    <div
+                      key={grp.chapter}
+                      className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs"
+                    >
+                      {/* Chapter Header */}
+                      <div className="px-4 py-3 bg-gradient-to-r from-emerald-50 via-teal-50/60 to-transparent dark:from-emerald-950/50 dark:via-teal-950/30 dark:to-transparent border-b border-emerald-200/70 dark:border-emerald-900/50 flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-sm sm:text-base font-black text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5">
+                          <span>📌</span>
+                          <span>{grp.chapter}</span>
+                        </h3>
+                        <div className="flex items-center gap-2 text-xs font-bold">
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                            {chMemCount}/{grp.facts.length} মুখস্থ
+                          </span>
+                        </div>
+                      </div>
 
-                        return (
-                          <div
-                            key={`${grp.chapter}-${topic.baseTitle}`}
-                            className={`rounded-2xl border transition-all overflow-hidden ${
-                              allTopicMem
-                                ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-300/70 dark:border-emerald-800/70'
-                                : 'bg-white dark:bg-slate-900/90 border-slate-200/90 dark:border-slate-800'
-                            }`}
-                          >
-                            {/* Topic Card Header */}
-                            <div className="px-3.5 py-2.5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
-                              <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                                <span className="inline-flex items-center justify-center w-5 h-5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-black shrink-0">
-                                  ⚡
-                                </span>
-                                <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug">
-                                  {topic.baseTitle}
-                                </span>
-                                {topic.isFullOnly && (
-                                  <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[9px] font-black tracking-wide">
-                                    FULL-SYLLABUS
-                                  </span>
-                                )}
-                              </div>
+                      {/* Topic Cards inside Chapter */}
+                      <div className="p-3 sm:p-4 space-y-4 bg-slate-50/40 dark:bg-slate-950/30">
+                        {grp.topics.map((topic) => {
+                          const topicIds = topic.facts.map((f) => f.id);
+                          const topicMem = topic.facts.filter((f) => memorized[f.id]).length;
+                          const allTopicMem = topicMem === topic.facts.length && topic.facts.length > 0;
+                          const isMulti = topic.facts.length > 1;
 
-                              <button
-                                onClick={() => toggleTopicMemorized(topicIds)}
-                                title={allTopicMem ? 'সব আনমার্ক করো' : 'এই টপিকের সব মার্ক করো'}
-                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[10px] font-black border shrink-0 transition-all cursor-pointer ${
-                                  allTopicMem
-                                    ? 'bg-emerald-600 text-white border-emerald-600'
-                                    : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
-                                }`}
-                              >
-                                <Check className="w-3 h-3" />
-                                <span>
-                                  {isMulti ? `${topicMem}/${topic.facts.length}` : allTopicMem ? 'মুখস্থ' : 'মার্ক'}
-                                </span>
-                              </button>
-                            </div>
-
-                            {/* Option-Style Visual Grid */}
+                          return (
                             <div
-                              className={`p-2.5 sm:p-3 grid gap-2 ${
-                                isMulti ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                              key={`${grp.chapter}-${topic.baseTitle}`}
+                              className={`rounded-2xl border transition-all overflow-hidden ${
+                                allTopicMem
+                                  ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-300/70 dark:border-emerald-800/70'
+                                  : 'bg-white dark:bg-slate-900/90 border-slate-200/90 dark:border-slate-800'
                               }`}
                             >
-                              {topic.facts.map((f, idx) => {
-                                const isMem = !!memorized[f.id];
-                                const isHidden = selfTestMode && !revealedIds[f.id];
-                                const optLetter = idx < 26 ? String.fromCharCode(65 + idx) : `${idx + 1}`;
-                                const { cue, body } = splitCueAndBody(f.detail);
+                              {/* Topic Card Header */}
+                              <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-black shrink-0">
+                                    ⚡
+                                  </span>
+                                  <span className="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-snug">
+                                    {topic.baseTitle}
+                                  </span>
+                                  {topic.isFullOnly && (
+                                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-black tracking-wide">
+                                      FULL-SYLLABUS
+                                    </span>
+                                  )}
+                                </div>
 
-                                return (
-                                  <div
-                                    key={f.id}
-                                    onClick={() => (selfTestMode ? toggleReveal(f.id) : toggleMemorized(f.id))}
-                                    className={`group rounded-xl border p-2.5 sm:p-3 flex items-start gap-2.5 transition-all cursor-pointer select-none ${
-                                      isMem
-                                        ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-300/80 dark:border-emerald-700/80 shadow-2xs'
-                                        : 'bg-slate-50/70 dark:bg-slate-800/45 border-slate-200/80 dark:border-slate-700/70 hover:border-emerald-400/80 dark:hover:border-emerald-600/80 hover:bg-white dark:hover:bg-slate-800/80'
-                                    }`}
-                                  >
-                                    {/* Option Badge (A / B / C / D...) */}
-                                    <span
-                                      className={`w-6 h-6 rounded-lg text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                                <button
+                                  onClick={() => toggleTopicMemorized(topicIds)}
+                                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-xl text-xs font-black border shrink-0 transition-all cursor-pointer ${
+                                    allTopicMem
+                                      ? 'bg-emerald-600 text-white border-emerald-600'
+                                      : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+                                  }`}
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                  <span>
+                                    {isMulti ? `${topicMem}/${topic.facts.length}` : allTopicMem ? 'মুখস্থ' : 'মার্ক'}
+                                  </span>
+                                </button>
+                              </div>
+
+                              {/* Big-Font Q&A Option Grid */}
+                              <div
+                                className={`p-3 sm:p-3.5 grid gap-3 ${
+                                  isMulti ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                                }`}
+                              >
+                                {topic.facts.map((f, idx) => {
+                                  const isMem = !!memorized[f.id];
+                                  const isHidden = selfTestMode && !revealedIds[f.id];
+                                  const optLetter = idx < 26 ? String.fromCharCode(65 + idx) : `${idx + 1}`;
+                                  const { cue, body } = splitCueAndBody(f.detail);
+
+                                  return (
+                                    <div
+                                      key={f.id}
+                                      onClick={() => (selfTestMode ? toggleReveal(f.id) : toggleMemorized(f.id))}
+                                      className={`rounded-xl border p-3.5 space-y-2 transition-all cursor-pointer select-none ${
                                         isMem
-                                          ? 'bg-emerald-600 text-white'
-                                          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 group-hover:border-emerald-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400'
+                                          ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-400/80 dark:border-emerald-700'
+                                          : 'bg-slate-50/70 dark:bg-slate-800/45 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
                                       }`}
                                     >
-                                      {isMem ? <Check className="w-3.5 h-3.5" /> : optLetter}
-                                    </span>
-
-                                    {/* Option Content */}
-                                    <div className="flex-1 min-w-0 text-xs sm:text-[13px] leading-relaxed">
-                                      {isHidden ? (
-                                        <div className="space-y-1.5">
-                                          {cue && (
-                                            <div className="font-bold text-slate-800 dark:text-slate-100">
-                                              <MathText text={cue} />
-                                            </div>
-                                          )}
-                                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
-                                            <Eye className="w-3 h-3" /> উত্তর দেখতে ট্যাপ করো...
-                                          </div>
-                                        </div>
-                                      ) : cue ? (
-                                        <div className="text-slate-700 dark:text-slate-200">
-                                          <span className="font-extrabold text-slate-900 dark:text-white mr-1">
-                                            <MathText text={cue} />
+                                      <div className="flex items-start justify-between gap-2">
+                                        <div className="flex items-center gap-2 min-w-0">
+                                          <span
+                                            className={`w-6 h-6 rounded-lg text-xs font-black flex items-center justify-center shrink-0 ${
+                                              isMem
+                                                ? 'bg-emerald-600 text-white'
+                                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700'
+                                            }`}
+                                          >
+                                            {isMem ? <Check className="w-3.5 h-3.5" /> : optLetter}
                                           </span>
-                                          <MathText text={body} />
+                                          {cue && (
+                                            <span className="text-sm sm:text-[15px] font-black text-slate-900 dark:text-white leading-snug">
+                                              <MathText text={cue} />
+                                            </span>
+                                          )}
+                                        </div>
+
+                                        {selfTestMode && (
+                                          <button
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              toggleMemorized(f.id);
+                                            }}
+                                            className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 cursor-pointer ${
+                                              isMem
+                                                ? 'bg-emerald-600 border-emerald-600 text-white'
+                                                : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-400'
+                                            }`}
+                                          >
+                                            <Check className="w-3.5 h-3.5" />
+                                          </button>
+                                        )}
+                                      </div>
+
+                                      {isHidden ? (
+                                        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300">
+                                          <Eye className="w-3.5 h-3.5" /> উত্তর দেখতে ট্যাপ করো...
                                         </div>
                                       ) : (
-                                        <div className="text-slate-700 dark:text-slate-200">
+                                        <div className="rounded-lg bg-white dark:bg-slate-900/90 border border-emerald-200/70 dark:border-emerald-800/50 px-3 py-2 text-sm sm:text-[15px] font-bold text-emerald-950 dark:text-emerald-100 leading-relaxed">
                                           <MathText text={body} />
                                         </div>
                                       )}
                                     </div>
-
-                                    {/* Dedicated memorize button when Self-Test is ON so tapping card reveals without toggling memorized */}
-                                    {selfTestMode && (
-                                      <button
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          toggleMemorized(f.id);
-                                        }}
-                                        title={isMem ? 'মুখস্থ হয়েছে' : 'মুখস্থ মার্ক করো'}
-                                        className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 transition-all cursor-pointer ${
-                                          isMem
-                                            ? 'bg-emerald-600 border-emerald-600 text-white'
-                                            : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-400 hover:border-emerald-500'
-                                        }`}
-                                      >
-                                        <Check className="w-3.5 h-3.5" />
-                                      </button>
-                                    )}
-                                  </div>
-                                );
-                              })}
+                                  );
+                                })}
+                              </div>
                             </div>
-                          </div>
-                        );
-                      })}
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
+                  );
+                })
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>
