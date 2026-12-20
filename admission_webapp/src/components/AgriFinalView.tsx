@@ -164,6 +164,7 @@ export const AgriFinalView: React.FC = () => {
   // --- PACK C STATE (Tricky Matrix + 2026-27 Echo Watchlist) ---
   const [matrixSub, setMatrixSub] = useState<string>('Biology');
   const [packCMode, setPackCMode] = useState<'mcq' | 'cards'>('mcq');
+  const [packCPage, setPackCPage] = useState<number>(0);
   const [packCAnswers, setPackCAnswers] = useState<Record<string, number>>({});
   const [showAllC, setShowAllC] = useState(false);
   const [selfTestMode, setSelfTestMode] = useState(false);
@@ -501,6 +502,22 @@ export const AgriFinalView: React.FC = () => {
     }
     return { correct, wrong, attempted: correct + wrong };
   }, [packCMcqs, packCAnswers]);
+
+  const PACK_C_PAGE_SIZE = 15;
+  const packCTotalPages = Math.max(1, Math.ceil(packCMcqs.length / PACK_C_PAGE_SIZE));
+  const safePackCPage = Math.min(packCPage, packCTotalPages - 1);
+  const pagedPackCMcqs = useMemo(
+    () =>
+      packCMcqs.slice(
+        safePackCPage * PACK_C_PAGE_SIZE,
+        (safePackCPage + 1) * PACK_C_PAGE_SIZE
+      ),
+    [packCMcqs, safePackCPage]
+  );
+
+  useEffect(() => {
+    setPackCPage(0);
+  }, [matrixSub, unmemorizedOnly, fullOnlyFilter, searchQuery]);
 
   const tagStyle = (tag: string) => {
     if (tag === '2026-ECHO')
@@ -1158,12 +1175,51 @@ export const AgriFinalView: React.FC = () => {
           {/* ==================== PACK C MODE 1: INTERACTIVE 4-OPTION MCQ PRACTICE ==================== */}
           {packCMode === 'mcq' && (
             <div className="space-y-4">
+              {/* 15-Question Set Tabs */}
+              {packCTotalPages > 1 && (
+                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 space-y-2 shadow-2xs">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+                    <span>📑 সেট নির্বাচন করো (প্রতি সেটে ১৫টি প্রশ্ন)</span>
+                    <span className="text-emerald-700 dark:text-emerald-400">
+                      সেট {safePackCPage + 1} / {packCTotalPages}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {Array.from({ length: packCTotalPages }).map((_, pIdx) => {
+                      const startNum = pIdx * PACK_C_PAGE_SIZE + 1;
+                      const endNum = Math.min((pIdx + 1) * PACK_C_PAGE_SIZE, packCMcqs.length);
+                      const slice = packCMcqs.slice(startNum - 1, endNum);
+                      const doneInSet = slice.filter((item) => !!memorized[item.id]).length;
+                      const allDone = doneInSet === slice.length && slice.length > 0;
+                      const isActive = safePackCPage === pIdx;
+
+                      return (
+                        <button
+                          key={pIdx}
+                          onClick={() => setPackCPage(pIdx)}
+                          className={`px-2.5 py-1.5 rounded-xl text-xs font-black border transition-all cursor-pointer ${
+                            isActive
+                              ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                              : allDone
+                              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800'
+                              : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+                          }`}
+                        >
+                          {allDone ? '✓ ' : ''}সেট {pIdx + 1} ({startNum}–{endNum})
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {packCMcqs.length === 0 ? (
                 <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm sm:text-base text-slate-500">
                   এই ফিল্টারে কোনো প্রশ্ন বাকি নেই! 🎉
                 </div>
               ) : (
-                packCMcqs.map((q, idx) => {
+                pagedPackCMcqs.map((q, idx) => {
+                  const globalIdx = safePackCPage * PACK_C_PAGE_SIZE + idx;
                   const picked = packCAnswers[q.id];
                   const reveal = showAllC || picked !== undefined;
                   const isMem = !!memorized[q.id];
@@ -1181,7 +1237,7 @@ export const AgriFinalView: React.FC = () => {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-black">
-                            M#{idx + 1}
+                            M#{globalIdx + 1}
                           </span>
                           <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">
                             📌 {q.chapter}
@@ -1280,6 +1336,35 @@ export const AgriFinalView: React.FC = () => {
                     </div>
                   );
                 })
+              )}
+
+              {/* Bottom Prev / Next Set Controls */}
+              {packCTotalPages > 1 && (
+                <div className="flex items-center justify-between gap-2 pt-2">
+                  <button
+                    disabled={safePackCPage === 0}
+                    onClick={() => {
+                      setPackCPage((p) => Math.max(0, p - 1));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-black text-slate-700 dark:text-slate-200 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    ← আগের সেট
+                  </button>
+                  <span className="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-300">
+                    সেট {safePackCPage + 1} / {packCTotalPages}
+                  </span>
+                  <button
+                    disabled={safePackCPage >= packCTotalPages - 1}
+                    onClick={() => {
+                      setPackCPage((p) => Math.min(packCTotalPages - 1, p + 1));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-black disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-xs"
+                  >
+                    পরের সেট →
+                  </button>
+                </div>
               )}
             </div>
           )}
