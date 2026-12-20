@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Archive,
+  Sprout,
   GraduationCap,
   Flame,
   Sun,
@@ -217,6 +218,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="sm:hidden text-[11px]">মেডি</span>
             </button>
           </div>
+
+          <button
+            onClick={() => (onNavigate ? onNavigate('/agri-final') : onSelectMode('agri_final'))}
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-black transition-all border cursor-pointer active:scale-95 ${
+              currentMode === 'agri_final'
+                ? 'bg-gradient-to-r from-emerald-600 to-lime-600 text-white border-lime-400 shadow-md shadow-emerald-600/30 ring-2 ring-lime-300/60'
+                : 'bg-gradient-to-r from-emerald-500/15 to-lime-500/15 text-emerald-700 dark:text-lime-300 border-emerald-400/60 dark:border-lime-500/40 hover:from-emerald-500/25 hover:to-lime-500/25'
+            }`}
+            title="🌾 AGRI FINAL — কৃষি গুচ্ছ ২০২৬–২৭ মাস্টার প্যাক (১০০ ট্রিকি MCQ + ৬০ রিপিট + ম্যাট্রিক্স)"
+          >
+            <Sprout className="w-3.5 h-3.5" />
+            <span>🌾 AGRI FINAL</span>
+          </button>
 
           <button
             onClick={() => (onNavigate ? onNavigate('/archive') : onSelectMode('archive'))}

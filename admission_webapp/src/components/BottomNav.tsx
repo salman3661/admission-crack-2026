@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Archive,
+  Sprout,
   LayoutDashboard,
   Flame,
   Calendar,
@@ -27,6 +28,14 @@ interface BottomNavItem {
 }
 
 const NAV_ITEMS: BottomNavItem[] = [
+  {
+    id: 'agri_final',
+    path: '/agri-final',
+    mode: 'agri_final',
+    label: '🌾 AGRI FINAL',
+    vipEmerald: true,
+    icon: <Sprout className="w-[19px] h-[19px]" />,
+  },
   {
     id: 'home',
     path: '/',

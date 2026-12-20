@@ -72,10 +72,12 @@ const DoOrDieView = lazy(() => import('./components/DoOrDieView').then((m) => ({
 const SureShotView = lazy(() => import('./components/SureShotView').then((m) => ({ default: m.SureShotView })));
 const MatFinalView = lazy(() => import('./components/MatFinalView').then((m) => ({ default: m.MatFinalView })));
 const DuBFinalView = lazy(() => import('./components/DuBFinalView').then((m) => ({ default: m.DuBFinalView })));
+const AgriFinalView = lazy(() => import('./components/AgriFinalView').then((m) => ({ default: m.AgriFinalView })));
 const ExamArchiveView = lazy(() => import('./components/ExamArchiveView').then((m) => ({ default: m.ExamArchiveView })));
 const NotFoundView = lazy(() => import('./components/NotFoundView').then((m) => ({ default: m.NotFoundView })));
 
 const MODE_TO_PATH: Record<AppMode, string> = {
+  agri_final: '/agri-final',
   archive: '/archive',
   mat_final: '/mat-final',
   du_b_final: '/du-b-final',
@@ -103,6 +105,7 @@ function normalizePath(rawPath: string): string {
 
 function pathToMode(path: string): AppMode {
   const p = normalizePath(path);
+  if (p === '/agri-final' || p === '/agri_final') return 'agri_final';
   if (p === '/archive') return 'archive';
   if (p === '/mat-final' || p === '/mat_final') return 'mat_final';
   if (p === '/du-b-final' || p === '/du_b_final') return 'du_b_final';
@@ -126,6 +129,8 @@ function pathToMode(path: string): AppMode {
 
 const KNOWN_PATHS = new Set([
   '/',
+  '/agri-final',
+  '/agri_final',
   '/archive',
   '/mat-final',
   '/mat_final',
@@ -354,6 +359,9 @@ export function App() {
     switch (currentPath) {
       case '/':
         return <HomeHubView activeTrack={activeTrack} onNavigate={navigate} />;
+      case '/agri-final':
+      case '/agri_final':
+        return <AgriFinalView />;
       case '/archive':
         return <ExamArchiveView onNavigate={navigate} />;
       case '/mat-final':

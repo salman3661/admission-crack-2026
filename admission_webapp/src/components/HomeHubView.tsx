@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Archive,
+  Sprout,
   Target,
   Sparkles,
   BookX,
@@ -142,6 +143,32 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({ activeTrack, onNavigat
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+      {/* #1 VIP BANNER: AGRI FINAL 2026-27 */}
+      <button
+        onClick={() => onNavigate('/agri-final')}
+        className="w-full text-left rounded-3xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-lime-600 text-white p-4 sm:p-5 shadow-lg shadow-emerald-600/20 border border-lime-300/40 hover:scale-[1.005] active:scale-[0.995] transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+      >
+        <div className="flex items-start gap-3">
+          <div className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0 border border-white/25">
+            <Sprout className="w-6 h-6 text-lime-200" />
+          </div>
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-black text-lime-200 mb-1">
+              #1 VIP · ANTI-LEAK AUDITED (RATIO 1.07 ≤ 1.15)
+            </div>
+            <div className="text-base sm:text-lg font-black">
+              🌾 AGRI FINAL — কৃষি গুচ্ছ ২০২৬–২৭ মাস্টার প্যাক
+            </div>
+            <p className="text-xs text-emerald-50/95 mt-0.5">
+              ১০০ ট্রিকি মডেল MCQ (৬০ মি এক্সাম মোড) · ৬০ আসল রিপিট ভল্ট · ৪১০ ফ্যাক্ট ডিসক্রিমিনেটর ম্যাট্রিক্স + ২৫টি ২০২৬–২৭ ইকো!
+            </p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-emerald-800 text-xs font-black shrink-0 group-hover:bg-lime-100 transition-colors self-start sm:self-center shadow-sm">
+          এখনই শুরু করো <ArrowRight className="w-3.5 h-3.5" />
+        </span>
+      </button>
+
       {/* COMPACT ARCHIVE BANNER: COMPLETED 2026 EXAMS (DU A, MAT, DU B) */}
       <button
         onClick={() => onNavigate('/archive')}
