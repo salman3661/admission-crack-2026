@@ -363,21 +363,54 @@ export const AgriFinalView: React.FC = () => {
   // Split a fact line into a bold visual cue + exact exam answer for Flashcards & Cheat-Sheet
   const splitCueAndBody = (detail: string): { cue: string | null; body: string } => {
     let inMath = false;
-    for (let i = 0; i < Math.min(detail.length, 48); i++) {
+    let parenDepth = 0;
+    for (let i = 0; i < Math.min(detail.length, 55); i++) {
       const ch = detail[i];
       if (ch === '$') {
         inMath = !inMath;
         continue;
       }
-      if (!inMath && (ch === ':' || ch === '=' || ch === '→' || ch === '⇒')) {
-        const left = detail.slice(0, i).trim();
-        const right = detail.slice(i + 1).trim();
-        if (left.length >= 2 && right.length >= 2) {
-          return { cue: `${left} ${ch}`, body: right };
+      if (!inMath) {
+        if (ch === '(') parenDepth++;
+        else if (ch === ')' && parenDepth > 0) parenDepth--;
+        if (parenDepth === 0 && (ch === ':' || ch === '=' || ch === '→' || ch === '⇒')) {
+          const left = detail.slice(0, i).trim();
+          const right = detail.slice(i + 1).trim();
+          if (left.length >= 2 && right.length >= 2) {
+            return { cue: `${left} ${ch}`, body: right };
+          }
         }
       }
     }
     return { cue: null, body: detail };
+  };
+
+  // Split a multi-sentence fact string into clean individual bullet lines (respecting $...$ and (...))
+  const splitFactLines = (detail: string): { cue: string | null; body: string }[] => {
+    const parts: string[] = [];
+    let cur = '';
+    let inMath = false;
+    let parenDepth = 0;
+
+    for (let i = 0; i < detail.length; i++) {
+      const ch = detail[i];
+      if (ch === '$') inMath = !inMath;
+      if (!inMath) {
+        if (ch === '(') parenDepth++;
+        else if (ch === ')' && parenDepth > 0) parenDepth--;
+      }
+      cur += ch;
+      if (!inMath && parenDepth === 0 && (ch === '।' || ch === ';')) {
+        const trimmed = cur.replace(/[।;]+$/, '').trim();
+        if (trimmed) parts.push(trimmed);
+        cur = '';
+      }
+    }
+    const tail = cur.replace(/[।;]+$/, '').trim();
+    if (tail) parts.push(tail);
+
+    const lines = parts.length > 0 ? parts : [detail.trim()];
+    return lines.map((line) => splitCueAndBody(line));
   };
 
   // Active Chapter (1 chapter at a time — no 160-item endless scrolling!)
@@ -1059,7 +1092,7 @@ export const AgriFinalView: React.FC = () => {
               {packCMode === 'flashcard' && activeChapterGroup && activeChapterFacts.length > 0 && (() => {
                 const f = activeChapterFacts[safeCardIdx];
                 const baseTitle = f.title.replace(/\s*\(\d+\/\d+\)\s*$/, '').trim();
-                const { cue, body } = splitCueAndBody(f.detail);
+                const factLines = splitFactLines(f.detail);
                 const isMem = !!memorized[f.id];
 
                 const goNext = () => {
@@ -1103,7 +1136,7 @@ export const AgriFinalView: React.FC = () => {
                     {/* Flip Flashcard */}
                     <div
                       onClick={() => setCardFlipped((v) => !v)}
-                      className={`min-h-[260px] sm:min-h-[300px] rounded-3xl border-2 p-6 sm:p-8 flex flex-col justify-between cursor-pointer select-none transition-all shadow-md ${
+                      className={`min-h-[260px] sm:min-h-[300px] rounded-3xl border-2 p-5 sm:p-7 flex flex-col justify-between cursor-pointer select-none transition-all shadow-md ${
                         cardFlipped
                           ? 'bg-emerald-50/70 dark:bg-emerald-950/35 border-emerald-500'
                           : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
@@ -1111,7 +1144,9 @@ export const AgriFinalView: React.FC = () => {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-black text-slate-700 dark:text-slate-200">
-                          {cardFlipped ? '✅ আসল উত্তর / ফ্যাক্ট' : '🧠 মনে করো তো?'}
+                          {cardFlipped
+                            ? `✅ আসল তথ্য (${factLines.length}টি পয়েন্ট)`
+                            : '🧠 মনে করো তো?'}
                         </span>
                         <div className="flex items-center gap-1.5">
                           {f.is_full_only && (
@@ -1127,34 +1162,74 @@ export const AgriFinalView: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="my-6 text-center space-y-3">
-                        <div className="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400">
+                      <div className="my-5 space-y-4">
+                        <div className="text-center text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-400">
                           ⚡ {baseTitle}
                         </div>
 
                         {!cardFlipped ? (
-                          <div className="space-y-4">
-                            <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-relaxed">
-                              {cue ? (
-                                <MathText text={cue.replace(/[:=→⇒]\s*$/, '').trim()} />
-                              ) : (
-                                <span>{f.title}</span>
-                              )}
-                            </div>
+                          <div className="text-center space-y-4">
+                            {factLines.length === 1 ? (
+                              <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-relaxed">
+                                {factLines[0].cue ? (
+                                  <MathText text={factLines[0].cue.replace(/[:=→⇒]\s*$/, '').trim()} />
+                                ) : (
+                                  <span>{baseTitle}</span>
+                                )}
+                              </div>
+                            ) : (
+                              <div className="space-y-2 text-left max-w-lg mx-auto">
+                                {factLines.map((ln, i) => (
+                                  <div
+                                    key={i}
+                                    className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-sm sm:text-[15px] font-bold text-slate-800 dark:text-slate-100"
+                                  >
+                                    <span className="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-black flex items-center justify-center shrink-0">
+                                      {i + 1}
+                                    </span>
+                                    <span>
+                                      {ln.cue ? (
+                                        <MathText text={ln.cue.replace(/[:=→⇒]\s*$/, '').trim()} />
+                                      ) : (
+                                        <span>পয়েন্ট #{i + 1} মনে করো</span>
+                                      )}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
                             <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300">
                               <Eye className="w-4 h-4" /> উত্তর দেখতে কার্ডে ট্যাপ করো
                             </div>
                           </div>
                         ) : (
-                          <div className="space-y-3">
-                            {cue && (
-                              <div className="text-sm sm:text-base font-bold text-slate-600 dark:text-slate-300">
-                                <MathText text={cue} />
+                          <div className="space-y-2.5 text-left">
+                            {factLines.map((ln, i) => (
+                              <div
+                                key={i}
+                                className="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/90 dark:border-emerald-800/70 px-4 py-3 flex items-start gap-3 shadow-2xs"
+                              >
+                                <span className="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                                  {i + 1}
+                                </span>
+                                <div className="flex-1 min-w-0 text-sm sm:text-base leading-relaxed">
+                                  {ln.cue ? (
+                                    <>
+                                      <span className="font-black text-emerald-800 dark:text-emerald-300 mr-1.5">
+                                        <MathText text={ln.cue} />
+                                      </span>
+                                      <span className="font-bold text-slate-900 dark:text-white">
+                                        <MathText text={ln.body} />
+                                      </span>
+                                    </>
+                                  ) : (
+                                    <span className="font-bold text-slate-900 dark:text-white">
+                                      <MathText text={ln.body} />
+                                    </span>
+                                  )}
+                                </div>
                               </div>
-                            )}
-                            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-300/80 dark:border-emerald-700 p-4 sm:p-5 text-base sm:text-lg font-black text-emerald-950 dark:text-emerald-100 leading-relaxed shadow-2xs">
-                              <MathText text={body} />
-                            </div>
+                            ))}
                           </div>
                         )}
                       </div>
@@ -1234,14 +1309,14 @@ export const AgriFinalView: React.FC = () => {
                             )}
                           </div>
                           <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                            {topic.facts.length} পয়েন্ট
+                            {topic.facts.length} কার্ড
                           </span>
                         </div>
 
                         <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
                           {topic.facts.map((f) => {
                             const isMem = !!memorized[f.id];
-                            const { cue, body } = splitCueAndBody(f.detail);
+                            const lines = splitFactLines(f.detail);
                             return (
                               <div
                                 key={f.id}
@@ -1252,21 +1327,33 @@ export const AgriFinalView: React.FC = () => {
                                     : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/40'
                                 }`}
                               >
-                                <div className="flex-1 min-w-0 space-y-1">
-                                  {cue ? (
-                                    <div className="text-sm sm:text-[15px] leading-relaxed">
-                                      <span className="font-black text-emerald-800 dark:text-emerald-300 mr-1.5">
-                                        <MathText text={cue} />
+                                <div className="flex-1 min-w-0 space-y-2">
+                                  {lines.map((ln, i) => (
+                                    <div
+                                      key={i}
+                                      className="flex items-start gap-2 text-sm sm:text-[15px] leading-relaxed"
+                                    >
+                                      <span className="text-emerald-600 dark:text-emerald-400 font-black mt-0.5 shrink-0">
+                                        ▸
                                       </span>
-                                      <span className="font-semibold text-slate-900 dark:text-slate-100">
-                                        <MathText text={body} />
-                                      </span>
+                                      <div className="flex-1 min-w-0">
+                                        {ln.cue ? (
+                                          <>
+                                            <span className="font-black text-emerald-800 dark:text-emerald-300 mr-1.5">
+                                              <MathText text={ln.cue} />
+                                            </span>
+                                            <span className="font-semibold text-slate-900 dark:text-slate-100">
+                                              <MathText text={ln.body} />
+                                            </span>
+                                          </>
+                                        ) : (
+                                          <span className="font-semibold text-slate-900 dark:text-slate-100">
+                                            <MathText text={ln.body} />
+                                          </span>
+                                        )}
+                                      </div>
                                     </div>
-                                  ) : (
-                                    <div className="text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
-                                      <MathText text={body} />
-                                    </div>
-                                  )}
+                                  ))}
                                 </div>
 
                                 <span
