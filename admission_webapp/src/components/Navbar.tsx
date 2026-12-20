@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  Crown,
+  Archive,
   GraduationCap,
   Flame,
   Sun,
@@ -13,7 +13,6 @@ import {
   Bookmark as BookmarkIcon,
   User,
   RefreshCw,
-  Stethoscope,
 } from 'lucide-react';
 import {
   BANK_INDEX,
@@ -220,42 +219,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <button
-            onClick={() => (onNavigate ? onNavigate('/mat-final') : onSelectMode('mat_final'))}
-            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
-              currentMode === 'mat_final'
-                ? 'bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-500/35'
-                : 'bg-gradient-to-r from-emerald-500/20 to-teal-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-400/70 dark:border-emerald-500/50 hover:from-emerald-500/30 hover:to-teal-500/30'
+            onClick={() => (onNavigate ? onNavigate('/archive') : onSelectMode('archive'))}
+            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer active:scale-95 ${
+              currentMode === 'archive'
+                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-sm'
+                : 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-300/70 dark:border-slate-700 hover:bg-slate-200/80 dark:hover:bg-slate-800'
             }`}
-            title="🩺 MAT 2026-27 FINAL MASTER PACK (135 MCQ + 180 Boosters + 358 Tricky Matrix · Double-Blind Backtested)"
+            title="📦 2026 Exam Archive (DU A, MAT, DU B Original Papers + Audits + VIP Packs)"
           >
-            <Stethoscope className="w-3.5 h-3.5" />
-            <span>🩺 MAT FINAL</span>
-          </button>
-
-          <button
-            onClick={() => (onNavigate ? onNavigate('/du-b-final') : onSelectMode('du_b_final'))}
-            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
-              currentMode === 'du_b_final'
-                ? 'bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-500 text-white border-indigo-400 shadow-md shadow-indigo-500/35'
-                : 'bg-gradient-to-r from-indigo-500/20 to-violet-500/20 text-indigo-800 dark:text-indigo-300 border-indigo-400/70 dark:border-indigo-500/50 hover:from-indigo-500/30 hover:to-violet-500/30'
-            }`}
-            title="🎓 DU 'Kha' (B Unit) 2026-27 FINAL MASTER PACK (90 MCQ + 155 Matrix + 40-Mark Written)"
-          >
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>🎓 DU B FINAL</span>
-          </button>
-
-          <button
-            onClick={() => (onNavigate ? onNavigate('/sure-shot') : onSelectMode('sure_shot'))}
-            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all border cursor-pointer active:scale-95 ${
-              currentMode === 'sure_shot'
-                ? 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/35'
-                : 'bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-800 dark:text-amber-300 border-amber-400/70 dark:border-amber-500/50 hover:from-amber-500/30 hover:to-yellow-500/30'
-            }`}
-            title="👑 DU FINAL 1 MASTER SET (60 MCQ + 16 Written · New Mastery PDFs + All Real Banks)"
-          >
-            <Crown className="w-3.5 h-3.5 fill-current" />
-            <span>👑 FINAL SET</span>
+            <Archive className="w-3.5 h-3.5" />
+            <span>📦 Archive (2026)</span>
           </button>
 
           <button
@@ -480,25 +453,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-6xl mx-auto px-2.5 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {[
             {
-              id: 'mat_final' as AppMode,
-              label: '🩺 MAT FINAL',
-              count: 135,
-              vip: true,
-              activeCls: 'bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 text-slate-950 shadow-sm shadow-emerald-500/35 ring-1 ring-emerald-300',
-            },
-            {
-              id: 'du_b_final' as AppMode,
-              label: '🎓 DU B FINAL',
-              count: 90,
-              vip: true,
-              activeCls: 'bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-500 text-white shadow-sm shadow-indigo-500/35 ring-1 ring-indigo-300',
-            },
-            {
-              id: 'sure_shot' as AppMode,
-              label: '👑 FINAL SET',
-              count: 76,
-              vip: true,
-              activeCls: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 shadow-sm shadow-amber-500/30 ring-1 ring-amber-300',
+              id: 'archive' as AppMode,
+              label: '📦 Archive (2026)',
+              count: 3,
+              vip: false,
+              activeCls: 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs',
             },
             {
               id: 'do_or_die' as AppMode,

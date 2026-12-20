@@ -1,10 +1,10 @@
 import React from 'react';
 import {
-  Stethoscope,
-  GraduationCap,
-  Crown,
+  Archive,
   LayoutDashboard,
   Flame,
+  Calendar,
+  FileText,
   User,
 } from 'lucide-react';
 import type { AppMode } from '../types';
@@ -28,28 +28,11 @@ interface BottomNavItem {
 
 const NAV_ITEMS: BottomNavItem[] = [
   {
-    id: 'mat_final',
-    path: '/mat-final',
-    mode: 'mat_final',
-    label: '🩺 MAT',
-    vipEmerald: true,
-    icon: <Stethoscope className="w-[19px] h-[19px]" />,
-  },
-  {
-    id: 'du_b_final',
-    path: '/du-b-final',
-    mode: 'du_b_final',
-    label: '🎓 DU B',
-    vip: true,
-    icon: <GraduationCap className="w-[19px] h-[19px]" />,
-  },
-  {
-    id: 'sure_shot',
-    path: '/sure-shot',
-    mode: 'sure_shot',
-    label: '👑 FINAL SET',
-    vip: true,
-    icon: <Crown className="w-[19px] h-[19px]" />,
+    id: 'home',
+    path: '/',
+    mode: 'decks',
+    label: 'হোম',
+    icon: <LayoutDashboard className="w-[19px] h-[19px]" />,
   },
   {
     id: 'do_or_die',
@@ -59,11 +42,25 @@ const NAV_ITEMS: BottomNavItem[] = [
     icon: <Flame className="w-[19px] h-[19px]" />,
   },
   {
-    id: 'home',
-    path: '/',
-    mode: 'decks',
-    label: 'হোম',
-    icon: <LayoutDashboard className="w-[19px] h-[19px]" />,
+    id: 'weekly',
+    path: '/weekly',
+    mode: 'weekly',
+    label: 'Weekly',
+    icon: <Calendar className="w-[19px] h-[19px]" />,
+  },
+  {
+    id: 'paper_final',
+    path: '/paper-final',
+    mode: 'paper_final',
+    label: 'Paper Final',
+    icon: <FileText className="w-[19px] h-[19px]" />,
+  },
+  {
+    id: 'archive',
+    path: '/archive',
+    mode: 'archive',
+    label: '📦 Archive',
+    icon: <Archive className="w-[19px] h-[19px]" />,
   },
   {
     id: 'account',

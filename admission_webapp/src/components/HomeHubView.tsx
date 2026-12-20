@@ -1,9 +1,6 @@
 import React from 'react';
 import {
-  Stethoscope,
-  GraduationCap,
-  Crown,
-  ShieldCheck,
+  Archive,
   Target,
   Sparkles,
   BookX,
@@ -145,118 +142,27 @@ export const HomeHubView: React.FC<HomeHubViewProps> = ({ activeTrack, onNavigat
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
-      {/* #1 TOP HERO LAUNCH CARD: MAT 2026-27 FINAL MASTER PACK */}
+      {/* COMPACT ARCHIVE BANNER: COMPLETED 2026 EXAMS (DU A, MAT, DU B) */}
       <button
-        onClick={() => onNavigate('/mat-final')}
-        className="w-full text-left relative overflow-hidden rounded-3xl border-2 border-emerald-400/80 bg-gradient-to-br from-slate-950 via-emerald-950/90 to-teal-950 text-white p-5 sm:p-7 shadow-2xl shadow-emerald-950/30 hover:scale-[1.005] active:scale-[0.995] transition-all cursor-pointer group"
+        onClick={() => onNavigate('/archive')}
+        className="w-full text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 hover:border-indigo-400 dark:hover:border-indigo-600 p-4 sm:p-5 shadow-xs transition-all cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-3"
       >
-        <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none" />
-        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 text-[11px] font-black">
-                <Stethoscope className="w-3.5 h-3.5" />
-                #1 FLAGSHIP VIP · MAT 2026-27
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-emerald-200 border border-emerald-400/35 text-[11px] font-bold">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Double-Blind Backtested
-              </span>
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <Archive className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
+              📦 2026 Exam Archive (DU A · MAT · DU B)
             </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-emerald-300">
-              🩺 MAT 2026-27 FINAL MASTER PACK • 120 MCQ + 170 Boosters
-            </h2>
-            <p className="text-xs sm:text-sm text-emerald-100/90 max-w-2xl leading-relaxed">
-              Bio 30 · Chem 25 · Phy 20 · Eng 15 · ২০২৬ হালনাগাদ GK 10 · মানবিক দক্ষতা 20 — প্রতিটি MCQ-তে 📚 Ref, 🔍 ৪-অপশন সিবলিং বিশ্লেষণ, ⚡ ট্র্যাপ এবং ১৭০টি র‍্যাপিড-ফায়ার বোল্ড-ফ্যাক্ট বুস্টার।
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              সমাপ্ত ৩টি পরীক্ষার আসল প্রশ্নপত্র (২২০ MCQ + ৪০ Written), সৎ অডিট রিপোর্ট ও পুরোনো VIP প্যাকসমূহ এক জায়গায় সংরক্ষিত।
             </p>
           </div>
-
-          <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-200/90">
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-emerald-400/35">120 MCQ</span>
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-emerald-400/35">170 Boosters</span>
-            </div>
-            <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg group-hover:translate-x-0.5 transition-transform">
-              MAT Final শুরু করো <ArrowRight className="w-4 h-4" />
-            </span>
-          </div>
         </div>
-      </button>
-
-      {/* #2 FLAGSHIP VIP LAUNCH CARD: DU 'KHA' (B UNIT) 2026-27 FINAL MASTER PACK */}
-      <button
-        onClick={() => onNavigate('/du-b-final')}
-        className="w-full text-left relative overflow-hidden rounded-3xl border-2 border-indigo-400/80 bg-gradient-to-br from-slate-950 via-indigo-950/90 to-violet-950 text-white p-5 sm:p-7 shadow-2xl shadow-indigo-950/30 hover:scale-[1.005] active:scale-[0.995] transition-all cursor-pointer group"
-      >
-        <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none" />
-        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-indigo-400 to-violet-300 text-slate-950 text-[11px] font-black">
-                <GraduationCap className="w-3.5 h-3.5" />
-                DU 'KHA' (B UNIT) 2026-27 VIP
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-indigo-200 border border-indigo-400/35 text-[11px] font-bold">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                530 Real QB Qs · 89.3% Coverage
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-indigo-300">
-              🎓 DU B UNIT FINAL MASTER PACK • 90 MCQ + 155 Matrix + 40 Written
-            </h2>
-            <p className="text-xs sm:text-sm text-indigo-100/90 max-w-2xl leading-relaxed">
-              বাংলা (NEW HSC 2026 + ব্যাকরণ + ২০ লিখিত) · English (DU-B Standard + ২০ লিখিত) · লাইভ-ভেরিফায়েড নভেম্বর ২০২৬ GK (৩০ MCQ + ৫৫ লাইন) · ১৮ ডিসেম্বর রাতের ৭-ঘণ্টার ফাইনাল স্প্রিন্ট।
-            </p>
-          </div>
-
-          <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-200/90">
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-indigo-400/35">90 MCQ</span>
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-indigo-400/35">40 Written</span>
-            </div>
-            <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-400 to-violet-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg group-hover:translate-x-0.5 transition-transform">
-              DU B Final শুরু করো <ArrowRight className="w-4 h-4" />
-            </span>
-          </div>
-        </div>
-      </button>
-
-      {/* FLAGSHIP VIP LAUNCH CARD: DU FINAL 1 MASTER SET */}
-      <button
-        onClick={() => onNavigate('/sure-shot')}
-        className="w-full text-left relative overflow-hidden rounded-3xl border-2 border-amber-400/70 bg-gradient-to-br from-slate-950 via-zinc-900 to-amber-950/60 text-white p-5 sm:p-7 shadow-2xl shadow-amber-900/25 hover:scale-[1.005] active:scale-[0.995] transition-all cursor-pointer group"
-      >
-        <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-amber-400/15 blur-3xl pointer-events-none" />
-        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-[11px] font-black">
-                <Crown className="w-3.5 h-3.5 fill-current" />
-                FLAGSHIP VIP • FINAL MASTER SET
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                NEW Higher Math [DU 25-26] + All PDFs & Banks
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-amber-300">
-              👑 DU FINAL 1 MASTER SET (60 MCQ + 16 Written)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              নতুন Higher Math 1st &amp; 2nd Paper Mastery PDF [DU 25-26], Physics, Chemistry, Biology Mastery PDF ও ভেরিফায়েড ব্যাংক থেকে সংকলিত ১টি আল্ট্রা-কিউরেটেড চূড়ান্ত মাস্টার সেট (৬০ MCQ + ১৬ লিখিত, + বোনাস সেট ২–৫) — প্রতিটি প্রশ্নে 📚 Ref, ⚡ ৫-সেকেন্ড ট্রিক ও ⚠️ ট্র্যাপসহ।
-            </p>
-          </div>
-
-          <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200/90">
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">60 MCQ</span>
-              <span className="px-2 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30">16 Written</span>
-            </div>
-            <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg group-hover:translate-x-0.5 transition-transform">
-              Master Set শুরু করো <ArrowRight className="w-4 h-4" />
-            </span>
-          </div>
-        </div>
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold shrink-0 group-hover:bg-indigo-600 transition-colors self-start sm:self-center">
+          Archive দেখো <ArrowRight className="w-3.5 h-3.5" />
+        </span>
       </button>
 
       {/* Hero Banner */}
