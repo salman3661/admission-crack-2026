@@ -263,8 +263,20 @@ export const AgriFinalView: React.FC = () => {
 
   const groupedMatrixChapters = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const groups: { chapter: string; facts: MatrixFact[] }[] = [];
-    const map = new Map<string, MatrixFact[]>();
+    const groups: {
+      chapter: string;
+      facts: MatrixFact[];
+      topics: { baseTitle: string; isFullOnly: boolean; facts: MatrixFact[] }[];
+    }[] = [];
+    const map = new Map<
+      string,
+      {
+        facts: MatrixFact[];
+        topics: { baseTitle: string; isFullOnly: boolean; facts: MatrixFact[] }[];
+        topicMap: Map<string, { baseTitle: string; isFullOnly: boolean; facts: MatrixFact[] }>;
+      }
+    >();
+
     for (const f of activeMatrixSubject.facts) {
       if (unmemorizedOnly && memorized[f.id]) continue;
       if (fullOnlyFilter && !f.is_full_only) continue;
@@ -277,11 +289,26 @@ export const AgriFinalView: React.FC = () => {
         continue;
       }
       if (!map.has(f.chapter)) {
-        const arr: MatrixFact[] = [];
-        map.set(f.chapter, arr);
-        groups.push({ chapter: f.chapter, facts: arr });
+        const entry = {
+          facts: [] as MatrixFact[],
+          topics: [] as { baseTitle: string; isFullOnly: boolean; facts: MatrixFact[] }[],
+          topicMap: new Map<string, { baseTitle: string; isFullOnly: boolean; facts: MatrixFact[] }>(),
+        };
+        map.set(f.chapter, entry);
+        groups.push({ chapter: f.chapter, facts: entry.facts, topics: entry.topics });
       }
-      map.get(f.chapter)!.push(f);
+      const chEntry = map.get(f.chapter)!;
+      chEntry.facts.push(f);
+
+      const baseTitle = f.title.replace(/\s*\(\d+\/\d+\)\s*$/, '').trim();
+      if (!chEntry.topicMap.has(baseTitle)) {
+        const tObj = { baseTitle, isFullOnly: f.is_full_only, facts: [] as MatrixFact[] };
+        chEntry.topicMap.set(baseTitle, tObj);
+        chEntry.topics.push(tObj);
+      }
+      const topicObj = chEntry.topicMap.get(baseTitle)!;
+      if (f.is_full_only) topicObj.isFullOnly = true;
+      topicObj.facts.push(f);
     }
     return groups;
   }, [activeMatrixSubject, unmemorizedOnly, fullOnlyFilter, searchQuery, memorized]);
@@ -321,8 +348,39 @@ export const AgriFinalView: React.FC = () => {
     setMemorized((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const toggleTopicMemorized = (factIds: string[]) => {
+    setMemorized((prev) => {
+      const allDone = factIds.every((id) => !!prev[id]);
+      const next = { ...prev };
+      for (const id of factIds) {
+        next[id] = !allDone;
+      }
+      return next;
+    });
+  };
+
   const toggleReveal = (id: string) => {
     setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  // Split a fact line into a bold visual cue + answer body for scannable option cards & self-test mode
+  const splitCueAndBody = (detail: string): { cue: string | null; body: string } => {
+    let inMath = false;
+    for (let i = 0; i < Math.min(detail.length, 48); i++) {
+      const ch = detail[i];
+      if (ch === '$') {
+        inMath = !inMath;
+        continue;
+      }
+      if (!inMath && (ch === ':' || ch === '=' || ch === '→' || ch === '⇒')) {
+        const left = detail.slice(0, i).trim();
+        const right = detail.slice(i + 1).trim();
+        if (left.length >= 2 && right.length >= 2) {
+          return { cue: `${left} ${ch}`, body: right };
+        }
+      }
+    }
+    return { cue: null, body: detail };
   };
 
   const tagStyle = (tag: string) => {
@@ -927,81 +985,173 @@ export const AgriFinalView: React.FC = () => {
             </div>
           </div>
 
-          {/* Chapter-Grouped Dense Bullet Cards */}
-          <div className="space-y-4">
+          {/* Chapter-Grouped Topic & Option-Style Visual Cards */}
+          <div className="space-y-5">
             {groupedMatrixChapters.length === 0 ? (
               <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">
                 এই ফিল্টারে কোনো ফ্যাক্ট বাকি নেই! 🎉
               </div>
             ) : (
-              groupedMatrixChapters.map((grp) => (
-                <div
-                  key={grp.chapter}
-                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs"
-                >
-                  <div className="px-4 py-2.5 bg-emerald-50/80 dark:bg-emerald-950/30 border-b border-emerald-200/60 dark:border-emerald-900/50 flex items-center justify-between">
-                    <h3 className="text-xs sm:text-sm font-black text-emerald-900 dark:text-emerald-300">
-                      📌 {grp.chapter}
-                    </h3>
-                    <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
-                      {grp.facts.length} ফ্যাক্ট
-                    </span>
-                  </div>
+              groupedMatrixChapters.map((grp) => {
+                const chMemCount = grp.facts.filter((f) => memorized[f.id]).length;
+                return (
+                  <div
+                    key={grp.chapter}
+                    className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs"
+                  >
+                    {/* Chapter Header */}
+                    <div className="px-4 py-3 bg-gradient-to-r from-emerald-50 via-teal-50/60 to-transparent dark:from-emerald-950/50 dark:via-teal-950/30 dark:to-transparent border-b border-emerald-200/70 dark:border-emerald-900/50 flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-xs sm:text-sm font-black text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5">
+                        <span>📌</span>
+                        <span>{grp.chapter}</span>
+                      </h3>
+                      <div className="flex items-center gap-2 text-[11px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                          {chMemCount}/{grp.facts.length} মুখস্থ
+                        </span>
+                        <span className="text-slate-500 dark:text-slate-400">
+                          {grp.topics.length} টপিক
+                        </span>
+                      </div>
+                    </div>
 
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
-                    {grp.facts.map((f) => {
-                      const isMem = !!memorized[f.id];
-                      const isHidden = selfTestMode && !revealedIds[f.id];
-                      return (
-                        <div
-                          key={f.id}
-                          className={`px-4 py-3 flex items-start justify-between gap-3 transition-colors ${
-                            isMem ? 'bg-emerald-50/40 dark:bg-emerald-950/15' : ''
-                          }`}
-                        >
+                    {/* Topic Cards inside Chapter */}
+                    <div className="p-3 sm:p-4 space-y-3.5 bg-slate-50/40 dark:bg-slate-950/30">
+                      {grp.topics.map((topic) => {
+                        const topicIds = topic.facts.map((f) => f.id);
+                        const topicMem = topic.facts.filter((f) => memorized[f.id]).length;
+                        const allTopicMem = topicMem === topic.facts.length && topic.facts.length > 0;
+                        const isMulti = topic.facts.length > 1;
+
+                        return (
                           <div
-                            onClick={() => selfTestMode && toggleReveal(f.id)}
-                            className={`space-y-1 flex-1 min-w-0 ${selfTestMode ? 'cursor-pointer' : ''}`}
-                          >
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
-                                • {f.title}
-                              </span>
-                              {f.is_full_only && (
-                                <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[9px] font-black">
-                                  FULL-SYLLABUS
-                                </span>
-                              )}
-                            </div>
-
-                            {isHidden ? (
-                              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
-                                <Eye className="w-3 h-3" /> উত্তর দেখতে ট্যাপ করো...
-                              </div>
-                            ) : (
-                              <p className="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
-                                <MathText text={f.detail} />
-                              </p>
-                            )}
-                          </div>
-
-                          <button
-                            onClick={() => toggleMemorized(f.id)}
-                            title={isMem ? 'মুখস্থ হয়েছে' : 'মুখস্থ মার্ক করো'}
-                            className={`w-7 h-7 rounded-xl border flex items-center justify-center shrink-0 transition-all cursor-pointer ${
-                              isMem
-                                ? 'bg-emerald-600 border-emerald-600 text-white'
-                                : 'bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-400 hover:border-emerald-500'
+                            key={`${grp.chapter}-${topic.baseTitle}`}
+                            className={`rounded-2xl border transition-all overflow-hidden ${
+                              allTopicMem
+                                ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-300/70 dark:border-emerald-800/70'
+                                : 'bg-white dark:bg-slate-900/90 border-slate-200/90 dark:border-slate-800'
                             }`}
                           >
-                            <Check className="w-4 h-4" />
-                          </button>
-                        </div>
-                      );
-                    })}
+                            {/* Topic Card Header */}
+                            <div className="px-3.5 py-2.5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                              <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                                <span className="inline-flex items-center justify-center w-5 h-5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-black shrink-0">
+                                  ⚡
+                                </span>
+                                <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug">
+                                  {topic.baseTitle}
+                                </span>
+                                {topic.isFullOnly && (
+                                  <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[9px] font-black tracking-wide">
+                                    FULL-SYLLABUS
+                                  </span>
+                                )}
+                              </div>
+
+                              <button
+                                onClick={() => toggleTopicMemorized(topicIds)}
+                                title={allTopicMem ? 'সব আনমার্ক করো' : 'এই টপিকের সব মার্ক করো'}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[10px] font-black border shrink-0 transition-all cursor-pointer ${
+                                  allTopicMem
+                                    ? 'bg-emerald-600 text-white border-emerald-600'
+                                    : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+                                }`}
+                              >
+                                <Check className="w-3 h-3" />
+                                <span>
+                                  {isMulti ? `${topicMem}/${topic.facts.length}` : allTopicMem ? 'মুখস্থ' : 'মার্ক'}
+                                </span>
+                              </button>
+                            </div>
+
+                            {/* Option-Style Visual Grid */}
+                            <div
+                              className={`p-2.5 sm:p-3 grid gap-2 ${
+                                isMulti ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                              }`}
+                            >
+                              {topic.facts.map((f, idx) => {
+                                const isMem = !!memorized[f.id];
+                                const isHidden = selfTestMode && !revealedIds[f.id];
+                                const optLetter = idx < 26 ? String.fromCharCode(65 + idx) : `${idx + 1}`;
+                                const { cue, body } = splitCueAndBody(f.detail);
+
+                                return (
+                                  <div
+                                    key={f.id}
+                                    onClick={() => (selfTestMode ? toggleReveal(f.id) : toggleMemorized(f.id))}
+                                    className={`group rounded-xl border p-2.5 sm:p-3 flex items-start gap-2.5 transition-all cursor-pointer select-none ${
+                                      isMem
+                                        ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-300/80 dark:border-emerald-700/80 shadow-2xs'
+                                        : 'bg-slate-50/70 dark:bg-slate-800/45 border-slate-200/80 dark:border-slate-700/70 hover:border-emerald-400/80 dark:hover:border-emerald-600/80 hover:bg-white dark:hover:bg-slate-800/80'
+                                    }`}
+                                  >
+                                    {/* Option Badge (A / B / C / D...) */}
+                                    <span
+                                      className={`w-6 h-6 rounded-lg text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                                        isMem
+                                          ? 'bg-emerald-600 text-white'
+                                          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 group-hover:border-emerald-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400'
+                                      }`}
+                                    >
+                                      {isMem ? <Check className="w-3.5 h-3.5" /> : optLetter}
+                                    </span>
+
+                                    {/* Option Content */}
+                                    <div className="flex-1 min-w-0 text-xs sm:text-[13px] leading-relaxed">
+                                      {isHidden ? (
+                                        <div className="space-y-1.5">
+                                          {cue && (
+                                            <div className="font-bold text-slate-800 dark:text-slate-100">
+                                              <MathText text={cue} />
+                                            </div>
+                                          )}
+                                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                                            <Eye className="w-3 h-3" /> উত্তর দেখতে ট্যাপ করো...
+                                          </div>
+                                        </div>
+                                      ) : cue ? (
+                                        <div className="text-slate-700 dark:text-slate-200">
+                                          <span className="font-extrabold text-slate-900 dark:text-white mr-1">
+                                            <MathText text={cue} />
+                                          </span>
+                                          <MathText text={body} />
+                                        </div>
+                                      ) : (
+                                        <div className="text-slate-700 dark:text-slate-200">
+                                          <MathText text={body} />
+                                        </div>
+                                      )}
+                                    </div>
+
+                                    {/* Dedicated memorize button when Self-Test is ON so tapping card reveals without toggling memorized */}
+                                    {selfTestMode && (
+                                      <button
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          toggleMemorized(f.id);
+                                        }}
+                                        title={isMem ? 'মুখস্থ হয়েছে' : 'মুখস্থ মার্ক করো'}
+                                        className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 transition-all cursor-pointer ${
+                                          isMem
+                                            ? 'bg-emerald-600 border-emerald-600 text-white'
+                                            : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-400 hover:border-emerald-500'
+                                        }`}
+                                      >
+                                        <Check className="w-3.5 h-3.5" />
+                                      </button>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         </div>
