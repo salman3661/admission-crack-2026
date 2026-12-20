@@ -149,7 +149,7 @@
       "chapter": "Physical World & Measurement (ভৌত জগৎ ও পরিমাপ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "তাপমাত্রা বাড়ালে অধপরিবাহীর রোধ-",
+      "question": "তাপমাত্রা বাড়ালে অর্ধপরিবাহীর রোধ—",
       "options": [
         "কমবে",
         "বৃদ্ধি পাবে",
@@ -166,11 +166,11 @@
       "chapter": "Physical World & Measurement (ভৌত জগৎ ও পরিমাপ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "একটি স্ক্রুূ গজের বৃত্তাকার স্কেলের ভাগ সংখ্যা 50 এবং পিচ এর মান mm হলে এর লঘিষ্ঠ ধ্রুবকের মান কত?",
+      "question": "একটি স্ক্রু গজের বৃত্তাকার স্কেলের ভাগ সংখ্যা 50 এবং পিচ এর মান 1 mm হলে এর লঘিষ্ঠ ধ্রুবকের মান কত?",
       "options": [
         "0.1 mm",
         "0.01 mm",
-        "0.2 mmi",
+        "0.2 mm",
         "0.02 mm"
       ],
       "correct_index": 3,
@@ -183,12 +183,12 @@
       "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "একট তরঙ্গের কম্পাঙ্ক 2 Hz হলে 2 মিনিটে কয়টি তরঙ্গ উৎপস্ন হবে?",
+      "question": "একটি তরঙ্গের কম্পাঙ্ক 2 Hz হলে 2 মিনিটে কয়টি তরঙ্গ উৎপন্ন হবে?",
       "options": [
-        "2 > 60",
-        "2 > 120",
-        "120/2",
-        "2/60"
+        "$2 \\times 60$",
+        "$2 \\times 120$",
+        "$120 / 2$",
+        "$2 / 60$"
       ],
       "correct_index": 1,
       "micro_concept": "PHY_WAVES_SOUND_DOPPLER_BEAT",
@@ -200,7 +200,7 @@
       "chapter": "Physics — General/Mixed",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "1101, = (?)10 ! !,",
+      "question": "$(1101)_2 = (?)_{10}$",
       "options": [
         "13",
         "14",
@@ -217,12 +217,12 @@
       "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "র্োধের ব্যাল্ডে যদি লাল, লাল, বাদামী রং থাকে তাহলে এর মান কত হবে?",
+      "question": "রোধের ব্যান্ডে যদি লাল, লাল, বাদামী রং থাকে তাহলে এর মান কত হবে?",
       "options": [
-        "240 0",
-        "470 `",
-        "220 !",
-        "450 0"
+        "$240\\,\\Omega$",
+        "$470\\,\\Omega$",
+        "$220\\,\\Omega$",
+        "$450\\,\\Omega$"
       ],
       "correct_index": 2,
       "micro_concept": "PHY_OTHER_UNMAPPED",
@@ -234,12 +234,12 @@
       "chapter": "Newtonian Mechanics (নিউটনিয়ান বলবিদ্যা)",
       "year_tag": "JnU 2024-25 (Shift-02)",
       "full_syllabus_only": false,
-      "question": "একটি সংরক্ষণশীল বল F⃗ এর জন্য কোন সম্পর্কটি সঠিক?",
+      "question": "একটি সংরক্ষণশীল বল $\\vec{F}$ এর জন্য কোন সম্পর্কটি সঠিক?",
       "options": [
-        "∇⃗·F⃗ = 0",
-        "∇⃗×F⃗ = 0",
-        "∇⃗·F⃗ ≠ 0",
-        "∇⃗×F⃗ ≠ 0"
+        "$\\vec{\\nabla} \\cdot \\vec{F} = 0$",
+        "$\\vec{\\nabla} \\times \\vec{F} = 0$",
+        "$\\vec{\\nabla} \\cdot \\vec{F} \\neq 0$",
+        "$\\vec{\\nabla} \\times \\vec{F} \\neq 0$"
       ],
       "correct_index": 1,
       "micro_concept": "PHY_VECTOR_DOT_CROSS_RESULTANT",
@@ -251,7 +251,7 @@
       "chapter": "Work, Energy & Power (কাজ, শক্তি ও ক্ষমতা)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "প্রতি সেকেল্ডে 10 L পানি 10 m উপরে তোলার জন্য অন্তত কত ক্ষমতার পাম্প দরকার?",
+      "question": "প্রতি সেকেন্ডে 10 L পানি 10 m উপরে তোলার জন্য অন্তত কত ক্ষমতার পাম্প দরকার?",
       "options": [
         "9.8 W",
         "98 W",
@@ -268,12 +268,12 @@
       "chapter": "Static Electricity (স্থির তড়িৎ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "খুব উচ্চ ফ্রিকোয়েনসিতে ধারক কি হিসেবে কাজ করে?",
+      "question": "খুব উচ্চ ফ্রিকোয়েন্সিতে ধারক কী হিসেবে কাজ করে?",
       "options": [
         "ওপেন সার্কিট",
-        "শট সার্কিট",
+        "শর্ট সার্কিট",
         "পরিবর্ধক",
-        "সেমিকণ্ডাকটর"
+        "সেমিকন্ডাক্টর"
       ],
       "correct_index": 1,
       "micro_concept": "PHY_WORK_ENERGY_POWER_SPRING",
@@ -285,12 +285,12 @@
       "chapter": "Structural Properties of Matter (পদার্থের গাঠনিক ধর্ম)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "ইয়ং এর দ্ি-চিড় পরীক্ষায় চিরগুলোর দূরত্ব অরধেক এবং চিড় ও পদার দূরত্ব দ্বিশুণ করা হসে ডোরা প্রসের কি হবে?",
+      "question": "ইয়ং-এর দ্বি-চিড় পরীক্ষায় চিড়গুলোর দূরত্ব অর্ধেক এবং চিড় ও পর্দার দূরত্ব দ্বিগুণ করা হলে ডোরা প্রস্থের কী হবে?",
       "options": [
         "দ্বিগুণ হবে",
-        "অধেক হবে ' ;",
+        "অর্ধেক হবে",
         "চারগুণ হবে",
-        "কোনটিই নয়"
+        "কোনটিই নয়"
       ],
       "correct_index": 2,
       "micro_concept": "PHY_KINEMATICS_LINEAR_MOTION",
@@ -302,12 +302,12 @@
       "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
       "year_tag": "JnU 2017-18",
       "full_syllabus_only": true,
-      "question": "একটি অগ্রগামী তরঙ্গের সমীকরণ y = 0.1 sin (100πt − 20π 17 x)হলে এর কম্পাংক কত?",
+      "question": "একটি অগ্রগামী তরঙ্গের সমীকরণ $y = 0.1\\sin(100\\pi t - \\frac{20\\pi}{17}x)$ হলে এর কম্পাঙ্ক কত?",
       "options": [
         "50 Hz",
         "100 Hz",
-        "50π Hz",
-        "100π Hz"
+        "$50\\pi$ Hz",
+        "$100\\pi$ Hz"
       ],
       "correct_index": 0,
       "micro_concept": "PHY_WAVES_SOUND_DOPPLER_BEAT",
@@ -319,12 +319,12 @@
       "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
       "year_tag": "JnU 2017-18",
       "full_syllabus_only": true,
-      "question": "mএর মান কত হলেA⃗⃗ = 2i̇̂ + mj̇̂ −5k̂: এবং B⃗⃗ = 3i̇̂ + 3j̇̂ −3k̂: পরস্পরের উপর লম্ব হবে?",
+      "question": "$m$-এর মান কত হলে $\\vec{A} = 2\\hat{i} + m\\hat{j} - 5\\hat{k}$ এবং $\\vec{B} = 3\\hat{i} + 3\\hat{j} - 3\\hat{k}$ পরস্পরের উপর লম্ব হবে?",
       "options": [
         "3",
         "−7",
         "5",
-        "কোনটিই নয়"
+        "কোনটিই নয়"
       ],
       "correct_index": 1,
       "micro_concept": "PHY_VECTOR_DOT_CROSS_RESULTANT",
@@ -336,12 +336,12 @@
       "chapter": "Newtonian Mechanics (নিউটনিয়ান বলবিদ্যা)",
       "year_tag": "JnU 2024-25 (Shift-03)",
       "full_syllabus_only": false,
-      "question": "কাজের মান শূন্য হবে যদি প্রযুক্ত বল ও সরণের মধ্যবর্তী কোণ-",
+      "question": "কাজের মান শূন্য হবে যদি প্রযুক্ত বল ও সরণের মধ্যবর্তী কোণ—",
       "options": [
-        "909",
-        "1809",
-        "09",
-        "3609"
+        "$90^\\circ$",
+        "$180^\\circ$",
+        "$0^\\circ$",
+        "$360^\\circ$"
       ],
       "correct_index": 0,
       "micro_concept": "PHY_KINEMATICS_LINEAR_MOTION",
@@ -353,12 +353,12 @@
       "chapter": "Current Electricity (চল তড়িৎ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "কমন অ্যামিটার অ্যাস্পিফায়ার ট্রানজিস্টার এর ইনপুট ও আউটপুট সিগন্যাল এর মধ্যে কত ডিগগি ফেজ পার্থক্য থাকে?",
+      "question": "কমন অ্যামিটার অ্যামপ্লিফায়ার ট্রানজিস্টরের ইনপুট ও আউটপুট সিগন্যালের মধ্যে কত ডিগ্রি ফেজ পার্থক্য থাকে?",
       "options": [
-        "09",
-        "1809",
-        "909",
-        "3609"
+        "$0^\\circ$",
+        "$180^\\circ$",
+        "$90^\\circ$",
+        "$360^\\circ$"
       ],
       "correct_index": 1,
       "micro_concept": "PHY_CURRENT_OHM_KIRCHHOFF_SHUNT",
@@ -370,12 +370,12 @@
       "chapter": "Atomic Model & Nuclear Physics (পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "হলোগ্রাফি তৈরিতে কোন রশ্মি ব্যবহৃত হয়?",
+      "question": "হলোগ্রাফি তৈরিতে কোন রশ্মি ব্যবহৃত হয়?",
       "options": [
         "ক্যাথোড রশ্মি",
         "গামা রশ্মি",
-        "লেজার রশি",
-        "একস রশ্মি"
+        "লেজার রশ্মি",
+        "এক্স রশ্মি"
       ],
       "correct_index": 2,
       "micro_concept": "PHY_NUCLEAR_RADIOACTIVITY_HALFLIFE",
@@ -387,12 +387,12 @@
       "chapter": "Physical World & Measurement (ভৌত জগৎ ও পরিমাপ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "একটি ব্যাটারির অভ্যন্তরীণ রোধ 1 ০. ভোল্টমিটার দিয়ে ব্যাটারির তড়িচ্চালক বল মাপলে 1% ত্রুটি পাওয়া যায় | ভোল্টমিটারের রোধ কত?",
+      "question": "একটি ব্যাটারির অভ্যন্তরীণ রোধ $1\\,\\Omega$। ভোল্টমিটার দিয়ে ব্যাটারির তড়িচ্চালক বল মাপলে $1\\%$ ত্রুটি পাওয়া যায়। ভোল্টমিটারের রোধ কত?",
       "options": [
-        "89 9",
-        "87 n",
-        "97 n",
-        "99 9"
+        "$89\\,\\Omega$",
+        "$87\\,\\Omega$",
+        "$97\\,\\Omega$",
+        "$99\\,\\Omega$"
       ],
       "correct_index": 3,
       "micro_concept": "PHY_CURRENT_OHM_KIRCHHOFF_SHUNT",
@@ -438,12 +438,12 @@
       "chapter": "Magnetic Effects & Magnetism (তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "জড়তার ভ্রামক সংক্রাস্ত সমান্তবাল অক্ষ উপপাদ্যের সমীকরণ হলো-",
+      "question": "জড়তার ভ্রামক সংক্রান্ত সমান্তরাল অক্ষ উপপাদ্যের সমীকরণ হলো—",
       "options": [
-        "Ic =1+ Mh'",
-        "1 = l৫ + Mhz",
-        "1=1;+M%h",
-        "Ic =1 + Mh'"
+        "$I_c = I + Mh^2$",
+        "$I = I_c + Mh^2$",
+        "$I = I_c + M^2h$",
+        "$I_c = I - Mh^2$"
       ],
       "correct_index": 1,
       "micro_concept": "PHY_ROTATIONAL_MOI_TORQUE",
@@ -455,14 +455,14 @@
       "chapter": "Gravitation & Gravity (মহাকর্ষ ও অভিকর্ষ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "পৃথিবীর ঘূর্ণন না থাকলে পৃথিবী পৃষ্ঠের কোনো স্থানে বস্তুর ওজন-",
+      "question": "পৃথিবীর ঘূর্ণন না থাকলে পৃথিবী পৃষ্ঠের কোনো স্থানে বস্তুর ওজন—",
       "options": [
         "বৃদ্ধি পাবে",
         "শূন্য হবে",
         "অসীম হবে",
         "অপরিবর্তিত থাকবে"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "micro_concept": "PHY_GRAVITATION_ESCAPE_SATELLITE",
       "repeat_strength": "8× in 10-Yr JnU"
     },
@@ -472,12 +472,12 @@
       "chapter": "Physics — General/Mixed",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "একটি গোলকের ভিতর 4 X 10-3 C চার্জ আছে গোলকের পৃষ্ঠে মোট বৈদ্যুতিক ফ্লাস্ক কত? (&.= 8.854 > 10-12 C2N-Im",
+      "question": "একটি গোলকের ভিতর $4 \\times 10^{-3}\\text{ C}$ চার্জ আছে। গোলকের পৃষ্ঠে মোট বৈদ্যুতিক ফ্লাক্স কত? ($\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ C}^2\\text{N}^{-1}\\text{m}^{-2}$)",
       "options": [
-        "4.5 > 108 Nm-C-1",
-        "4.5 X 10-৪ Nm-C-1",
-        "4.9 x 10 9 Nm-C-1",
-        "1.2 > 10-8 Nm-C-1"
+        "$4.5 \\times 10^8\\text{ Nm}^2\\text{C}^{-1}$",
+        "$4.5 \\times 10^{-8}\\text{ Nm}^2\\text{C}^{-1}$",
+        "$4.9 \\times 10^9\\text{ Nm}^2\\text{C}^{-1}$",
+        "$1.2 \\times 10^{-8}\\text{ Nm}^2\\text{C}^{-1}$"
       ],
       "correct_index": 0,
       "micro_concept": "PHY_ROTATIONAL_MOI_TORQUE",
@@ -491,10 +491,10 @@
       "full_syllabus_only": false,
       "question": "কোন বিক্রিয়ায় জাইমেস এনজাইম কার্যকরী?",
       "options": [
-        "Oil + H, কৃত্রিম ঘি",
-        "2H,02 2H,0 + 02",
-        "C,H1z06(a9) 2C,H5OH(aq) + 2C02 (g)",
-        "2N0,(g) + H,0(1) HNO; (aq) + HNO;(aq)"
+        "$\\text{Oil} + \\text{H}_2 \\rightarrow$ কৃত্রিম ঘি",
+        "$2\\text{H}_2\\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O} + \\text{O}_2$",
+        "$\\text{C}_6\\text{H}_{12}\\text{O}_6(aq) \\rightarrow 2\\text{C}_2\\text{H}_5\\text{OH}(aq) + 2\\text{CO}_2(g)$",
+        "$2\\text{NO}_2(g) + \\text{H}_2\\text{O}(l) \\rightarrow \\text{HNO}_3(aq) + \\text{HNO}_2(aq)$"
       ],
       "correct_index": 2,
       "micro_concept": "CHE_OTHER_UNMAPPED",
@@ -506,14 +506,14 @@
       "chapter": "Chemistry — General/Mixed",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "কোন কার্বোক্যাটায়নটি সবচেয়ে বেশি স্থিতিশীল?",
+      "question": "কোন কার্বোক্যাটায়নটি সবচেয়ে বেশি স্থিতিশীল?",
       "options": [
         "মিথাইল",
         "অ্যালাইল",
         "বেনজাইল",
         "ভিনাইল"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "micro_concept": "CHE_OTHER_UNMAPPED",
       "repeat_strength": "54× in 10-Yr JnU"
     },
@@ -523,14 +523,14 @@
       "chapter": "Chemical Changes (রাসায়নিক পরিবর্তন)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "কোন এসিডটির pKa এর মান সবচেয়ে বেশি?",
+      "question": "কোন এসিডটির $pK_a$-এর মান সবচেয়ে বেশি?",
       "options": [
-        "CH; COOH",
-        "Cl,CHCOOH",
-        "CICH_COOH",
-        "CoH5COOH"
+        "$\\text{CH}_3\\text{COOH}$",
+        "$\\text{Cl}_2\\text{CHCOOH}$",
+        "$\\text{ClCH}_2\\text{COOH}$",
+        "$\\text{C}_6\\text{H}_5\\text{COOH}$"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "micro_concept": "CHE_ACID_BASE_PH_PKA_BUFFER",
       "repeat_strength": "25× in 10-Yr JnU"
     },
@@ -540,11 +540,11 @@
       "chapter": "Chemical Changes (রাসায়নিক পরিবর্তন)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "0.5% NaOH জলীয় দ্রবণের pH কত?",
+      "question": "$0.5\\%$ $\\text{NaOH}$ জলীয় দ্রবণের $pH$ কত?",
       "options": [
+        "13.09",
         "12.5",
         "11.25",
-        "13.09",
         "10.23"
       ],
       "correct_index": 0,
@@ -557,12 +557,12 @@
       "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "কোলটি জারণ-বিজারণ বিক্রিয়া?",
+      "question": "কোনটি জারণ-বিজারণ বিক্রিয়া?",
       "options": [
-        "CaCO; + Heat Cao + COূ",
-        "NaOH + HCI NaCl + Hz0",
-        "CaFz 2AgNO; 2AgF + Ca(N0;)2",
-        "2H,$ + $0, 2H,0 + 3$"
+        "$\\text{CaCO}_3 + \\text{Heat} \\rightarrow \\text{CaO} + \\text{CO}_2$",
+        "$\\text{NaOH} + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$",
+        "$\\text{CaF}_2 + 2\\text{AgNO}_3 \\rightarrow 2\\text{AgF} + \\text{Ca(NO}_3)_2$",
+        "$2\\text{H}_2\\text{S} + \\text{SO}_2 \\rightarrow 2\\text{H}_2\\text{O} + 3\\text{S}$"
       ],
       "correct_index": 3,
       "micro_concept": "CHE_QUANT_REDOX_OXIDATION_STATE",
@@ -574,12 +574,12 @@
       "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "[Fe(CN) ]'- আয়নে কেন্দ্রীয় পরমাণর জারণ সংখ্যা ও সম্মিবেশ সংখ্যা হলো",
+      "question": "$[\\text{Fe(CN)}_6]^{4-}$ আয়নে কেন্দ্রীয় পরমাণুর জারণ সংখ্যা ও সন্নিবেশ সংখ্যা হলো—",
       "options": [
-        "+4,6",
-        "+2,=6",
-        "+2,6",
-        "2,  6"
+        "+4, 6",
+        "+2, −6",
+        "+2, 6",
+        "−2, 6"
       ],
       "correct_index": 2,
       "micro_concept": "CHE_QUANT_REDOX_OXIDATION_STATE",
@@ -591,12 +591,12 @@
       "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
       "year_tag": "JnU 2017-18",
       "full_syllabus_only": false,
-      "question": "H2SO4এর কেন্দ্রীয় পরমাণুর কোন প্রকার সংকরণ ঘটে?",
+      "question": "$\\text{H}_2\\text{SO}_4$-এর কেন্দ্রীয় পরমাণুর কোন প্রকার সংকরণ ঘটে?",
       "options": [
-        "sp2",
-        "sp3",
-        "sp3d",
-        "sp3d2"
+        "$sp^2$",
+        "$sp^3$",
+        "$sp^3d$",
+        "$sp^3d^2$"
       ],
       "correct_index": 1,
       "micro_concept": "CHE_BONDING_HYBRIDIZATION_VSEPR",
@@ -608,12 +608,12 @@
       "chapter": "Chemistry — General/Mixed",
       "year_tag": "JnU 2017-18",
       "full_syllabus_only": false,
-      "question": "নিম্নের কোন আয়নের ক্ষেত্রে দ্বিতীয় আয়নিকরণ শক্তি সর্বোচ্চ?",
+      "question": "নিম্নের কোন আয়নের ক্ষেত্রে দ্বিতীয় আয়নীকরণ শক্তি সর্বোচ্চ?",
       "options": [
-        "Na+",
-        "Li+",
-        "K+",
-        "Rb+"
+        "$\\text{Na}^+$",
+        "$\\text{Li}^+$",
+        "$\\text{K}^+$",
+        "$\\text{Rb}^+$"
       ],
       "correct_index": 1,
       "micro_concept": "CHE_BONDING_HYBRIDIZATION_VSEPR",
@@ -629,10 +629,10 @@
       "options": [
         "CO",
         "NO",
-        "PANI",
+        "PAN",
         "Hydrocarbon"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "micro_concept": "CHE_QUANT_MOLARITY_PPM_TITRATION",
       "repeat_strength": "13× in 10-Yr JnU"
     },
@@ -644,12 +644,12 @@
       "full_syllabus_only": false,
       "question": "কোনটি মেসো যৌগ?",
       "options": [
-        "2,3-বিউটেন ডাইতল",
-        "স্যাকটিক এসিড",
+        "2,3-বিউটেন ডাইঅল",
+        "ল্যাকটিক এসিড",
         "2-বিউটানল",
-        "1-প্রোপানস"
+        "1-প্রোপানল"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "micro_concept": "CHE_ORGANIC_ISOMERISM_CHIRAL_IUPAC",
       "repeat_strength": "12× in 10-Yr JnU"
     },
@@ -659,7 +659,7 @@
       "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
       "year_tag": "JnU 2024-25 (Shift-02)",
       "full_syllabus_only": false,
-      "question": "5% Na2CO3 দ্রবণের মোলারিটি কত?",
+      "question": "$5\\%$ $\\text{Na}_2\\text{CO}_3$ দ্রবণের মোলারিটি কত?",
       "options": [
         "0.74 M",
         "0.47 M",
@@ -676,12 +676,12 @@
       "chapter": "Chemistry — General/Mixed",
       "year_tag": "JnU 2024-25 (Shift-03)",
       "full_syllabus_only": false,
-      "question": "নিচের কোনটি কার্যকরী মূলক নয়?",
+      "question": "নিচের কোনটি কার্যকরী মূলক নয়?",
       "options": [
-        "=OH",
-        "-CH;",
-        "COOH",
-        "~NHz"
+        "$-\\text{OH}$",
+        "$-\\text{CH}_3$",
+        "$-\\text{COOH}$",
+        "$-\\text{NH}_2$"
       ],
       "correct_index": 1,
       "micro_concept": "CHE_ORGANIC_ISOMERISM_CHIRAL_IUPAC",
@@ -693,14 +693,14 @@
       "chapter": "Environmental Chemistry (পরিবেশ রসায়ন)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "স্থিতাবস্থায় কোন গ্যাসীয়   আয়নটির   সর্বাধিক অযুগ্ম  ইলেকট্র থাকবে? . :",
+      "question": "স্থিতাবস্থায় কোন গ্যাসীয় আয়নটির সর্বাধিক অযুগ্ম ইলেকট্রন থাকবে?",
       "options": [
-        "Cr3+",
-        "Co3+",
-        "Ni2+",
-        "Cu2+"
+        "$\\text{Cr}^{3+}$",
+        "$\\text{Co}^{3+}$",
+        "$\\text{Ni}^{2+}$",
+        "$\\text{Cu}^{2+}$"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "micro_concept": "CHE_QUANTUM_ORBITAL_ELECTRON_CONFIG",
       "repeat_strength": "9× in 10-Yr JnU"
     },
@@ -710,14 +710,14 @@
       "chapter": "Quantitative Chemistry (পরিমাণগত রসায়ন)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "WHO-এর মতে খাবার পানিতে আর্সেনিকের সহনীয় মাত্রা ppm?",
+      "question": "WHO-এর মতে খাবার পানিতে আর্সেনিকের সহনীয় মাত্রা কত ppm?",
       "options": [
         "0.05",
         "0.01",
         "0.005",
         "0.001"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "micro_concept": "CHE_ENV_POLLUTION_BOD_COD_OZONE",
       "repeat_strength": "7× in 10-Yr JnU"
     },
@@ -727,14 +727,14 @@
       "chapter": "Qualitative Chemistry (গুণগত রসায়ন)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "সম-সয়ন প্রভাবে বাফার দ্রবণের-",
+      "question": "সম-আয়ন প্রভাবে বাফার দ্রবণের—",
       "options": [
-        "দুর্বল ইলেকট্রোলাইটের দ্রাব্যতা হাস পায়",
-        "সবল ইলেকট্রোলাইটের দ্রাব্যতা হাস পায়",
+        "দুর্বল ইলেকট্রোলাইটের দ্রাব্যতা হ্রাস পায়",
+        "সবল ইলেকট্রোলাইটের দ্রাব্যতা হ্রাস পায়",
         "a ও b উভয়ই",
-        "কোনটিই নয়"
+        "কোনটিই নয়"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "micro_concept": "CHE_SOLUBILITY_KSP_CHROMATOGRAPHY",
       "repeat_strength": "7× in 10-Yr JnU"
     },
@@ -744,12 +744,12 @@
       "chapter": "Qualitative Chemistry (গুণগত রসায়ন)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "25°C তাপমাত্রায় পানিতে CaSO4-এর দ্রাব্যতা 0.68 g L^-1 হলে এর দ্রাব্যতার গুণফল কত?",
+      "question": "$25^\\circ\\text{C}$ তাপমাত্রায় পানিতে $\\text{CaSO}_4$-এর দ্রাব্যতা $0.68\\text{ g L}^{-1}$ হলে এর দ্রাব্যতার গুণফল কত?",
       "options": [
-        "2.5 × 10^-5 mol^2L^-2",
-        "3.5 × 10^-5 mol^2L^-2",
-        "1.25 × 10^-5 mol^2L^-2",
-        "3.75 × 10^-4 mol^2L^-2"
+        "$2.5 \\times 10^{-5}\\text{ mol}^2\\text{L}^{-2}$",
+        "$3.5 \\times 10^{-5}\\text{ mol}^2\\text{L}^{-2}$",
+        "$1.25 \\times 10^{-5}\\text{ mol}^2\\text{L}^{-2}$",
+        "$3.75 \\times 10^{-4}\\text{ mol}^2\\text{L}^{-2}$"
       ],
       "correct_index": 0,
       "micro_concept": "CHE_SOLUBILITY_KSP_CHROMATOGRAPHY",
@@ -761,12 +761,12 @@
       "chapter": "Chemistry — General/Mixed",
       "year_tag": "JnU 2017-18",
       "full_syllabus_only": false,
-      "question": "নিচের কোনটি কেন্দ্রাকর্ষী?",
+      "question": "নিচের কোনটি কেন্দ্রাকর্ষী (নিউক্লিওফাইল)?",
       "options": [
-        "NO(+/2)",
-        "NH3",
-        "BF3",
-        "H+"
+        "$\\text{NO}_2^+$",
+        "$\\text{NH}_3$",
+        "$\\text{BF}_3$",
+        "$\\text{H}^+$"
       ],
       "correct_index": 1,
       "micro_concept": "CHE_EQUILIBRIUM_KP_KC_LECHATELIER",
@@ -778,12 +778,12 @@
       "chapter": "Periodic Properties & Chemical Bonding (মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন)",
       "year_tag": "JnU 2016-17",
       "full_syllabus_only": false,
-      "question": "IR বর্ণালিতে অ্যালকোহলেরH বন্ধনযুক্তOH এর শোষণ ব্যান্ড– –",
+      "question": "IR বর্ণালিতে অ্যালকোহলের H-বন্ধনযুক্ত $-\\text{OH}$ এর শোষণ ব্যান্ড—",
       "options": [
-        "3500 –3700 cm−1",
-        "1260 –1410 cm−1",
-        "3200 –3600 cm−1",
-        "1040 –1150 cm−1"
+        "$3500 - 3700\\text{ cm}^{-1}$",
+        "$1260 - 1410\\text{ cm}^{-1}$",
+        "$3200 - 3600\\text{ cm}^{-1}$",
+        "$1040 - 1150\\text{ cm}^{-1}$"
       ],
       "correct_index": 2,
       "micro_concept": "CHE_ORGANIC_ALCOHOL_HALIDE_SN1_SN2",
@@ -797,10 +797,10 @@
       "full_syllabus_only": false,
       "question": "ফ্রেয়ন-12 এর সংকেত কোনটি?",
       "options": [
-        "CFgCl",
-        "CCl;F",
-        "CCl,Fূ",
-        "Fz ClC CCIF;"
+        "$\\text{CF}_3\\text{Cl}$",
+        "$\\text{CCl}_3\\text{F}$",
+        "$\\text{CCl}_2\\text{F}_2$",
+        "$\\text{F}_2\\text{ClC}-\\text{CClF}_2$"
       ],
       "correct_index": 2,
       "micro_concept": "CHE_ENV_POLLUTION_BOD_COD_OZONE",
@@ -829,12 +829,12 @@
       "chapter": "Trigonometry & Inverse Trig (ত্রিকোণমিতি)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "sin 3 sin-1 x) এর মান কত?",
+      "question": "$\\sin(3\\sin^{-1}x)$ এর মান কত?",
       "options": [
-        "3x - ;3",
-        "3x 4x3",
-        "4x3 _ 3x",
-        "3x    4x2"
+        "$3x - x^3$",
+        "$3x - 4x^3$",
+        "$4x^3 - 3x$",
+        "$3x + 4x^2$"
       ],
       "correct_index": 1,
       "micro_concept": "MAT_TRIG_RATIOS_IDENTITIES",
@@ -846,12 +846,12 @@
       "chapter": "Trigonometry & Inverse Trig (ত্রিকোণমিতি)",
       "year_tag": "JnU 2017-18",
       "full_syllabus_only": false,
-      "question": "tan 17° + tan 28° + tan 17° tan28°এর মান–",
+      "question": "$\\tan 17^\\circ + \\tan 28^\\circ + \\tan 17^\\circ\\tan 28^\\circ$ এর মান—",
       "options": [
         "1",
         "−1",
-        "√3",
-        "√31"
+        "$\\sqrt{3}$",
+        "$1/\\sqrt{3}$"
       ],
       "correct_index": 0,
       "micro_concept": "MAT_TRIG_RATIOS_IDENTITIES",
@@ -863,10 +863,10 @@
       "chapter": "Straight Lines (সরলরেখা)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "সিটি রেখা; x +y = 6,x-y = -2 এবংpx = y + 13 = ০ সমরেখ হলে p এর মান কত?",
+      "question": "তিনটি রেখা $x + y = 6$, $x - y = -2$ এবং $px - y + 13 = 0$ সমবিন্দু হলে $p$-এর মান কত?",
       "options": [
         "2",
-        "`",
+        "−2",
         "0",
         "1"
       ],
@@ -880,12 +880,12 @@
       "chapter": "Straight Lines (সরলরেখা)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "5 এর কোন মানের জন্য ui   2j +1 এবং Zui = cj   4k পরস্পর লম্ব হবে?",
+      "question": "$a$-এর কোন মানের জন্য $a\\hat{i} - 2\\hat{j} + \\hat{k}$ এবং $2a\\hat{i} - a\\hat{j} - 4\\hat{k}$ পরস্পর লম্ব হবে?",
       "options": [
-        "=2,1",
-        "4,1",
-        "~2, 1",
-        "4,1"
+        "−2, 1",
+        "4, 1",
+        "2, −1",
+        "−4, 1"
       ],
       "correct_index": 0,
       "micro_concept": "MAT_STRAIGHT_LINE_SLOPE_DIST",
@@ -897,10 +897,10 @@
       "chapter": "Higher Math — General/Mixed",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "X +1 এর গুরুমান (maximum value) কোলটি? : .",
+      "question": "$\\frac{x}{x^2 + 1}$ এর গুরুমান (maximum value) কোনটি?",
       "options": [
-        "2",
-        "-1",
+        "$1/2$",
+        "$-1/2$",
         "1",
         "2"
       ],
@@ -914,12 +914,12 @@
       "chapter": "Circle (বৃত্ত)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "a এবং b এর মান কত হলে ax- + Zbxy   Zy' + ৪x + 12y + 6 = 0 একটি বৃত্তের সমীকরণ হবে? হয: _{",
+      "question": "$a$ এবং $b$-এর মান কত হলে $ax^2 + 2bxy - 2y^2 + 8x + 12y + 6 = 0$ একটি বৃত্তের সমীকরণ হবে?",
       "options": [
-        "(-2,1)",
-        "(2,0)",
+        "(−2, 1)",
+        "(2, 0)",
         "(0, 2)",
-        "(=2,0)"
+        "(−2, 0)"
       ],
       "correct_index": 3,
       "micro_concept": "MAT_CIRCLE_TANGENT_CHORD",
@@ -931,7 +931,7 @@
       "chapter": "Circle (বৃত্ত)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "25x^2 + 16y^2 = 400 উপবৃত্তের উৎকেন্দ্রিকতা কত?",
+      "question": "$25x^2 + 16y^2 = 400$ উপবৃত্তের উৎকেন্দ্রিকতা কত?",
       "options": [
         "3/5",
         "4/5",
@@ -948,7 +948,7 @@
       "chapter": "Higher Math — General/Mixed",
       "year_tag": "JnU 2016-17",
       "full_syllabus_only": false,
-      "question": "একটি বস্তু উপর থেকে মুক্তভাবে4: সেকেন্ডে পড়ল ! বস্তুটি শেষের 2সেকেন্ডে কত ফুট পড়েছিল?",
+      "question": "একটি বস্তু উপর থেকে মুক্তভাবে 4 সেকেন্ডে পড়ল। বস্তুটি শেষের 2 সেকেন্ডে কত ফুট পড়েছিল?",
       "options": [
         "128 ft",
         "16 ft",
@@ -965,10 +965,10 @@
       "chapter": "Integration (যোগজীকরণ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "J0 Ix - 5|dx এর মান কত?",
+      "question": "$\\int_0^{10} |x - 5|\\,dx$ এর মান কত?",
       "options": [
         "5",
-        "25",
+        "15",
         "25",
         "50"
       ],
@@ -982,14 +982,14 @@
       "chapter": "Integration (যোগজীকরণ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "J_1_dx =? xInx",
+      "question": "$\\int \\frac{1}{x\\ln x}\\,dx = ?$",
       "options": [
-        "In(lnx) + c",
-        "1 +c Inx",
-        "Inx + c",
-        "xlnx + c"
+        "$\\ln|\\ln x| + c$",
+        "$\\frac{1}{\\ln x} + c$",
+        "$\\ln x + c$",
+        "$x\\ln x + c$"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "micro_concept": "MAT_INT_DEFINITE_INDEFINITE_AREA",
       "repeat_strength": "15× in 10-Yr JnU"
     },
@@ -999,11 +999,11 @@
       "chapter": "Differentiation (অন্তরীকরণ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "lim I\"(1+*) =? $ 0",
+      "question": "$\\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = ?$",
       "options": [
         "0",
         "0.5",
-        "1",
+        "−1",
         "1"
       ],
       "correct_index": 3,
@@ -1016,7 +1016,7 @@
       "chapter": "Permutations & Combinations (বিন্যাস ও সমাবেশ)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "MATHEMATICS শব্দটির বর্ণগুলোকে কত রকমে সাজানো যাবে যেখানে প্রথমে এবং শেষ স্থানে T পাকবে?",
+      "question": "MATHEMATICS শব্দটির বর্ণগুলোকে কত রকমে সাজানো যাবে যেখানে প্রথমে এবং শেষ স্থানে T থাকবে?",
       "options": [
         "10080",
         "9680",
@@ -1033,12 +1033,12 @@
       "chapter": "Higher Math — General/Mixed",
       "year_tag": "JnU 2024-25 (Shift-02)",
       "full_syllabus_only": false,
-      "question": "p এর কোন মানের জন্য px' + 3x + 4 = 0 সমীকরণের মূনবয় বাস্তব ও অসমান হবে?",
+      "question": "$p$-এর কোন মানের জন্য $px^2 + 3x + 4 = 0$ সমীকরণের মূলদ্বয় বাস্তব ও অসমান হবে?",
       "options": [
-        "p = 9",
-        "p < 16",
-        "p < '",
-        "p > ং"
+        "$p = 9/16$",
+        "$p < 9/16$",
+        "$p > 9/16$",
+        "$p < 16/9$"
       ],
       "correct_index": 1,
       "micro_concept": "MAT_POLYNOMIAL_QUADRATIC_ROOTS",
@@ -1050,12 +1050,12 @@
       "chapter": "Polynomials & Equations (বহুপদী ও বহুপদী সমীকরণ)",
       "year_tag": "JnU 2024-25 (Shift-03)",
       "full_syllabus_only": false,
-      "question": "যদি x2 _ ৪x + k = ০ এর একটি মূল 4 হয়, তাহলে অপর হবে",
+      "question": "যদি $x^2 - 8x + k = 0$ এর একটি মূল 4 হয়, তবে অপর মূলটি কত?",
       "options": [
-        "k = 4",
-        "4 k",
+        "−4",
+        "2",
         "4",
-        "~4"
+        "8"
       ],
       "correct_index": 2,
       "micro_concept": "MAT_POLYNOMIAL_QUADRATIC_ROOTS",
@@ -1067,12 +1067,12 @@
       "chapter": "Functions & Graphs (ফাংশন ও ফাংশনের লেখচিত্র)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "g(x) = √(1 - x^2) ফাংশনটির ডোমেইন কত?",
+      "question": "$g(x) = \\sqrt{1 - x^2}$ ফাংশনটির ডোমেইন কত?",
       "options": [
-        "(-∞, 1]",
-        "[-1, ∞)",
-        "[0, 1]",
-        "[-1, 1]"
+        "$(-\\infty, 1]$",
+        "$[-1, \\infty)$",
+        "$[0, 1]$",
+        "$[-1, 1]$"
       ],
       "correct_index": 3,
       "micro_concept": "MAT_FUNCTION_DOMAIN_RANGE_COMP",
@@ -1084,10 +1084,10 @@
       "chapter": "Differentiation (অন্তরীকরণ)",
       "year_tag": "JnU 2016-17",
       "full_syllabus_only": false,
-      "question": "x→π lim π−x সমান কত?",
+      "question": "$\\lim_{x \\to \\pi} \\frac{\\sin x}{\\pi - x}$ এর মান কত?",
       "options": [
-        "π",
-        "∞",
+        "$\\pi$",
+        "$\\infty$",
         "1",
         "0"
       ],
@@ -1101,12 +1101,12 @@
       "chapter": "Permutations & Combinations (বিন্যাস ও সমাবেশ)",
       "year_tag": "JnU 2017-18",
       "full_syllabus_only": true,
-      "question": "JAGANNATH[ শব্দটির বর্ণগুলোকে ‘দুটি Nপূর্বের জায়গায় সর্বদা থাকবে’-. এই শর্তে কতভাবে বিন্যাস্ত করা যায়?",
+      "question": "JAGANNATH শব্দটির বর্ণগুলোকে 'দুটি N পূর্বের জায়গায় সর্বদা থাকবে'— এই শর্তে কতভাবে বিন্যস্ত করা যায়?",
       "options": [
-        "7!",
-        "(7!/3!)",
-        "(7!/2!)",
-        "2!3!9!"
+        "$7!$",
+        "$7!/3!$",
+        "$7!/2!$",
+        "$2!3!9!$"
       ],
       "correct_index": 1,
       "micro_concept": "MAT_PERM_COMB_NCR",
@@ -1118,12 +1118,12 @@
       "chapter": "Circle (বৃত্ত)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "y2 = 4x + ৪y পরাবৃত্তের শীর্ষবিন্দুটির স্থানাঙ্ক কত?",
+      "question": "$y^2 = 4x + 8y$ পরাবৃত্তের শীর্ষবিন্দুর স্থানাঙ্ক কত?",
       "options": [
-        "(-4,4)",
-        "(4,4)",
-        "(4,>4)",
-        "(=4,~4)"
+        "(−4, 4)",
+        "(4, 4)",
+        "(4, −4)",
+        "(−4, −4)"
       ],
       "correct_index": 0,
       "micro_concept": "MAT_CONICS_PARABOLA_ELLIPSE_HYPERBOLA",
@@ -1135,12 +1135,12 @@
       "chapter": "Functions & Graphs (ফাংশন ও ফাংশনের লেখচিত্র)",
       "year_tag": "JnU 2024-25 (Shift-01)",
       "full_syllabus_only": true,
-      "question": "Y = a বিন্দুতে f(x) ফাংশনের গরিষ্ঠ মান থাকলে নিচের কোনটি সঠিক?",
+      "question": "$x = a$ বিন্দুতে $f(x)$ ফাংশনের গরিষ্ঠ মান থাকলে নিচের কোনটি সঠিক?",
       "options": [
-        "f(x) > 0",
-        "f'(x) > 0",
-        "f\"(a) > 0 '[;73",
-        "f\" (a) < 0"
+        "$f(a) > 0$",
+        "$f'(a) > 0$",
+        "$f''(a) > 0$",
+        "$f''(a) < 0$"
       ],
       "correct_index": 3,
       "micro_concept": "MAT_FUNCTION_DOMAIN_RANGE_COMP",
@@ -1152,7 +1152,7 @@
       "chapter": "Circle (বৃত্ত)",
       "year_tag": "JnU 2024-25 (Shift-03)",
       "full_syllabus_only": false,
-      "question": "y2 = 4x + 3y = 7 পরাবৃত্তের (parabola) উপকেন্দ্রিক দৈর্ঘ্য কত?",
+      "question": "$y^2 - 4x + 3y = 7$ পরাবৃত্তের (parabola) উপকেন্দ্রিক লম্বের দৈর্ঘ্য কত?",
       "options": [
         "8",
         "4",
@@ -1169,14 +1169,14 @@
       "chapter": "Biology — General/Mixed",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "মৌচাকের ফাটল ও ছিদ্র মেরামতের কাজে ব্যবহৃত হয় কোনটি?",
+      "question": "মৌচাকের ফাটল ও ছিদ্র মেরামতের কাজে ব্যবহৃত হয় কোনটি?",
       "options": [
         "ফেরোমন",
         "প্রোপোলিস",
         "মোম",
         "রয়েল জেলি"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "micro_concept": "BIO_OTHER_UNMAPPED",
       "repeat_strength": "41× in 10-Yr JnU"
     },
@@ -1188,12 +1188,12 @@
       "full_syllabus_only": false,
       "question": "প্রোটিন সংশ্লেষণের জন্য কোনটি প্রযোজ্য?",
       "options": [
-        "Ribosome + mRNA tRNA",
+        "Ribosome + mRNA + tRNA",
         "Mitochondria + Cristae + ETS",
-        "Chloroplast + Thylacoid + Granum",
-        "Lyzozyme + Enzyme + Granule"
+        "Chloroplast + Thylakoid + Granum",
+        "Lysosome + Enzyme + Granule"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "micro_concept": "BIO_CELL_ORGANELLES_DNA_RNA",
       "repeat_strength": "36× in 10-Yr JnU"
     },
@@ -1205,10 +1205,10 @@
       "full_syllabus_only": false,
       "question": "কোনটি এককোষী শৈবাল?",
       "options": [
-        "Chaia",
+        "Chara",
         "Ulva",
-        "Naviculu",
-        "Chqetophopara"
+        "Navicula",
+        "Chaetophora"
       ],
       "correct_index": 2,
       "micro_concept": "BIO_CELL_ORGANELLES_DNA_RNA",
@@ -1220,12 +1220,12 @@
       "chapter": "Biology — General/Mixed",
       "year_tag": "JnU 2017-18",
       "full_syllabus_only": false,
-      "question": "কোন আযনটি দেহ তরলের গুরুত্বপূর্ণ উপাদান?",
+      "question": "কোন আয়নটি দেহ তরলের গুরুত্বপূর্ণ উপাদান?",
       "options": [
-        "K+",
-        "N+",
-        "Na+",
-        "Ca+"
+        "$\\text{K}^+$",
+        "$\\text{N}^+$",
+        "$\\text{Na}^+$",
+        "$\\text{Ca}^{2+}$"
       ],
       "correct_index": 2,
       "micro_concept": "BIO_OTHER_UNMAPPED",
@@ -1254,10 +1254,10 @@
       "chapter": "Bryophyta, Pteridophyta & Gymnosperm/Angiosperm (উদ্ভিদ বৈচিত্র্য)",
       "year_tag": "JnU 2024-25 (Shift-03)",
       "full_syllabus_only": false,
-      "question": "নিচের কোনটি হেসপেরিডিয়াম (hesperidium) নাতীয়\"77",
+      "question": "নিচের কোনটি হেসপেরিডিয়াম (hesperidium) জাতীয় ফল?",
       "options": [
         "কাজু বাদাম",
-        "কমসা",
+        "কমলা",
         "নারকেল",
         "শসা"
       ],
@@ -1271,12 +1271,12 @@
       "chapter": "Cell & Its Structure (কোষ ও এর গঠন)",
       "year_tag": "JnU 2024-25 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "নিচের কোনটি ভাইরাসকে নিক্রিয় করতে পারে?",
+      "question": "নিচের কোনটি ভাইরাসকে নিষ্ক্রিয় করতে পারে?",
       "options": [
         "রাইবোসোম",
         "ইন্টারফেরন",
         "হরমোন",
-        "ব্যাকটেরিয়া"
+        "ব্যাকটেরিয়া"
       ],
       "correct_index": 1,
       "micro_concept": "BIO_MICROBES_VIRUS_BACTERIA_MALARIA",
@@ -1322,14 +1322,14 @@
       "chapter": "Blood & Circulation (রক্ত ও সংবহন)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "কোন হরমোন রক্তে সোডিয়ামের মাত্রা নিয়ন্ত্রণ করে?",
+      "question": "কোন হরমোন রক্তে সোডিয়ামের মাত্রা নিয়ন্ত্রণ করে?",
       "options": [
         "Renin",
         "Insulin",
-        "Aldosteron",
+        "Aldosterone",
         "Angiotensin"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "micro_concept": "BIO_HUMAN_BLOOD_HEART_CIRCULATION",
       "repeat_strength": "12× in 10-Yr JnU"
     },
@@ -1356,11 +1356,11 @@
       "chapter": "Biology — General/Mixed",
       "year_tag": "JnU 2015-16",
       "full_syllabus_only": false,
-      "question": "নিচের কোনটি সঠিকGenetic Code?",
+      "question": "নিচের কোনটি সঠিক Genetic Code?",
       "options": [
         "UAP PAT GCA",
         "AUG GUC CUA",
-        "AUG CUG DPAA",
+        "AUG CUG DAA",
         "AAA GGC CRC"
       ],
       "correct_index": 1,
@@ -1373,12 +1373,12 @@
       "chapter": "Biology — General/Mixed",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "কোন রাসায়নিক পদার্থ ক্ষরণের মাধ্যমে Hydra-র নেমাটোসিস্ট থলের ভেতরে অভিস্রবণিক চাপ বেড়ে যায়? ;. ,",
+      "question": "কোন রাসায়নিক পদার্থ ক্ষরণের মাধ্যমে Hydra-র নেমাটোসিস্ট থলের ভেতরে অভিস্রবণিক চাপ বেড়ে যায়?",
       "options": [
-        "Poly-B-glutinant",
-        "Poly-Y glutamate",
-        "Poly-Y-glutinant",
-        "Poly-B-glutamate"
+        "Poly-β-glutinant",
+        "Poly-γ-glutamate",
+        "Poly-γ-glutinant",
+        "Poly-β-glutamate"
       ],
       "correct_index": 1,
       "micro_concept": "BIO_HYDRA_GRASSHOPPER_RUI",
@@ -1390,14 +1390,14 @@
       "chapter": "Plant Physiology (উদ্ভিদ শারীরতত্ত্ব)",
       "year_tag": "JnU 2025-26 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "ঘাসফড়িং-এর শ্বসন অঙ্গে গ্যাস পরিবহণের প্রধান উপায় কোনট?",
+      "question": "ঘাসফড়িং-এর শ্বসন অঙ্গে গ্যাস পরিবহণের প্রধান উপায় কোনটি?",
       "options": [
-        "সক্রিয় পরিবহণ",
-        "হিমোলিঙ্ক সঞ্চালন",
+        "সক্রিয় পরিবহণ",
+        "হিমোলিম্ফ সঞ্চালন",
         "সরাসরি কলায় ব্যাপন",
         "প্রতিস্রোত কৌশল"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "micro_concept": "BIO_PLANT_PHYSIO_PHOTOSYNTHESIS_RESP",
       "repeat_strength": "7× in 10-Yr JnU"
     },
@@ -1424,14 +1424,14 @@
       "chapter": "Biology — General/Mixed",
       "year_tag": "JnU 2024-25 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "কোন প্রাণীতে স্যালটাটোরিয়াল পা পাওয়া যায়?",
+      "question": "কোন প্রাণীতে স্যালটাটোরিয়াল পা পাওয়া যায়?",
       "options": [
-        "বাদুর",
+        "বাদুড়",
         "ঘাসফড়িং",
         "মাকড়শা",
         "মৌমাছি"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "micro_concept": "BIO_HYDRA_GRASSHOPPER_RUI",
       "repeat_strength": "7× in 10-Yr JnU"
     },
@@ -1441,14 +1441,14 @@
       "chapter": "Animal Diversity & Hydra/Grasshopper/Rui (প্রাণীর বিভিন্নতা ও পরিচিতি)",
       "year_tag": "JnU 2024-25 (Shift-01)",
       "full_syllabus_only": false,
-      "question": "ভেলিজার লার্ভা (veliger larva) পাওয়া যায় কোন পর্বের প্রাণীতে?",
+      "question": "ভেলিজার লার্ভা (veliger larva) পাওয়া যায় কোন পর্বের প্রাণীতে?",
       "options": [
         "Nematoda",
         "Mollusca",
         "Annelida",
         "Chordata"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "micro_concept": "BIO_ANIMAL_DIVERSITY_PHYLA",
       "repeat_strength": "7× in 10-Yr JnU"
     },
@@ -1529,15 +1529,15 @@
       "chapter": "Vector (ভেক্টর)",
       "full_syllabus_only": false,
       "difficulty": "Tricky",
-      "question": "কোনটি সংরক্ষণশীল ভেক্টর ক্ষেত্র F⃗-এর অত্যাবশ্যকীয় শর্ত?",
+      "question": "কোনটি সংরক্ষণশীল ভেক্টর ক্ষেত্র $\\vec{F}$-এর অত্যাবশ্যকীয় শর্ত?",
       "options": [
-        "∇⃗ · F⃗ = 0",
-        "∇⃗ × F⃗ = 0",
-        "∇⃗ · F⃗ = 1",
-        "∇⃗ × F⃗ ≠ 0"
+        "$\\vec{\\nabla} \\cdot \\vec{F} = 0$",
+        "$\\vec{\\nabla} \\times \\vec{F} = 0$",
+        "$\\vec{\\nabla} \\cdot \\vec{F} = 1$",
+        "$\\vec{\\nabla} \\times \\vec{F} \\neq 0$"
       ],
       "correct_index": 1,
-      "analysis_4opt": "(b) সঠিক: সংরক্ষণশীল (অঘূর্ণনশীল) ক্ষেত্রের কার্ল শূন্য (∇⃗ × F⃗ = 0)। (a) সলিনয়েডাল ক্ষেত্রের শর্ত। (c) ও (d) অসংরক্ষণশীল/ভুল শর্ত।",
+      "analysis_4opt": "(b) সঠিক: সংরক্ষণশীল (অঘূর্ণনশীল) ক্ষেত্রের কার্ল শূন্য ($\\vec{\\nabla} \\times \\vec{F} = 0$)। (a) সলিনয়েডাল ক্ষেত্রের শর্ত। (c) ও (d) অসংরক্ষণশীল/ভুল শর্ত।",
       "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ২ (ভেক্টর)",
       "trap": "ডাইভারজেন্স শূন্য (সলিনয়েডাল) আর কার্ল শূন্য (সংরক্ষণশীল) গুলিয়ে ফেলা JnU-এর সবচেয়ে বড় ফাঁদ!"
     },
@@ -1547,7 +1547,7 @@
       "chapter": "Vector (ভেক্টর)",
       "full_syllabus_only": false,
       "difficulty": "Medium-Hard",
-      "question": "A⃗ = 2î + mĵ - 3k̂ এবং B⃗ = 3î - 2ĵ + 4k̂ ভেক্টরদ্বয় পরস্পর লম্ব হলে m-এর মান কত?",
+      "question": "$\\vec{A} = 2\\hat{i} + m\\hat{j} - 3\\hat{k}$ এবং $\\vec{B} = 3\\hat{i} - 2\\hat{j} + 4\\hat{k}$ ভেক্টরদ্বয় পরস্পর লম্ব হলে m-এর মান কত?",
       "options": [
         "-3",
         "+3",
@@ -1555,7 +1555,7 @@
         "+6"
       ],
       "correct_index": 0,
-      "analysis_4opt": "(a) সঠিক: A⃗·B⃗ = 0 ⇒ 6 - 2m - 12 = 0 ⇒ -2m = 6 ⇒ m = -3। (b) চিহ্ন ভুল করলে +3 আসে। (c), (d) 2 দিয়ে ভাগ না করার ভুল।",
+      "analysis_4opt": "(a) সঠিক: $\\vec{A} \\cdot \\vec{B} = 0$ ⇒ 6 - 2m - 12 = 0 ⇒ -2m = 6 ⇒ m = -3। (b) চিহ্ন ভুল করলে +3 আসে। (c), (d) 2 দিয়ে ভাগ না করার ভুল।",
       "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ২ (ভেক্টর)",
       "trap": "6 - 12 = -6 পক্ষান্তর করে চিহ্ন ভুল করলে +3 দাগানো হয়!"
     },
@@ -1627,7 +1627,7 @@
         "কাজ অসীম"
       ],
       "correct_index": 1,
-      "analysis_4opt": "(b) সঠিক: ΣF⃗ = ma⃗ = 0 ⇒ a⃗ = 0 (বেগ ধ্রুব, শূন্য হতে বাধ্য নয়)। (a) সমবেগে চলমান বস্তুতে বেগ অশূন্য। (c), (d) অযৌক্তিক।",
+      "analysis_4opt": "(b) সঠিক: Σ$\\vec{F}$ = m$\\vec{a}$ = 0 ⇒ $\\vec{a}$ = 0 (বেগ ধ্রুব, শূন্য হতে বাধ্য নয়)। (a) সমবেগে চলমান বস্তুতে বেগ অশূন্য। (c), (d) অযৌক্তিক।",
       "textbook_ref": "শাহজাহান তপন — পদার্থবিজ্ঞান ১ম পত্র, অধ্যায় ৪ (নিউটনিয়ান বলবিদ্যা)",
       "trap": "JnU 25-26-এ ঠিক এই প্রশ্নই এসেছিল — ‘বেগ শূন্য’ (a) সবচেয়ে বড় ফাঁদ!"
     },
@@ -2699,7 +2699,7 @@
       "chapter": "Vectors (ভেক্টর)",
       "full_syllabus_only": false,
       "difficulty": "Medium-Hard",
-      "question": "a⃗ = 2î + ĵ - 2k̂ ভেক্টরের ওপর b⃗ = î + 2ĵ + 2k̂ ভেক্টরের লম্ব অভিক্ষেপ কত?",
+      "question": "$\\vec{a}$ = 2$\\hat{i}$ + $\\hat{j}$ - 2$\\hat{k}$ ভেক্টরের ওপর $\\vec{b}$ = $\\hat{i}$ + 2$\\hat{j}$ + 2$\\hat{k}$ ভেক্টরের লম্ব অভিক্ষেপ কত?",
       "options": [
         "0",
         "1/3",
@@ -2707,7 +2707,7 @@
         "1"
       ],
       "correct_index": 0,
-      "analysis_4opt": "(a) সঠিক: অভিক্ষেপ = (a⃗·b⃗)/|a⃗| = (2 + 2 - 4)/3 = 0/3 = 0। (b), (c), (d) ডট গুণফলে চিহ্ন ভুল করলে আসে।",
+      "analysis_4opt": "(a) সঠিক: অভিক্ষেপ = ($\\vec{a}$·$\\vec{b}$)/|$\\vec{a}$| = (2 + 2 - 4)/3 = 0/3 = 0। (b), (c), (d) ডট গুণফলে চিহ্ন ভুল করলে আসে।",
       "textbook_ref": "এস. ইউ. আহাম্মদ — উচ্চতর গণিত ১ম পত্র, অধ্যায় ২ (ভেক্টর)",
       "trap": "যার ওপর অভিক্ষেপ চাওয়া হয় তার মান নিচে বসে — এখানে ডট গুণফলই শূন্য!"
     },
@@ -3819,7 +3819,7 @@
           {
             "id": "PC_P01",
             "keyword": "সংরক্ষণশীল বল (Conservative Force)",
-            "fact": "∇⃗ × F⃗ = 0 (কার্ল শূন্য); আর সলিনয়েডাল ক্ষেত্রের শর্ত ∇⃗ · F⃗ = 0 (ডাইভারজেন্স শূন্য)।",
+            "fact": "$\\vec{\\nabla} \\times \\vec{F} = 0$ (কার্ল শূন্য); আর সলিনয়েডাল ক্ষেত্রের শর্ত $\\vec{\\nabla} \\cdot \\vec{F} = 0$ (ডাইভারজেন্স শূন্য)।",
             "trap": "কার্ল ও ডাইভারজেন্স উল্টে ফেলা JnU 24-25-এর বড় ফাঁদ!"
           },
           {
@@ -3831,7 +3831,7 @@
           {
             "id": "PC_P03",
             "keyword": "লম্ব ভেক্টর ও একক ভেক্টর",
-            "fact": "লম্ব হলে A⃗·B⃗ = 0; সমান্তরাল হলে A⃗×B⃗ = 0; ইলেকট্রন ভোল্ট (eV) কাজের/শক্তির একক (1 eV = 1.6×10⁻¹⁹ J)।",
+            "fact": "লম্ব হলে $\\vec{A} \\cdot \\vec{B} = 0$; সমান্তরাল হলে $\\vec{A} \\times \\vec{B}$ = 0; ইলেকট্রন ভোল্ট (eV) কাজের/শক্তির একক (1 eV = 1.6×10⁻¹⁹ J)।",
             "trap": "eV কে বিভব বা আধানের একক ভেবে ভুল করা!"
           },
           {
@@ -3855,7 +3855,7 @@
           {
             "id": "PC_P06",
             "keyword": "বাহ্যিক বলের লব্ধি শূন্য (ΣF = 0)",
-            "fact": "ত্বরণ a⃗ = 0 (বেগ ধ্রুব থাকে, শূন্য হতে বাধ্য নয়) — JnU 25-26-এ সরাসরি এসেছে!",
+            "fact": "ত্বরণ $\\vec{a}$ = 0 (বেগ ধ্রুব থাকে, শূন্য হতে বাধ্য নয়) — JnU 25-26-এ সরাসরি এসেছে!",
             "trap": "বেগ শূন্য (v = 0) দাগানো সবচেয়ে বড় ফাঁদ!"
           },
           {
@@ -4111,7 +4111,7 @@
           {
             "id": "PC_M02",
             "keyword": "ভেক্টর অভিক্ষেপ ও লম্ব শর্ত",
-            "fact": "a⃗-এর ওপর b⃗-এর লম্ব অভিক্ষেপ = (a⃗·b⃗)/|a⃗|; লম্ব হলে a⃗·b⃗ = 0; সমতলীয় হলে [a⃗ b⃗ c⃗] = 0।",
+            "fact": "$\\vec{a}$-এর ওপর $\\vec{b}$-এর লম্ব অভিক্ষেপ = ($\\vec{a}$·$\\vec{b}$)/|$\\vec{a}$|; লম্ব হলে $\\vec{a}$·$\\vec{b}$ = 0; সমতলীয় হলে [$\\vec{a}$ $\\vec{b}$ $\\vec{c}$] = 0।",
             "trap": "যার ‘ওপর’ অভিক্ষেপ তার মান নিচে বসবে!"
           }
         ]

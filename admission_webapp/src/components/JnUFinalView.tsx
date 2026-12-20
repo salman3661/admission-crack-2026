@@ -20,6 +20,7 @@ import {
   ListChecks,
 } from 'lucide-react';
 import rawData from '../data/jnu_final_master_2026.json';
+import { MathText } from './MathText';
 
 type JnuSubject = 'Physics' | 'Chemistry' | 'Higher Math' | 'Biology';
 type PackTab = 'pack_b' | 'pack_a' | 'pack_c';
@@ -513,7 +514,7 @@ export const JnUFinalView: React.FC = () => {
                       </div>
 
                       <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
-                        {q.question}
+                        <MathText text={q.question} />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -543,7 +544,7 @@ export const JnUFinalView: React.FC = () => {
                               <span className="w-6 h-6 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-current/20 flex items-center justify-center text-xs font-black shrink-0">
                                 {OPT_LABELS[oi]}
                               </span>
-                              <span className="flex-1">{opt}</span>
+                              <span className="flex-1"><MathText text={opt} /></span>
                               {answered && oi === q.correct_index && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
                               {answered && oi === chosen && oi !== q.correct_index && <XCircle className="w-4 h-4 text-rose-600 shrink-0" />}
                             </button>
@@ -555,14 +556,14 @@ export const JnUFinalView: React.FC = () => {
                       {answered && (
                         <div className="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/60 p-3.5 space-y-2 text-sm">
                           <div className="font-bold text-indigo-900 dark:text-indigo-200">
-                            💡 ৪-অপশন বিশ্লেষণ: <span className="font-medium text-slate-800 dark:text-slate-200">{q.analysis_4opt}</span>
+                            💡 ৪-অপশন বিশ্লেষণ: <span className="font-medium text-slate-800 dark:text-slate-200"><MathText text={q.analysis_4opt} /></span>
                           </div>
                           <div className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                             📚 রেফারেন্স: {q.textbook_ref}
                           </div>
                           <div className="rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 px-3 py-2 text-xs sm:text-sm font-bold text-rose-800 dark:text-rose-200 flex items-start gap-2">
                             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
-                            <span>পরীক্ষার ফাঁদ: {q.trap}</span>
+                            <span>পরীক্ষার ফাঁদ: <MathText text={q.trap} /></span>
                           </div>
                         </div>
                       )}
@@ -689,7 +690,7 @@ export const JnUFinalView: React.FC = () => {
                             </span>
                             <span className="text-slate-500">{q.chapter}</span>
                           </div>
-                          <div className="text-base font-bold text-slate-900 dark:text-white">{q.question}</div>
+                          <div className="text-base font-bold text-slate-900 dark:text-white"><MathText text={q.question} /></div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {q.options.map((opt, oi) => {
                               let cls =
@@ -715,15 +716,15 @@ export const JnUFinalView: React.FC = () => {
                                   } ${cls}`}
                                 >
                                   <span className="font-black text-xs">{OPT_LABELS[oi]}.</span>
-                                  <span>{opt}</span>
+                                  <span><MathText text={opt} /></span>
                                 </button>
                               );
                             })}
                           </div>
                           {examSubmitted && (
                             <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 text-xs sm:text-sm space-y-1">
-                              <div className="font-semibold text-slate-800 dark:text-slate-200">💡 {q.analysis_4opt}</div>
-                              <div className="text-rose-700 dark:text-rose-300 font-bold">⚠️ ফাঁদ: {q.trap}</div>
+                              <div className="font-semibold text-slate-800 dark:text-slate-200">💡 <MathText text={q.analysis_4opt} /></div>
+                              <div className="text-rose-700 dark:text-rose-300 font-bold">⚠️ ফাঁদ: <MathText text={q.trap} /></div>
                             </div>
                           )}
                         </div>
@@ -794,7 +795,7 @@ export const JnUFinalView: React.FC = () => {
                   </div>
 
                   <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
-                    {q.question}
+                    <MathText text={q.question} />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -823,7 +824,7 @@ export const JnUFinalView: React.FC = () => {
                           <span className="w-6 h-6 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-current/20 flex items-center justify-center text-xs font-black shrink-0">
                             {OPT_LABELS[oi]}
                           </span>
-                          <span className="flex-1">{opt}</span>
+                          <span className="flex-1"><MathText text={opt} /></span>
                           {answered && oi === q.correct_index && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
                           {answered && oi === chosen && oi !== q.correct_index && <XCircle className="w-4 h-4 text-rose-600 shrink-0" />}
                         </button>
@@ -946,7 +947,7 @@ export const JnUFinalView: React.FC = () => {
                 {!cardFlipped ? (
                   <div className="my-auto py-8 text-center space-y-3">
                     <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">
-                      {currentCard.keyword}
+                      <MathText text={currentCard.keyword} />
                     </div>
                     <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                       মনে মনে সূত্র/তথ্যটি বলো, তারপর কার্ডে ট্যাপ করো
@@ -955,13 +956,13 @@ export const JnUFinalView: React.FC = () => {
                 ) : (
                   <div className="my-auto py-4 space-y-4">
                     <div className="text-sm font-black text-indigo-600 dark:text-indigo-400">
-                      {currentCard.keyword}
+                      <MathText text={currentCard.keyword} />
                     </div>
                     <div className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed">
-                      {currentCard.fact}
+                      <MathText text={currentCard.fact} />
                     </div>
                     <div className="rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 px-4 py-3 text-sm font-bold text-rose-800 dark:text-rose-200">
-                      ⚠️ ফাঁদ: {currentCard.trap}
+                      ⚠️ ফাঁদ: <MathText text={currentCard.trap} />
                     </div>
                   </div>
                 )}
@@ -1023,7 +1024,7 @@ export const JnUFinalView: React.FC = () => {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="text-lg sm:text-xl font-black text-indigo-700 dark:text-indigo-300">
-                      {idx + 1}. {c.keyword}
+                      {idx + 1}. <MathText text={c.keyword} />
                     </div>
                     {knownCards[c.id] && (
                       <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-black shrink-0">
@@ -1032,10 +1033,10 @@ export const JnUFinalView: React.FC = () => {
                     )}
                   </div>
                   <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
-                    → {c.fact}
+                    → <MathText text={c.fact} />
                   </div>
                   <div className="text-sm font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 rounded-xl px-3.5 py-2 border border-rose-200/70 dark:border-rose-900/50">
-                    ⚠️ ফাঁদ: {c.trap}
+                    ⚠️ ফাঁদ: <MathText text={c.trap} />
                   </div>
                 </div>
               ))}
