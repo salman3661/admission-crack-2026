@@ -41,13 +41,17 @@ interface PackAItem {
 
 interface PackBItem {
   id: string;
+  set_no: number;
   subject: JnuSubject;
   chapter: string;
+  cid?: string;
   full_syllabus_only: boolean;
   difficulty: string;
   question: string;
   options: string[];
   correct_index: number;
+  why_2026_27?: string;
+  shortcut_trick?: string;
   analysis_4opt: string;
   textbook_ref: string;
   trap: string;
@@ -116,7 +120,7 @@ const SUBJ_BN: Record<JnuSubject, string> = {
 };
 const OPT_LABELS = ['A', 'B', 'C', 'D'];
 
-const STORAGE_PACK_B = 'jnu_final_2026_pack_b_ans_v1';
+const STORAGE_PACK_B = 'jnu_final_2026_pack_b_3sets_v2';
 const STORAGE_PACK_A = 'jnu_final_2026_pack_a_ans_v1';
 const STORAGE_PACK_C_KNOWN = 'jnu_final_2026_pack_c_known_v1';
 
@@ -142,7 +146,8 @@ export const JnUFinalView: React.FC = () => {
   const [activePack, setActivePack] = useState<PackTab>('pack_b');
   const [showAudit, setShowAudit] = useState(false);
 
-  // Pack B state (Practice + 60-Min Exam Mode)
+  // Pack B state (3 Fresh Sets · Practice + 60-Min Exam Mode)
+  const [bSetNo, setBSetNo] = useState<1 | 2 | 3>(1);
   const [bSubject, setBSubject] = useState<JnuSubject>('Physics');
   const [bPracticeAns, setBPracticeAns] = useState<Record<string, number>>(() => loadMap(STORAGE_PACK_B));
   const [isExamMode, setIsExamMode] = useState(false);
@@ -208,8 +213,8 @@ export const JnUFinalView: React.FC = () => {
   }, [isExamMode, examStarted, examSubmitted]);
 
   const packBFiltered = useMemo(
-    () => DATA.pack_b_model.filter((q) => q.subject === bSubject),
-    [bSubject]
+    () => DATA.pack_b_model.filter((q) => (q.set_no || 1) === bSetNo && q.subject === bSubject),
+    [bSetNo, bSubject]
   );
 
   const examQuestions = useMemo(() => {
@@ -217,8 +222,8 @@ export const JnUFinalView: React.FC = () => {
       examTrack === 'math'
         ? ['Physics', 'Chemistry', 'Higher Math']
         : ['Physics', 'Chemistry', 'Biology'];
-    return DATA.pack_b_model.filter((q) => allowed.includes(q.subject));
-  }, [examTrack]);
+    return DATA.pack_b_model.filter((q) => (q.set_no || 1) === bSetNo && allowed.includes(q.subject));
+  }, [bSetNo, examTrack]);
 
   const examScore = useMemo(() => {
     let correct = 0;
@@ -387,7 +392,7 @@ export const JnUFinalView: React.FC = () => {
           }`}
         >
           <Sparkles className="w-4 h-4" />
-          <span>🎯 Pack B: ১২৮ ট্রিকি মডেল MCQ</span>
+          <span>🎯 Pack B: ৩৮৪ নতুন MCQ (৩ সেট)</span>
         </button>
         <button
           onClick={() => setActivePack('pack_a')}
@@ -429,7 +434,7 @@ export const JnUFinalView: React.FC = () => {
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                 }`}
               >
-                📖 প্র্যাকটিস মোড (১২৮ MCQ)
+                📖 প্র্যাকটিস মোড (৩৮৪ MCQ · ৩ সেট)
               </button>
               <button
                 onClick={() => setIsExamMode(true)}
@@ -446,7 +451,7 @@ export const JnUFinalView: React.FC = () => {
             {!isExamMode && (
               <div className="flex items-center gap-3 text-xs font-bold">
                 <span className="text-slate-600 dark:text-slate-300">
-                  সমাধান: <b className="text-indigo-600 dark:text-indigo-400">{bPracticeSolved}/128</b> · সঠিক:{' '}
+                  সমাধান: <b className="text-indigo-600 dark:text-indigo-400">{bPracticeSolved}/{DATA.pack_b_model.length}</b> · সঠিক:{' '}
                   <b className="text-emerald-600 dark:text-emerald-400">{bPracticeCorrect}</b>
                 </span>
                 {bPracticeSolved > 0 && (
@@ -461,13 +466,36 @@ export const JnUFinalView: React.FC = () => {
             )}
           </div>
 
+          {/* 3-SET SELECTOR (0% Past Copy · Next-Twist / Rotation / DU-MAT 26-27 Echo) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {([
+              { no: 1 as const, label: 'Set 1 · Next-Cycle Twists', sub: '২৪–২৬ টাইপের পরবর্তী ধাপ ও সিবলিং (১২৮ MCQ)' },
+              { no: 2 as const, label: 'Set 2 · Rotation & Traps', sub: 'Full-Syllabus রোটেশন ও নেতিবাচক ফাঁদ (১২৮ MCQ)' },
+              { no: 3 as const, label: 'Set 3 · DU/MAT 26–27 Echo', sub: '২৬–২৭ DU/MAT ট্রেন্ড + উদ্ভাস ট্রিকস (১২৮ MCQ)' },
+            ]).map((st) => (
+              <button
+                key={st.no}
+                disabled={isExamMode && examStarted && !examSubmitted}
+                onClick={() => setBSetNo(st.no)}
+                className={`text-left px-4 py-3 rounded-2xl border transition cursor-pointer disabled:opacity-50 ${
+                  bSetNo === st.no
+                    ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-500 ring-1 ring-indigo-400/50'
+                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                }`}
+              >
+                <div className="text-xs sm:text-sm font-black text-indigo-700 dark:text-indigo-300">{st.label}</div>
+                <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{st.sub}</div>
+              </button>
+            ))}
+          </div>
+
           {!isExamMode ? (
             <>
               {/* Subject Tabs (Phy 32 / Chem 32 / Math 32 / Bio 32) */}
               <div className="flex flex-wrap gap-2">
                 {SUBJECTS.map((s) => {
-                  const cnt = DATA.pack_b_model.filter((q) => q.subject === s).length;
-                  const done = DATA.pack_b_model.filter((q) => q.subject === s && bPracticeAns[q.id] !== undefined).length;
+                  const cnt = DATA.pack_b_model.filter((q) => (q.set_no || 1) === bSetNo && q.subject === s).length;
+                  const done = DATA.pack_b_model.filter((q) => (q.set_no || 1) === bSetNo && q.subject === s && bPracticeAns[q.id] !== undefined).length;
                   return (
                     <button
                       key={s}
@@ -554,7 +582,17 @@ export const JnUFinalView: React.FC = () => {
 
                       {/* Hidden 4-Option Solution Block (Only revealed AFTER answering!) */}
                       {answered && (
-                        <div className="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/60 p-3.5 space-y-2 text-sm">
+                        <div className="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/60 p-3.5 space-y-2.5 text-sm">
+                          {q.why_2026_27 && (
+                            <div className="rounded-lg bg-violet-100/80 dark:bg-violet-950/50 border border-violet-200 dark:border-violet-800/60 px-3 py-2 text-xs sm:text-sm font-bold text-violet-950 dark:text-violet-200">
+                              🎯 কেন ২০২৬–২৭ এ আসবে ও পার্থক্য: <span className="font-medium"><MathText text={q.why_2026_27} /></span>
+                            </div>
+                          )}
+                          {q.shortcut_trick && (
+                            <div className="rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 px-3 py-2 text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-200">
+                              ⚡ শর্টকাট ট্রিক: <span className="font-semibold"><MathText text={q.shortcut_trick} /></span>
+                            </div>
+                          )}
                           <div className="font-bold text-indigo-900 dark:text-indigo-200">
                             💡 ৪-অপশন বিশ্লেষণ: <span className="font-medium text-slate-800 dark:text-slate-200"><MathText text={q.analysis_4opt} /></span>
                           </div>
