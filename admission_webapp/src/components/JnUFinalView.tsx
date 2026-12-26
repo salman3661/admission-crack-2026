@@ -760,7 +760,13 @@ export const JnUFinalView: React.FC = () => {
                             })}
                           </div>
                           {examSubmitted && (
-                            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 text-xs sm:text-sm space-y-1">
+                            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 text-xs sm:text-sm space-y-1.5">
+                              {q.why_2026_27 && (
+                                <div className="font-semibold text-violet-900 dark:text-violet-200">🎯 কেন ২৬–২৭ এ আসবে: <MathText text={q.why_2026_27} /></div>
+                              )}
+                              {q.shortcut_trick && (
+                                <div className="font-semibold text-amber-900 dark:text-amber-200">⚡ শর্টকাট: <MathText text={q.shortcut_trick} /></div>
+                              )}
                               <div className="font-semibold text-slate-800 dark:text-slate-200">💡 <MathText text={q.analysis_4opt} /></div>
                               <div className="text-rose-700 dark:text-rose-300 font-bold">⚠️ ফাঁদ: <MathText text={q.trap} /></div>
                             </div>
@@ -1139,13 +1145,13 @@ export const JnUFinalView: React.FC = () => {
                         </span>
                       </div>
                       <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
-                        {e.question_2026}
+                        <MathText text={e.question_2026} />
                       </div>
                       <div className="text-base sm:text-lg font-black text-emerald-700 dark:text-emerald-300">
-                        ✅ সঠিক উত্তর: {e.exact_answer}
+                        ✅ সঠিক উত্তর: <MathText text={e.exact_answer} />
                       </div>
                       <div className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
-                        🎯 {e.jnu_echo_angle}
+                        🎯 <MathText text={e.jnu_echo_angle} />
                       </div>
                     </div>
                   ))}
