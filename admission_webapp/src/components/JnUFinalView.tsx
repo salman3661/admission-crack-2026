@@ -146,8 +146,8 @@ export const JnUFinalView: React.FC = () => {
   const [activePack, setActivePack] = useState<PackTab>('pack_b');
   const [showAudit, setShowAudit] = useState(false);
 
-  // Pack B state (3 Fresh Sets · Practice + 60-Min Exam Mode)
-  const [bSetNo, setBSetNo] = useState<1 | 2 | 3>(1);
+  // Pack B state (4 Fresh Sets · Practice + 60-Min Exam Mode)
+  const [bSetNo, setBSetNo] = useState<1 | 2 | 3 | 4>(4);
   const [bSubject, setBSubject] = useState<JnuSubject>('Physics');
   const [bPracticeAns, setBPracticeAns] = useState<Record<string, number>>(() => loadMap(STORAGE_PACK_B));
   const [isExamMode, setIsExamMode] = useState(false);
@@ -161,10 +161,10 @@ export const JnUFinalView: React.FC = () => {
   const [aSubject, setASubject] = useState<JnuSubject>('Physics');
   const [aAns, setAAns] = useState<Record<string, number>>(() => loadMap(STORAGE_PACK_A));
 
-  // Pack C state (1-Chapter-at-a-Time: Flip Flashcard vs Cheat-Sheet + Collapsed Echo Watchlist)
+  // Pack C state (Cheat-Sheet default + All Chapters option + Flip Flashcard toggle)
   const [cSubject, setCSubject] = useState<JnuSubject>('Physics');
-  const [cChapterIdx, setCChapterIdx] = useState(0);
-  const [cMode, setCMode] = useState<'flashcard' | 'cheatsheet'>('flashcard');
+  const [cChapterIdx, setCChapterIdx] = useState(-1);
+  const [cMode, setCMode] = useState<'flashcard' | 'cheatsheet'>('cheatsheet');
   const [cardIdx, setCardIdx] = useState(0);
   const [cardFlipped, setCardFlipped] = useState(false);
   const [knownCards, setKnownCards] = useState<Record<string, boolean>>(() => loadBoolMap(STORAGE_PACK_C_KNOWN));
@@ -245,9 +245,13 @@ export const JnUFinalView: React.FC = () => {
   );
 
   const cChapters = DATA.pack_c_matrix[cSubject] || [];
-  const safeChapterIdx = Math.min(cChapterIdx, Math.max(0, cChapters.length - 1));
+  const isAllChapters = cChapterIdx === -1;
+  const safeChapterIdx = isAllChapters ? 0 : Math.min(cChapterIdx, Math.max(0, cChapters.length - 1));
   const activeChapter = cChapters[safeChapterIdx];
-  const activeCards = activeChapter?.cards || [];
+  const activeCards = useMemo(
+    () => (isAllChapters ? cChapters.flatMap((ch) => ch.cards) : activeChapter?.cards || []),
+    [isAllChapters, cChapters, activeChapter]
+  );
   const safeCardIdx = Math.min(cardIdx, Math.max(0, activeCards.length - 1));
   const currentCard = activeCards[safeCardIdx];
 
@@ -267,7 +271,7 @@ export const JnUFinalView: React.FC = () => {
 
   const handleSelectCSubject = (s: JnuSubject) => {
     setCSubject(s);
-    setCChapterIdx(0);
+    setCChapterIdx(-1);
     setCardIdx(0);
     setCardFlipped(false);
   };
@@ -392,7 +396,7 @@ export const JnUFinalView: React.FC = () => {
           }`}
         >
           <Sparkles className="w-4 h-4" />
-          <span>🎯 Pack B: ৩৮৪ নতুন MCQ (৩ সেট)</span>
+          <span>🎯 Pack B: ৫১২ নতুন MCQ (৪ সেট)</span>
         </button>
         <button
           onClick={() => setActivePack('pack_a')}
@@ -434,7 +438,7 @@ export const JnUFinalView: React.FC = () => {
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                 }`}
               >
-                📖 প্র্যাকটিস মোড (৩৮৪ MCQ · ৩ সেট)
+                📖 প্র্যাকটিস মোড (৫১২ MCQ · ৪ সেট)
               </button>
               <button
                 onClick={() => setIsExamMode(true)}
@@ -466,9 +470,10 @@ export const JnUFinalView: React.FC = () => {
             )}
           </div>
 
-          {/* 3-SET SELECTOR (0% Past Copy · Next-Twist / Rotation / DU-MAT 26-27 Echo) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          {/* 4-SET SELECTOR (0% Past Copy · Next-Twist / Rotation / DU-MAT Echo / Core 1-Line Booster) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             {([
+              { no: 4 as const, label: '⭐ Set 4 · Core 1-Line Booster', sub: 'উদাহরণসহ সব ১-লাইন সূত্র ও সিবলিং (১২৮ MCQ)' },
               { no: 1 as const, label: 'Set 1 · Next-Cycle Twists', sub: '২৪–২৬ টাইপের পরবর্তী ধাপ ও সিবলিং (১২৮ MCQ)' },
               { no: 2 as const, label: 'Set 2 · Rotation & Traps', sub: 'Full-Syllabus রোটেশন ও নেতিবাচক ফাঁদ (১২৮ MCQ)' },
               { no: 3 as const, label: 'Set 3 · DU/MAT 26–27 Echo', sub: '২৬–২৭ DU/MAT ট্রেন্ড + উদ্ভাস ট্রিকস (১২৮ MCQ)' },
@@ -932,12 +937,22 @@ export const JnUFinalView: React.FC = () => {
             </div>
           </div>
 
-          {/* 1-Chapter-at-a-Time Chapter Selector Pills */}
+          {/* Chapter Selector Pills (+ All Chapters One-Page Option) */}
           <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
             <div className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              অধ্যায় নির্বাচন করো (একবারে ১টি অধ্যায় — পরিষ্কার ও ফোকাসড রিভিশন):
+              অধ্যায় নির্বাচন করো (অথবা সব অধ্যায় একসাথে চিট-শিট দেখো):
             </div>
             <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => handleSelectCChapter(-1)}
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition border cursor-pointer ${
+                  isAllChapters
+                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                    : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 hover:border-emerald-400'
+                }`}
+              >
+                📚 সব অধ্যায় একসাথে ({cChapters.reduce((acc, ch) => acc + ch.cards.length, 0)})
+              </button>
               {cChapters.map((ch, idx) => {
                 const knownInCh = ch.cards.filter((c) => knownCards[c.id]).length;
                 return (
@@ -945,7 +960,7 @@ export const JnUFinalView: React.FC = () => {
                     key={ch.chapter}
                     onClick={() => handleSelectCChapter(idx)}
                     className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border cursor-pointer flex items-center gap-1.5 ${
-                      safeChapterIdx === idx
+                      !isAllChapters && safeChapterIdx === idx
                         ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                         : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
                     }`}
@@ -1058,8 +1073,8 @@ export const JnUFinalView: React.FC = () => {
             </div>
           )}
 
-          {/* (b) CLEAN BIG-FONT CHAPTER CHEAT-SHEET (1 CHAPTER AT A TIME) */}
-          {cMode === 'cheatsheet' && activeChapter && (
+          {/* (b) CLEAN BIG-FONT CHAPTER CHEAT-SHEET (1 CHAPTER OR ALL CHAPTERS) */}
+          {cMode === 'cheatsheet' && (activeChapter || isAllChapters) && (
             <div className="space-y-3">
               {activeCards.map((c, idx) => (
                 <div
