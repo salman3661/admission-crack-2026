@@ -151,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 mt-0 pt-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200">
       {/* 1. TOP BAR */}
-      <div className="max-w-6xl mx-auto px-2.5 sm:px-4 h-12 sm:h-14 flex items-center justify-between gap-1 sm:gap-2 overflow-x-hidden">
+      <div className="max-w-6xl mx-auto px-2.5 sm:px-4 h-12 sm:h-14 flex items-center justify-between gap-1 sm:gap-2">
         {/* Logo */}
         <div
           onClick={() => onSelectMode('decks')}
@@ -174,7 +174,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Center: Track Switcher & Quick Feature Pills */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="hidden md:flex items-center gap-1.5 shrink-0">
           <div className="flex items-center bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs">
             <button
               onClick={() => onSelectTrack('varsity')}
@@ -414,7 +414,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* 1.5. 4-TIER ADMISSION ARCHITECTURE NAVIGATION STRIP (Fix 4: dynamic counts, no false hardcoded badges) */}
-      <div className="bg-slate-50/90 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div className="hidden md:block bg-slate-50/90 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800/80">
         <div className="max-w-6xl mx-auto px-2.5 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {[
             {

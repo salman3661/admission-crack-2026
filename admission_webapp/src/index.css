@@ -284,3 +284,11 @@
   fill: #ffffff !important;
   stroke: #ffffff !important;
 }
+
+/* Mobile safety: long text / math must never widen the page */
+main p, main span, main div, main li, main h1, main h2, main h3 { overflow-wrap: anywhere; }
+.katex-display, .katex { max-width: 100%; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 640px) {
+  main table { display: block; overflow-x: auto; }
+}
