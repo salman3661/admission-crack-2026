@@ -55,6 +55,8 @@ interface PackBItem {
   analysis_4opt: string;
   textbook_ref: string;
   trap: string;
+  rhombus_stars?: number;
+  double_verified?: boolean;
 }
 
 interface MatrixCard {
@@ -62,11 +64,14 @@ interface MatrixCard {
   keyword: string;
   fact: string;
   trap: string;
+  double_verified?: boolean;
 }
 
 interface MatrixChapter {
   chapter: string;
   full_syllabus_only: boolean;
+  rhombus_stars?: number;
+  double_verified?: boolean;
   cards: MatrixCard[];
 }
 
@@ -149,6 +154,7 @@ export const JnUFinalView: React.FC = () => {
   // Pack B state (4 Fresh Sets · Practice + 60-Min Exam Mode)
   const [bSetNo, setBSetNo] = useState<1 | 2 | 3 | 4>(4);
   const [bSubject, setBSubject] = useState<JnuSubject>('Physics');
+  const [only5StarB, setOnly5StarB] = useState<boolean>(false);
   const [bPracticeAns, setBPracticeAns] = useState<Record<string, number>>(() => loadMap(STORAGE_PACK_B));
   const [isExamMode, setIsExamMode] = useState(false);
   const [examTrack, setExamTrack] = useState<ExamTrack>('math');
@@ -213,8 +219,11 @@ export const JnUFinalView: React.FC = () => {
   }, [isExamMode, examStarted, examSubmitted]);
 
   const packBFiltered = useMemo(
-    () => DATA.pack_b_model.filter((q) => (q.set_no || 1) === bSetNo && q.subject === bSubject),
-    [bSetNo, bSubject]
+    () =>
+      DATA.pack_b_model.filter(
+        (q) => (q.set_no || 1) === bSetNo && q.subject === bSubject && (!only5StarB || q.double_verified)
+      ),
+    [bSetNo, bSubject, only5StarB]
   );
 
   const examQuestions = useMemo(() => {
@@ -496,8 +505,18 @@ export const JnUFinalView: React.FC = () => {
 
           {!isExamMode ? (
             <>
-              {/* Subject Tabs (Phy 32 / Chem 32 / Math 32 / Bio 32) */}
-              <div className="flex flex-wrap gap-2">
+              {/* Subject Tabs (Phy 32 / Chem 32 / Math 32 / Bio 32) + 5★ Quick Filter */}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => setOnly5StarB((v) => !v)}
+                  className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition border cursor-pointer ${
+                    only5StarB
+                      ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                      : 'bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 border-amber-300/70 dark:border-amber-700/60'
+                  }`}
+                >
+                  🔥 শুধু 5★ Must-Do
+                </button>
                 {SUBJECTS.map((s) => {
                   const cnt = DATA.pack_b_model.filter((q) => (q.set_no || 1) === bSetNo && q.subject === s).length;
                   const done = DATA.pack_b_model.filter((q) => (q.set_no || 1) === bSetNo && q.subject === s && bPracticeAns[q.id] !== undefined).length;
@@ -534,7 +553,12 @@ export const JnUFinalView: React.FC = () => {
                           </span>
                           <span className="text-slate-500 dark:text-slate-400 font-semibold">{q.chapter}</span>
                         </div>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {q.double_verified && (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-400/40 font-black text-[11px]">
+                              🔥 {q.rhombus_stars || 5}★ Double-Verified
+                            </span>
+                          )}
                           {q.full_syllabus_only && (
                             <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-black text-[11px]">
                               Full-Syl 26–27
@@ -667,7 +691,7 @@ export const JnUFinalView: React.FC = () => {
               ) : (
                 <>
                   {/* Sticky Exam Timer & Submit Bar */}
-                  <div className="sticky top-16 z-20 rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-lg flex flex-wrap items-center justify-between gap-3 border border-slate-700">
+                  <div className="sticky top-12 sm:top-14 z-20 rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-lg flex flex-wrap items-center justify-between gap-3 border border-slate-700">
                     <div className="flex items-center gap-3">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-600 font-black text-sm">
                         <Clock className="w-4 h-4" /> {fmtTime(secondsLeft)}
