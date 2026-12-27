@@ -142,11 +142,14 @@ export const AgriFinalView: React.FC = () => {
   });
 
   const [activeTab, setActiveTab] = useState<TabKey>('pack_b');
+  const [showAgriReport, setShowAgriReport] = useState<boolean>(false);
 
   // --- PACK B STATE (Set 1: 100 Core + Set 2: 100 Rhombus 5★ Untapped + 60-Min Exam Mode) ---
   const [bSetNo, setBSetNo] = useState<1 | 2>(1);
   const [only5StarB, setOnly5StarB] = useState<boolean>(false);
   const [subFilterB, setSubFilterB] = useState<string>('All');
+  const [pageB, setPageB] = useState<number>(0);
+  const PAGE_SIZE_B = 15;
   const [answersB, setAnswersB] = useState<Record<string, number>>(() => {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_PACK_B) || '{}');
@@ -238,6 +241,17 @@ export const AgriFinalView: React.FC = () => {
     if (only5StarB) list = list.filter((q) => q.double_verified);
     return list;
   }, [activeSetB, subFilterB, only5StarB]);
+
+  useEffect(() => {
+    setPageB(0);
+  }, [bSetNo, subFilterB, only5StarB, examMode]);
+
+  const totalPagesB = Math.max(1, Math.ceil(filteredB.length / PAGE_SIZE_B));
+  const safePageB = Math.min(pageB, totalPagesB - 1);
+  const visibleB = useMemo(
+    () => (examMode ? filteredB : filteredB.slice(safePageB * PAGE_SIZE_B, (safePageB + 1) * PAGE_SIZE_B)),
+    [examMode, filteredB, safePageB]
+  );
 
   const scoreB = useMemo(() => {
     let correct = 0;
@@ -462,112 +476,95 @@ export const AgriFinalView: React.FC = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-4 pt-3 pb-24 space-y-5">
-      {/* HERO VIP BANNER */}
-      <div className="rounded-3xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-lime-600 text-white p-5 sm:p-6 shadow-xl shadow-emerald-700/20 border border-lime-300/30">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-black tracking-wide">
-              <Sprout className="w-3.5 h-3.5 text-lime-200" />
-              <span>#1 VIP · AGRI CLUSTER 2026–27 MASTER PACK</span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight">
-              🌾 {DATA.title}
+    <div className="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-24 space-y-3.5">
+      {/* COMPACT CALM HEADER */}
+      <div className="rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 text-white px-4 py-3.5 shadow-md border border-emerald-500/30">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-base sm:text-xl font-black tracking-tight flex items-center gap-1.5">
+              <Sprout className="w-4 h-4 sm:w-5 sm:h-5 text-lime-300 shrink-0" />
+              <span className="truncate">কৃষি গুচ্ছ ২০২৬–২৭ ফাইনাল প্যাক</span>
             </h1>
-            <p className="text-xs sm:text-sm text-emerald-50/95 max-w-2xl">
-              {DATA.subtitle}
+            <p className="text-[11px] sm:text-xs text-emerald-100 mt-0.5">
+              ২ জানু ২০২৭ · ১০০ MCQ · ৬০ মি (৩৬ সে/প্রশ্ন) · −০.২৫
             </p>
           </div>
+          <button
+            onClick={() => setShowAgriReport((v) => !v)}
+            className="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold shrink-0 cursor-pointer flex items-center gap-1"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-lime-300" />
+            <span>{showAgriReport ? 'লুকাও' : 'মানবণ্টন'}</span>
+          </button>
+        </div>
 
-          <div className="flex flex-wrap gap-2 text-center">
-            <div className="px-3 py-1.5 rounded-2xl bg-black/20 backdrop-blur-xs border border-white/15">
-              <div className="text-[10px] text-lime-200 font-bold">Anti-Leak Ratio</div>
-              <div className="text-sm font-black flex items-center justify-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-lime-300" />
-                {DATA.backtest_proof.anti_leak_audit.ratio} ≤ 1.15
-              </div>
+        {showAgriReport && (
+          <div className="mt-3 pt-2.5 border-t border-white/20 space-y-2 text-[11px]">
+            <div className="flex flex-wrap gap-1.5 font-bold">
+              {DATA.manbonton.breakdown.map((b) => (
+                <span key={b.subject} className="px-2 py-0.5 rounded-lg bg-black/20 border border-white/15">
+                  {SUB_LABELS[b.subject]} {b.count}
+                </span>
+              ))}
             </div>
-            <div className="px-3 py-1.5 rounded-2xl bg-black/20 backdrop-blur-xs border border-white/15">
-              <div className="text-[10px] text-lime-200 font-bold">Blind Backtest</div>
-              <div className="text-sm font-black">51.6 → 61.0 → 65.3%</div>
+            <div className="text-emerald-100/90 leading-relaxed">
+              📊 ১১ বছর (১,৮৯০ প্রশ্ন) + Rhombus (৯ PDF) + উদ্ভাস ৩৬-সেকেন্ড শর্টকাট মিলিয়ে তৈরি · 0% কপি · Anti-Leak {DATA.backtest_proof.anti_leak_audit.ratio} ≤ 1.15। পড়ার ক্রম: <b>১) নোট (Pack C) → ২) মডেল 5★ (Pack B) → ৩) রিপিট (Pack A)</b>।
             </div>
           </div>
-        </div>
-
-        {/* Locked 25-26 Manbonton Bar */}
-        <div className="mt-4 pt-3 border-t border-white/20 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-          <span className="px-2 py-0.5 rounded-lg bg-white/20">মানবণ্টন (১০০ MCQ · ৬০ মি · −০.২৫):</span>
-          {DATA.manbonton.breakdown.map((b) => (
-            <span key={b.subject} className="px-2 py-0.5 rounded-lg bg-black/15 border border-white/15">
-              {SUB_LABELS[b.subject]} {b.count}
-            </span>
-          ))}
-        </div>
+        )}
       </div>
 
-      {/* 3 MAIN SUB-TABS */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+      {/* CLEAN 1-ROW 3-TAB SWITCHER */}
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
         <button
           onClick={() => setActiveTab('pack_b')}
-          className={`p-3 rounded-2xl text-left border transition-all cursor-pointer active:scale-[0.99] ${
+          className={`py-2.5 px-2 sm:px-3 rounded-2xl text-center border transition-all cursor-pointer active:scale-[0.98] ${
             activeTab === 'pack_b'
-              ? 'bg-gradient-to-r from-emerald-600 to-lime-600 text-white border-emerald-400 shadow-lg shadow-emerald-600/20'
-              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-emerald-400'
+              ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
           }`}
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-black flex items-center gap-1.5">
-              <Target className="w-4 h-4" /> 🎯 Pack B: 200 Model MCQs (২ সেট)
-            </span>
-            <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${activeTab === 'pack_b' ? 'bg-white/20' : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'}`}>
-              Set {bSetNo}: {scoreB.attempted}/100
-            </span>
+          <div className="text-xs sm:text-sm font-black flex items-center justify-center gap-1">
+            <Target className="w-3.5 h-3.5 shrink-0" />
+            <span>মডেল (২০০)</span>
           </div>
-          <p className={`text-[11px] mt-1 ${activeTab === 'pack_b' ? 'text-emerald-50' : 'text-slate-500 dark:text-slate-400'}`}>
-            Set 1 (১১-বছর) + 🔥 Set 2 (Rhombus 5★ Untapped) · ৬০ মি এক্সাম
-          </p>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('pack_a')}
-          className={`p-3 rounded-2xl text-left border transition-all cursor-pointer active:scale-[0.99] ${
-            activeTab === 'pack_a'
-              ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white border-teal-400 shadow-lg shadow-teal-600/20'
-              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-teal-400'
-          }`}
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-black flex items-center gap-1.5">
-              <Repeat className="w-4 h-4" /> 🔁 Pack A: Repeat Vault (60)
-            </span>
-            <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${activeTab === 'pack_a' ? 'bg-white/20' : 'bg-teal-500/10 text-teal-700 dark:text-teal-300'}`}>
-              {scoreA.attempted}/60
-            </span>
+          <div className={`text-[10px] mt-0.5 font-semibold ${activeTab === 'pack_b' ? 'text-emerald-100' : 'text-slate-500 dark:text-slate-400'}`}>
+            Set {bSetNo}: {scoreB.attempted}/100
           </div>
-          <p className={`text-[11px] mt-1 ${activeTab === 'pack_a' ? 'text-teal-50' : 'text-slate-500 dark:text-slate-400'}`}>
-            সর্বাধিক রিপিট হওয়া আসল কৃষি বিগত প্রশ্ন (হুবহু অপশনসহ)
-          </p>
         </button>
 
         <button
           onClick={() => setActiveTab('pack_c')}
-          className={`p-3 rounded-2xl text-left border transition-all cursor-pointer active:scale-[0.99] ${
+          className={`py-2.5 px-2 sm:px-3 rounded-2xl text-center border transition-all cursor-pointer active:scale-[0.98] ${
             activeTab === 'pack_c'
-              ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white border-amber-400 shadow-lg shadow-amber-600/20'
-              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-amber-400'
+              ? 'bg-amber-600 text-white border-amber-500 shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
           }`}
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-black flex items-center gap-1.5">
-              <Flame className="w-4 h-4" /> 🔥 Pack C: Matrix + Echo
-            </span>
-            <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${activeTab === 'pack_c' ? 'bg-white/20' : 'bg-amber-500/10 text-amber-700 dark:text-amber-300'}`}>
-              {totalMemorizedCount}/{DATA.pack_c.total_facts}
-            </span>
+          <div className="text-xs sm:text-sm font-black flex items-center justify-center gap-1">
+            <Flame className="w-3.5 h-3.5 shrink-0" />
+            <span>নোট ({DATA.pack_c.total_facts})</span>
           </div>
-          <p className={`text-[11px] mt-1 ${activeTab === 'pack_c' ? 'text-amber-50' : 'text-slate-500 dark:text-slate-400'}`}>
-            {DATA.pack_c.total_facts} ডিসক্রিমিনেটর ফ্যাক্ট + ২৫টি ২০২৬–২৭ ইকো
-          </p>
+          <div className={`text-[10px] mt-0.5 font-semibold ${activeTab === 'pack_c' ? 'text-amber-100' : 'text-slate-500 dark:text-slate-400'}`}>
+            মুখস্থ: {totalMemorizedCount}
+          </div>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('pack_a')}
+          className={`py-2.5 px-2 sm:px-3 rounded-2xl text-center border transition-all cursor-pointer active:scale-[0.98] ${
+            activeTab === 'pack_a'
+              ? 'bg-teal-600 text-white border-teal-500 shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
+          }`}
+        >
+          <div className="text-xs sm:text-sm font-black flex items-center justify-center gap-1">
+            <Repeat className="w-3.5 h-3.5 shrink-0" />
+            <span>রিপিট (৬০)</span>
+          </div>
+          <div className={`text-[10px] mt-0.5 font-semibold ${activeTab === 'pack_a' ? 'text-teal-100' : 'text-slate-500 dark:text-slate-400'}`}>
+            সমাধান: {scoreA.attempted}/60
+          </div>
         </button>
       </div>
 
@@ -732,17 +729,9 @@ export const AgriFinalView: React.FC = () => {
             </div>
           )}
 
-          {/* Honest Data & Freshness Proof Banner */}
-          <div className="rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/60 px-4 py-3 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-            <span className="font-black text-emerald-800 dark:text-emerald-300">
-              📊 ডেটা-ভিত্তিক সৎ নোট (০% কপি · Double-Verified):
-            </span>{' '}
-            Set 1 (১০০ MCQ) = ১১ বছরের হাই-রিপিট Next-Rotation; Set 2 (১০০ MCQ) = Rhombus Agri Final Suggestion-এর ৭২টি Untapped ও 5★ অধ্যায় (কনিক, তড়িৎ রসায়ন, English Inversion/Subjunctive/Preposition/Literature সহ)। সর্বোচ্চ কভারেজের জন্য <strong>Set 1 + Set 2 + Pack A + Pack C</strong> একসাথে পড়ো।
-          </div>
-
-          {/* Question Cards */}
+          {/* Question Cards (15 per page in Practice Mode for zero overwhelm) */}
           <div className="space-y-3">
-            {filteredB.map((q) => {
+            {visibleB.map((q) => {
               const picked = answersB[q.id];
               const isAnswered = picked !== undefined;
               const reveal = examMode ? examSubmitted : showAllB || isAnswered;
@@ -867,6 +856,34 @@ export const AgriFinalView: React.FC = () => {
               );
             })}
           </div>
+
+          {!examMode && totalPagesB > 1 && (
+            <div className="flex items-center justify-between gap-2 pt-2">
+              <button
+                disabled={safePageB === 0}
+                onClick={() => {
+                  setPageB((p) => Math.max(0, p - 1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="px-4 py-2.5 rounded-xl text-xs font-black bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 cursor-pointer"
+              >
+                ← আগের ১৫টি
+              </button>
+              <span className="text-xs font-black text-slate-600 dark:text-slate-300">
+                পৃষ্ঠা {safePageB + 1} / {totalPagesB} ({filteredB.length} প্রশ্ন)
+              </span>
+              <button
+                disabled={safePageB >= totalPagesB - 1}
+                onClick={() => {
+                  setPageB((p) => Math.min(totalPagesB - 1, p + 1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="px-4 py-2.5 rounded-xl text-xs font-black bg-emerald-600 text-white disabled:opacity-40 cursor-pointer"
+              >
+                পরের ১৫টি →
+              </button>
+            </div>
+          )}
         </div>
       )}
 

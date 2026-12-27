@@ -7593,7 +7593,7 @@
     }
   ],
   "pack_c": {
-    "total_facts": 468,
+    "total_facts": 475,
     "subjects": [
       {
         "id": "biology",
@@ -9149,6 +9149,15 @@
             "detail": "অ্যামাইটোসিস = প্রত্যক্ষ বিভাজন (ব্যাকটেরিয়া, ইস্ট)। কোলচিসিন স্পিন্ডল তন্তু গঠন বাধা দিয়ে পলিপ্লয়েডি ঘটায়। কোষচক্রের S দশায় DNA অনুলিপন হয়।",
             "is_full_only": false,
             "double_verified": true
+          },
+          {
+            "id": "PC_BIO_173",
+            "num": 173,
+            "chapter": "Bot Ch-04: অণুজীব",
+            "title": "উদ্ভাস ৩৬-সেকেন্ড শর্টকাট: উপকারী ব্যাকটেরিয়া",
+            "detail": "দই তৈরি: Lactobacillus; পাটের আঁশ ছাড়ানো: Clostridium; নাইট্রিফিকেশন: Nitrosomonas/Nitrococcus ($\\text{NH}_3 \\to \\text{NO}_2^-$) এবং Nitrobacter ($\\text{NO}_2^- \\to \\text{NO}_3^-$)।",
+            "is_full_only": false,
+            "double_verified": true
           }
         ]
       },
@@ -9687,6 +9696,15 @@
             "chapter": "Chem 2nd Ch-04: তড়িৎ রসায়ন",
             "title": "প্রমাণ হাইড্রোজেন তড়িৎদ্বার (SHE) ও ফুয়েল সেল",
             "detail": "SHE-এর বিভব $0.00\\text{ V}$ ($25^\\circ\\text{C}$, $1\\text{ atm } \\text{H}_2$, $1\\text{ M H}^+$)। $\\text{H}_2$-$\\text{O}_2$ ফুয়েল সেলের বর্জ্য শুধু পানি (পরিবেশবান্ধব)।",
+            "is_full_only": false,
+            "double_verified": true
+          },
+          {
+            "id": "PC_CHE_060",
+            "num": 60,
+            "chapter": "Chem 1st Ch-02: গুণগত রসায়ন",
+            "title": "উদ্ভাস ৩৬-সেকেন্ড শর্টকাট: (n+l) অরবিটাল শক্তি",
+            "detail": "যার $(n+l)$ বেশি তার শক্তি বেশি ($s=0, p=1, d=2, f=3$)। যেমন $4f\\ (4+3=7) > 6s\\ (6+0=6) > 5p\\ (5+1=6) > 4d\\ (4+2=6)$। সমান $(n+l)$ হলে যার $n$ বড় তার শক্তি বেশি।",
             "is_full_only": false,
             "double_verified": true
           }
@@ -10553,6 +10571,24 @@
             "detail": "(101101)₂ = 45।",
             "is_full_only": false,
             "double_verified": false
+          },
+          {
+            "id": "PC_PHY_096",
+            "num": 96,
+            "chapter": "Phy 1st Ch-05: কাজ, শক্তি ও ক্ষমতা",
+            "title": "উদ্ভাস ৩৬-সেকেন্ড শর্টকাট: km/h → m/s ও কাজ",
+            "detail": "বেগ $\\text{km/h}$ থেকে $\\text{m/s}$ করতে $\\div 3.6$ (বা $\\times \\frac{5}{18}$)। যেমন $30\\text{ km/h} = \\frac{25}{3}\\text{ m/s}$, $60\\text{ km/h} = \\frac{50}{3}\\text{ m/s}$। কৃতকাজ $W = \\frac{1}{2}m(v^2-u^2)$।",
+            "is_full_only": false,
+            "double_verified": true
+          },
+          {
+            "id": "PC_PHY_097",
+            "num": 97,
+            "chapter": "Phy 2nd Ch-06: জ্যামিতিক আলোকবিজ্ঞান [FULL-ONLY]",
+            "title": "উদ্ভাস ৩৬-সেকেন্ড শর্টকাট: বিবর্ধন ও বস্তুর দূরত্ব",
+            "detail": "উত্তল লেন্সে বাস্তব বিম্বের বিবর্ধন $m$ হলে $v = +mu$ এবং $u = f(1 + \\frac{1}{m})$। যেমন অর্ধেক আকারের বাস্তব বিম্বে ($m=\\frac{1}{2}$) $u = 3f$ ($P=+4\\text{ D} \\Rightarrow f=25\\text{ cm} \\Rightarrow u=0.75\\text{ m}$)।",
+            "is_full_only": false,
+            "double_verified": true
           }
         ]
       },
@@ -11318,6 +11354,24 @@
             "detail": "$(\\cos\\theta + i\\sin\\theta)^n = \\cos n\\theta + i\\sin n\\theta$। $\\sqrt{i} = \\pm\\frac{1+i}{\\sqrt{2}}$, $\\sqrt{-i} = \\pm\\frac{1-i}{\\sqrt{2}}$।",
             "is_full_only": false,
             "double_verified": true
+          },
+          {
+            "id": "PC_MAT_085",
+            "num": 85,
+            "chapter": "Math 1st Ch-01: ম্যাট্রিক্স ও নির্ণায়ক",
+            "title": "উদ্ভাস ৩৬-সেকেন্ড শর্টকাট: সমান্তর নির্ণায়ক",
+            "detail": "যেকোনো $3\\times 3$ নির্ণায়কের সারি বা কলাম সমান্তর ধারায় থাকলে (যেমন $1,2,3 / 4,5,6 / 7,8,9$) তার মান সবসময় $0$! বিপরীত ম্যাট্রিক্সে $(AB)^{-1} = B^{-1}A^{-1}$ (ক্রম উল্টায়)।",
+            "is_full_only": false,
+            "double_verified": true
+          },
+          {
+            "id": "PC_MAT_086",
+            "num": 86,
+            "chapter": "Math 1st Ch-09: অন্তরীকরণ",
+            "title": "উদ্ভাস ৩৬-সেকেন্ড শর্টকাট: অব্যক্ত (Implicit) অন্তরীকরণ",
+            "detail": "$f(x,y)=0$ হলে $\\frac{dy}{dx} = -\\frac{f_x}{f_y}$। যেমন $e^{xy+1}=5 \\Rightarrow xy+1-\\ln 5=0 \\Rightarrow \\frac{dy}{dx}=-\\frac{y}{x}$। বক্ররেখার ঢাল শূন্য শর্ত: $\\frac{dy}{dx}=0$।",
+            "is_full_only": false,
+            "double_verified": true
           }
         ]
       },
@@ -11847,6 +11901,15 @@
             "chapter": "Eng: Gerund vs Infinitive",
             "title": "Bare Infinitive (to ছাড়া V1)",
             "detail": "let, make, bid, watch, see, hear, feel, notice, had better, would rather + Active voice-এ V1 বসে (কিন্তু Passive-এ 'was made to do' হয়)।",
+            "is_full_only": false,
+            "double_verified": true
+          },
+          {
+            "id": "PC_ENG_059",
+            "num": 59,
+            "chapter": "Eng: Appropriate Preposition",
+            "title": "উদ্ভাস Agri হাই-রিপিট: Devoted / Devoid / Terms",
+            "detail": "devoted to (নিবেদিত), devoid of (বর্জিত/হীন), on good terms with (সুসম্পর্ক থাকা — 'I am not on good terms with him')।",
             "is_full_only": false,
             "double_verified": true
           }

@@ -313,192 +313,177 @@ export const JnUFinalView: React.FC = () => {
   ).length;
 
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-5 pb-24">
-      {/* HERO HEADER */}
-      <div className="rounded-3xl bg-gradient-to-br from-indigo-900 via-violet-800 to-indigo-700 text-white p-5 sm:p-6 shadow-xl border border-indigo-400/30">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-black tracking-wide">
-                <Landmark className="w-3.5 h-3.5" />
-                JnU UNIT A (ক) · 2026–27 VIP PACK
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[11px] font-bold">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                0% Option-Leak Audited
-              </span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight">
-              🏛️ জগন্নাথ বিশ্ববিদ্যালয় ‘ক’ ইউনিট — ২০২৬–২৭ ফাইনাল মাস্টার প্যাক
+    <div className="max-w-5xl mx-auto px-3 sm:px-5 pt-2.5 pb-24 space-y-3.5">
+      {/* COMPACT CALM HEADER */}
+      <div className="rounded-2xl bg-gradient-to-r from-indigo-800 via-violet-800 to-indigo-700 text-white px-4 py-3.5 shadow-md border border-indigo-400/30">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-base sm:text-xl font-black tracking-tight flex items-center gap-1.5">
+              <Landmark className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300 shrink-0" />
+              <span className="truncate">জবি ‘ক’ ইউনিট ২০২৬–২৭ ফাইনাল প্যাক</span>
             </h1>
-            <p className="text-xs sm:text-sm text-indigo-100/90 max-w-2xl">
-              ১০ বছরের ১,১২০টি আসল জবি প্রশ্ন বিশ্লেষণ · ৩-রাউন্ড ব্লাইন্ড ব্যাকটেস্ট ভেরিফায়েড · ২০২৫–২৬ মানবণ্টনে লকড (লিখিত বাতিল, ১০০% MCQ)
+            <p className="text-[11px] sm:text-xs text-indigo-100 mt-0.5">
+              ১০০% MCQ · ৯৬×০.৭৫ = ৭২ নম্বর · ১ ঘণ্টা · −০.২৫
             </p>
           </div>
           <button
             onClick={() => setShowAudit((v) => !v)}
-            className="self-start inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition cursor-pointer shrink-0"
+            className="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold shrink-0 cursor-pointer flex items-center gap-1"
           >
-            <Award className="w-4 h-4 text-amber-300" />
-            <span>ব্যাকটেস্ট ও অডিট রিপোর্ট</span>
-            {showAudit ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            <Award className="w-3.5 h-3.5 text-amber-300" />
+            <span>{showAudit ? 'লুকাও' : 'মানবণ্টন'}</span>
+            {showAudit ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
           </button>
         </div>
 
-        {/* CONFIRMED 2025-26 MARKS DISTRIBUTION PILLS */}
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div className="rounded-2xl bg-black/20 border border-white/15 px-3.5 py-2.5">
-            <div className="text-[11px] text-indigo-200 font-semibold">পরীক্ষা পদ্ধতি</div>
-            <div className="text-sm sm:text-base font-black text-amber-300">১০০% MCQ (লিখিত বাদ)</div>
-          </div>
-          <div className="rounded-2xl bg-black/20 border border-white/15 px-3.5 py-2.5">
-            <div className="text-[11px] text-indigo-200 font-semibold">মোট প্রশ্ন ও নম্বর</div>
-            <div className="text-sm sm:text-base font-black">৯৬ × ০.৭৫ = ৭২ নম্বর</div>
-          </div>
-          <div className="rounded-2xl bg-black/20 border border-white/15 px-3.5 py-2.5">
-            <div className="text-[11px] text-indigo-200 font-semibold">সময় ও নেগেটিভ</div>
-            <div className="text-sm sm:text-base font-black">১ ঘণ্টা · −০.২৫ কাটা</div>
-          </div>
-          <div className="rounded-2xl bg-black/20 border border-white/15 px-3.5 py-2.5">
-            <div className="text-[11px] text-indigo-200 font-semibold">বিষয় বিন্যাস</div>
-            <div className="text-sm sm:text-base font-black">Phy 32 + Chem 32 + Math/Bio 32</div>
-          </div>
-        </div>
-
-        {/* COLLAPSIBLE BACKTEST & AUDIT DETAILS */}
+        {/* COLLAPSIBLE MANBONTON & BACKTEST DETAILS */}
         {showAudit && (
-          <div className="mt-4 rounded-2xl bg-slate-950/50 border border-white/15 p-4 space-y-3 text-xs">
-            <div className="font-bold text-amber-300">
-              📊 ৩-রাউন্ড ব্লাইন্ড ওয়াক-ফরোয়ার্ড ব্যাকটেস্ট (Science-4 Core, Uninflated):
+          <div className="mt-3 pt-3 border-t border-white/20 space-y-2.5 text-xs">
+            <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <span className="px-2 py-0.5 rounded-lg bg-black/20">Phy 32 + Chem 32 + Math/Bio 32</span>
+              <span className="px-2 py-0.5 rounded-lg bg-emerald-500/20 inline-flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3" /> 0% Option-Leak Audited
+              </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {DATA.meta.backtest_summary.rounds.map((r) => (
-                <div key={r.round} className="rounded-xl bg-white/10 p-3 border border-white/10">
+                <div key={r.round} className="rounded-xl bg-white/10 p-2.5 border border-white/10">
                   <div className="font-black text-white">Round {r.round} · {r.holdout}</div>
-                  <div className="text-indigo-200 mt-1">
+                  <div className="text-indigo-200 mt-0.5">
                     N={r.n} · Exact {r.exact_pct}% + Topic {r.topic_pct}% ={' '}
                     <span className="font-black text-emerald-300">{r.combined_pct}%</span>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="flex flex-wrap gap-2 pt-1 text-[11px] text-indigo-100">
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 font-bold">
-                Pack C 3-Yr Holdout Coverage: {DATA.meta.backtest_summary.pack_c_coverage.overall.pct}% (2017–18: {DATA.meta.backtest_summary.pack_c_coverage['2017-18'].pct}%, 2024–25: {DATA.meta.backtest_summary.pack_c_coverage['2024-25'].pct}%, 2025–26: {DATA.meta.backtest_summary.pack_c_coverage['2025-26'].pct}%)
-              </span>
-              <span className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/30 font-bold">
-                Anti-Leak Gate: 0 Parenthetical Leaks · All Ratios 0.88–1.04 (≤ 1.15 PASS)
-              </span>
+            <div className="text-[11px] text-indigo-100 leading-relaxed">
+              পড়ার ক্রম: <b>১) নোট (Pack C: ১৫৮ কার্ড) → ২) মডেল 5★ (Pack B: Set 4 থেকে শুরু) → ৩) রিপিট (Pack A: ৮০ প্রশ্ন)</b>।
             </div>
           </div>
         )}
       </div>
 
-      {/* 3 MAIN PACK TABS */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      {/* CLEAN 1-ROW 3-TAB SWITCHER */}
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
         <button
           onClick={() => setActivePack('pack_b')}
-          className={`flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-black text-sm transition-all border cursor-pointer ${
+          className={`py-2.5 px-2 sm:px-3 rounded-2xl text-center border transition-all cursor-pointer active:scale-[0.98] ${
             activePack === 'pack_b'
-              ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-600/25'
-              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+              ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
           }`}
         >
-          <Sparkles className="w-4 h-4" />
-          <span>🎯 Pack B: ৫১২ নতুন MCQ (৪ সেট)</span>
+          <div className="text-xs sm:text-sm font-black flex items-center justify-center gap-1">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>মডেল (৫১২)</span>
+          </div>
+          <div className={`text-[10px] mt-0.5 font-semibold ${activePack === 'pack_b' ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'}`}>
+            ৪ সেট · {bPracticeSolved} solved
+          </div>
         </button>
-        <button
-          onClick={() => setActivePack('pack_a')}
-          className={`flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-black text-sm transition-all border cursor-pointer ${
-            activePack === 'pack_a'
-              ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-600/25'
-              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
-          }`}
-        >
-          <BookOpen className="w-4 h-4" />
-          <span>🏛️ Pack A: ৮০ আসল জবি রিপিট ভল্ট</span>
-        </button>
+
         <button
           onClick={() => setActivePack('pack_c')}
-          className={`flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-black text-sm transition-all border cursor-pointer ${
+          className={`py-2.5 px-2 sm:px-3 rounded-2xl text-center border transition-all cursor-pointer active:scale-[0.98] ${
             activePack === 'pack_c'
-              ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-600/25'
-              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+              ? 'bg-amber-600 text-white border-amber-500 shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
           }`}
         >
-          <Layers className="w-4 h-4" />
-          <span>🧠 Pack C: টপ-৮৫% ফ্ল্যাশকার্ড ও ইকো</span>
+          <div className="text-xs sm:text-sm font-black flex items-center justify-center gap-1">
+            <Layers className="w-3.5 h-3.5 shrink-0" />
+            <span>নোট (১৫৮)</span>
+          </div>
+          <div className={`text-[10px] mt-0.5 font-semibold ${activePack === 'pack_c' ? 'text-amber-100' : 'text-slate-500 dark:text-slate-400'}`}>
+            Cheat-Sheet + ইকো
+          </div>
+        </button>
+
+        <button
+          onClick={() => setActivePack('pack_a')}
+          className={`py-2.5 px-2 sm:px-3 rounded-2xl text-center border transition-all cursor-pointer active:scale-[0.98] ${
+            activePack === 'pack_a'
+              ? 'bg-teal-600 text-white border-teal-500 shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
+          }`}
+        >
+          <div className="text-xs sm:text-sm font-black flex items-center justify-center gap-1">
+            <BookOpen className="w-3.5 h-3.5 shrink-0" />
+            <span>রিপিট (৮০)</span>
+          </div>
+          <div className={`text-[10px] mt-0.5 font-semibold ${activePack === 'pack_a' ? 'text-teal-100' : 'text-slate-500 dark:text-slate-400'}`}>
+            আসল জবি ভল্ট
+          </div>
         </button>
       </div>
 
       {/* ============================================================
-          PACK B: 128 ANTI-LEAK MODEL MCQs (PRACTICE + 60-MIN EXAM MODE)
+          PACK B: 512 ANTI-LEAK MODEL MCQs (PRACTICE + 60-MIN EXAM MODE)
       ============================================================ */}
       {activePack === 'pack_b' && (
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           {/* Mode Switcher Bar */}
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 onClick={() => setIsExamMode(false)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer ${
+                className={`px-3 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
                   !isExamMode
                     ? 'bg-indigo-600 text-white shadow-sm'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                 }`}
               >
-                📖 প্র্যাকটিস মোড (৫১২ MCQ · ৪ সেট)
+                📖 প্র্যাকটিস
               </button>
               <button
                 onClick={() => setIsExamMode(true)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1 ${
                   isExamMode
                     ? 'bg-rose-600 text-white shadow-sm'
                     : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
                 }`}
               >
-                <Clock className="w-4 h-4" />
-                <span>⏱️ ৬০ মি. পূর্ণাঙ্গ এক্সাম (৯৬ MCQ)</span>
+                <Clock className="w-3.5 h-3.5" />
+                <span>⏱️ ৬০ মি. এক্সাম (৯৬)</span>
               </button>
             </div>
             {!isExamMode && (
-              <div className="flex items-center gap-3 text-xs font-bold">
+              <div className="flex items-center gap-2 text-xs font-bold">
                 <span className="text-slate-600 dark:text-slate-300">
-                  সমাধান: <b className="text-indigo-600 dark:text-indigo-400">{bPracticeSolved}/{DATA.pack_b_model.length}</b> · সঠিক:{' '}
-                  <b className="text-emerald-600 dark:text-emerald-400">{bPracticeCorrect}</b>
+                  ✓ <b className="text-emerald-600 dark:text-emerald-400">{bPracticeCorrect}</b>/{bPracticeSolved}
                 </span>
                 {bPracticeSolved > 0 && (
                   <button
                     onClick={() => setBPracticeAns({})}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-600 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-600 cursor-pointer"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" /> রিসেট
+                    <RotateCcw className="w-3 h-3" /> Reset
                   </button>
                 )}
               </div>
             )}
           </div>
 
-          {/* 4-SET SELECTOR (0% Past Copy · Next-Twist / Rotation / DU-MAT Echo / Core 1-Line Booster) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {/* COMPACT 4-SET SELECTOR (2x2 on phone, 4x1 on desktop) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
             {([
-              { no: 4 as const, label: '⭐ Set 4 · Core 1-Line Booster', sub: 'উদাহরণসহ সব ১-লাইন সূত্র ও সিবলিং (১২৮ MCQ)' },
-              { no: 1 as const, label: 'Set 1 · Next-Cycle Twists', sub: '২৪–২৬ টাইপের পরবর্তী ধাপ ও সিবলিং (১২৮ MCQ)' },
-              { no: 2 as const, label: 'Set 2 · Rotation & Traps', sub: 'Full-Syllabus রোটেশন ও নেতিবাচক ফাঁদ (১২৮ MCQ)' },
-              { no: 3 as const, label: 'Set 3 · DU/MAT 26–27 Echo', sub: '২৬–২৭ DU/MAT ট্রেন্ড + উদ্ভাস ট্রিকস (১২৮ MCQ)' },
+              { no: 4 as const, label: '⭐ Set 4 · Core', sub: '১-লাইন ও সিবলিং (১২৮)' },
+              { no: 1 as const, label: 'Set 1 · Twists', sub: '২৪–২৬ Next-Step (১২৮)' },
+              { no: 2 as const, label: 'Set 2 · Traps', sub: 'Full-Syl রোটেশন (১২৮)' },
+              { no: 3 as const, label: 'Set 3 · Echo', sub: 'DU/MAT ২৬–২৭ (১২৮)' },
             ]).map((st) => (
               <button
                 key={st.no}
                 disabled={isExamMode && examStarted && !examSubmitted}
                 onClick={() => setBSetNo(st.no)}
-                className={`text-left px-4 py-3 rounded-2xl border transition cursor-pointer disabled:opacity-50 ${
+                className={`text-left px-3 py-2.5 rounded-2xl border transition cursor-pointer disabled:opacity-50 ${
                   bSetNo === st.no
                     ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-500 ring-1 ring-indigo-400/50'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
                 }`}
               >
-                <div className="text-xs sm:text-sm font-black text-indigo-700 dark:text-indigo-300">{st.label}</div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{st.sub}</div>
+                <div className="text-xs font-black text-indigo-700 dark:text-indigo-300">{st.label}</div>
+                <div className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">{st.sub}</div>
               </button>
             ))}
           </div>
