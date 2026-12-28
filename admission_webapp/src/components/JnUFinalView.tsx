@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import rawData from '../data/jnu_final_master_2026.json';
 import { MathText } from './MathText';
+import { ExamQuestionNavigator } from './ExamQuestionNavigator';
 import { shuffleArray, shuffleOptionsAndRemap, formatDuration } from '../lib/examShuffle';
 
 type JnuSubject = 'Physics' | 'Chemistry' | 'Higher Math' | 'Biology';
@@ -881,7 +882,8 @@ export const JnUFinalView: React.FC = () => {
                       return (
                         <div
                           key={q.id}
-                          className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3"
+                          id={`jnu-q-${q.id}`}
+                          className="scroll-mt-36 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3"
                         >
                           <div className="flex items-center justify-between text-xs">
                             <span className="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-black text-indigo-700 dark:text-indigo-300">
@@ -939,6 +941,47 @@ export const JnUFinalView: React.FC = () => {
                       );
                     })}
                   </div>
+
+                  {!examSubmitted && (
+                    <div className="pt-2">
+                      <button
+                        onClick={() => {
+                          setExamSubmitted(true);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>✅ পরীক্ষা সাবমিট করো ({Object.keys(examAns).length}/{examQuestions.length})</span>
+                      </button>
+                    </div>
+                  )}
+
+                  <ExamQuestionNavigator
+                    items={examQuestions.map((q, idx) => {
+                      const sel = examAns[q.id];
+                      return {
+                        id: q.id,
+                        label: idx + 1,
+                        answered: sel !== undefined,
+                        isCorrect: sel === q.correct_index,
+                      };
+                    })}
+                    secondsLeft={secondsLeft}
+                    submitted={examSubmitted}
+                    onJumpTo={(id) => {
+                      if (examSubjFilter !== 'All') {
+                        setExamSubjFilter('All');
+                        window.setTimeout(() => {
+                          document.getElementById(`jnu-q-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }, 60);
+                      } else {
+                        document.getElementById(`jnu-q-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      }
+                    }}
+                    onSubmit={() => setExamSubmitted(true)}
+                    onRetake={startExam}
+                  />
                 </>
               )}
             </div>

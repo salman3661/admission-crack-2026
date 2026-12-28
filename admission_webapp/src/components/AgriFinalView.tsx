@@ -20,6 +20,7 @@ import {
   Target,
 } from 'lucide-react';
 import { MathText } from './MathText';
+import { ExamQuestionNavigator } from './ExamQuestionNavigator';
 import { useSEO } from '../lib/seo';
 import { shuffleArray, shuffleOptionsAndRemap, formatDuration } from '../lib/examShuffle';
 import rawData from '../data/agri_final_master_2026.json';
@@ -935,7 +936,8 @@ export const AgriFinalView: React.FC = () => {
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 space-y-3 shadow-xs"
+                  id={`agri-q-${q.id}`}
+                  className="scroll-mt-32 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 space-y-3 shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <div className="flex items-center gap-1.5 flex-wrap">
@@ -1084,6 +1086,49 @@ export const AgriFinalView: React.FC = () => {
                 পরের ১৫টি →
               </button>
             </div>
+          )}
+
+          {examMode && !examSubmitted && (
+            <div className="pt-2">
+              <button
+                onClick={() => {
+                  setExamSubmitted(true);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>✅ পরীক্ষা সাবমিট করো ({scoreB.attempted}/{workingSetB.length})</span>
+              </button>
+            </div>
+          )}
+
+          {examMode && (
+            <ExamQuestionNavigator
+              items={workingSetB.map((q, idx) => {
+                const picked = activeAnswersB[q.id];
+                return {
+                  id: q.id,
+                  label: idx + 1,
+                  answered: picked !== undefined,
+                  isCorrect: picked === q.ans,
+                };
+              })}
+              secondsLeft={secondsLeft}
+              submitted={examSubmitted}
+              onJumpTo={(id) => {
+                if (subFilterB !== 'All') {
+                  setSubFilterB('All');
+                  window.setTimeout(() => {
+                    document.getElementById(`agri-q-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }, 60);
+                } else {
+                  document.getElementById(`agri-q-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+              }}
+              onSubmit={() => setExamSubmitted(true)}
+              onRetake={retakeB}
+            />
           )}
         </div>
       )}
