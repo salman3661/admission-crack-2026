@@ -151,13 +151,13 @@ export const JnUFinalView: React.FC = () => {
   const [activePack, setActivePack] = useState<PackTab>('pack_b');
   const [showAudit, setShowAudit] = useState(false);
 
-  // Pack B state (4 Fresh Sets · Practice + 60-Min Exam Mode)
-  const [bSetNo, setBSetNo] = useState<1 | 2 | 3 | 4>(4);
+  // Pack B state (5 Fresh Sets · Real-JnU Style #1 default · PCB Exam Mode default)
+  const [bSetNo, setBSetNo] = useState<1 | 2 | 3 | 4 | 5>(5);
   const [bSubject, setBSubject] = useState<JnuSubject>('Physics');
   const [only5StarB, setOnly5StarB] = useState<boolean>(false);
   const [bPracticeAns, setBPracticeAns] = useState<Record<string, number>>(() => loadMap(STORAGE_PACK_B));
   const [isExamMode, setIsExamMode] = useState(false);
-  const [examTrack, setExamTrack] = useState<ExamTrack>('math');
+  const [examTrack, setExamTrack] = useState<ExamTrack>('bio');
   const [examStarted, setExamStarted] = useState(false);
   const [examSubmitted, setExamSubmitted] = useState(false);
   const [examAns, setExamAns] = useState<Record<string, number>>({});
@@ -375,10 +375,10 @@ export const JnUFinalView: React.FC = () => {
         >
           <div className="text-xs sm:text-sm font-black flex items-center justify-center gap-1">
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span>মডেল (৫১২)</span>
+            <span>মডেল (৬৪০)</span>
           </div>
           <div className={`text-[10px] mt-0.5 font-semibold ${activePack === 'pack_b' ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'}`}>
-            ৪ সেট · {bPracticeSolved} solved
+            ৫ সেট · {bPracticeSolved} solved
           </div>
         </button>
 
@@ -464,9 +464,10 @@ export const JnUFinalView: React.FC = () => {
             )}
           </div>
 
-          {/* COMPACT 4-SET SELECTOR (2x2 on phone, 4x1 on desktop) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          {/* COMPACT 5-SET SELECTOR */}
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {([
+              { no: 5 as const, label: '🔥 Real-JnU Final', sub: 'জবি ভাষা · ৬-অধ্যায় Chem (১২৮)' },
               { no: 4 as const, label: '⭐ Set 4 · Core', sub: '১-লাইন ও সিবলিং (১২৮)' },
               { no: 1 as const, label: 'Set 1 · Twists', sub: '২৪–২৬ Next-Step (১২৮)' },
               { no: 2 as const, label: 'Set 2 · Traps', sub: 'Full-Syl রোটেশন (১২৮)' },
