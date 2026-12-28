@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Sprout,
   ShieldCheck,
@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { MathText } from './MathText';
 import { useSEO } from '../lib/seo';
+import { shuffleArray, shuffleOptionsAndRemap, formatDuration } from '../lib/examShuffle';
 import rawData from '../data/agri_final_master_2026.json';
 
 interface PackAMCQ {
@@ -163,6 +164,10 @@ export const AgriFinalView: React.FC = () => {
   const [examMode, setExamMode] = useState(false);
   const [examSubmitted, setExamSubmitted] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(60 * 60);
+  const [shuffledExamB, setShuffledExamB] = useState<PackBMCQ[]>([]);
+  const [examAnswersB, setExamAnswersB] = useState<Record<string, number>>({});
+  const [examTimeBySubj, setExamTimeBySubj] = useState<Record<string, number>>({});
+  const activeExamSubjRef = useRef<string>('Biology');
 
   // --- PACK A STATE (60 Verbatim Repeat Vault) ---
   const [subFilterA, setSubFilterA] = useState<string>('All');
@@ -211,7 +216,7 @@ export const AgriFinalView: React.FC = () => {
     } catch {}
   }, [memorized]);
 
-  // 60-Minute Exam Timer
+  // 60-Minute Exam Timer + Per-Subject Time Tracker
   useEffect(() => {
     if (!examMode || examSubmitted) return;
     const id = window.setInterval(() => {
@@ -222,6 +227,8 @@ export const AgriFinalView: React.FC = () => {
         }
         return prev - 1;
       });
+      const subj = activeExamSubjRef.current || 'Biology';
+      setExamTimeBySubj((prev) => ({ ...prev, [subj]: (prev[subj] || 0) + 1 }));
     }, 1000);
     return () => window.clearInterval(id);
   }, [examMode, examSubmitted]);
@@ -238,6 +245,20 @@ export const AgriFinalView: React.FC = () => {
     [bSetNo]
   );
 
+  const buildShuffledAgriExam = (source: PackBMCQ[]): PackBMCQ[] => {
+    const shuffledQs = shuffleArray(source);
+    return shuffledQs.map((q, idx) => {
+      const res = shuffleOptionsAndRemap(q.options, q.ans, q.optionAnalysis);
+      return {
+        ...q,
+        num: idx + 1,
+        options: res.options,
+        ans: res.correctIdx,
+        optionAnalysis: res.optionAnalysis ?? q.optionAnalysis,
+      };
+    });
+  };
+
   const setAttemptCountsB = useMemo(() => {
     const counts: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
     for (const q of DATA.pack_b) {
@@ -249,11 +270,14 @@ export const AgriFinalView: React.FC = () => {
     return counts;
   }, [answersB]);
 
+  const workingSetB = examMode ? shuffledExamB : activeSetB;
+  const activeAnswersB = examMode ? examAnswersB : answersB;
+
   const filteredB = useMemo(() => {
-    let list = subFilterB === 'All' ? activeSetB : activeSetB.filter((q) => q.subject === subFilterB);
-    if (only5StarB) list = list.filter((q) => q.double_verified);
+    let list = subFilterB === 'All' ? workingSetB : workingSetB.filter((q) => q.subject === subFilterB);
+    if (!examMode && only5StarB) list = list.filter((q) => q.double_verified);
     return list;
-  }, [activeSetB, subFilterB, only5StarB]);
+  }, [workingSetB, subFilterB, only5StarB, examMode]);
 
   useEffect(() => {
     setPageB(0);
@@ -269,16 +293,44 @@ export const AgriFinalView: React.FC = () => {
   const scoreB = useMemo(() => {
     let correct = 0;
     let wrong = 0;
-    for (const q of activeSetB) {
-      const picked = answersB[q.id];
+    for (const q of workingSetB) {
+      const picked = activeAnswersB[q.id];
       if (picked !== undefined) {
         if (picked === q.ans) correct += 1;
         else wrong += 1;
       }
     }
-    const net = +(correct - wrong * 0.25).toFixed(2);
-    return { correct, wrong, attempted: correct + wrong, net };
-  }, [activeSetB, answersB]);
+    const attempted = correct + wrong;
+    const neg = +(wrong * 0.25).toFixed(2);
+    const net = +(correct - neg).toFixed(2);
+    const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    return { correct, wrong, attempted, neg, net, accuracy };
+  }, [workingSetB, activeAnswersB]);
+
+  const examBreakdownB = useMemo(() => {
+    const subjects = ['Biology', 'Chemistry', 'Physics', 'Higher Math', 'English'];
+    return subjects.map((sub) => {
+      const qs = workingSetB.filter((q) => q.subject === sub);
+      let correct = 0;
+      let wrong = 0;
+      for (const q of qs) {
+        const picked = activeAnswersB[q.id];
+        if (picked !== undefined) {
+          if (picked === q.ans) correct += 1;
+          else wrong += 1;
+        }
+      }
+      const attempted = correct + wrong;
+      const skipped = qs.length - attempted;
+      const neg = +(wrong * 0.25).toFixed(2);
+      const net = +(correct - neg).toFixed(2);
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const seconds = examTimeBySubj[sub] || 0;
+      return { subject: sub, total: qs.length, correct, wrong, skipped, attempted, neg, net, accuracy, seconds };
+    });
+  }, [workingSetB, activeAnswersB, examTimeBySubj]);
+
+  const totalElapsedB = 60 * 60 - secondsLeft;
 
   // Pack A filtered & scoring
   const filteredA = useMemo(
@@ -373,13 +425,18 @@ export const AgriFinalView: React.FC = () => {
   };
 
   const startExamMode = () => {
-    clearActiveSetAnswersB();
+    const fresh = buildShuffledAgriExam(activeSetB);
+    setShuffledExamB(fresh);
+    setExamAnswersB({});
+    setExamTimeBySubj({});
+    activeExamSubjRef.current = fresh[0]?.subject || 'Biology';
     setShowAllB(false);
     setOnly5StarB(false);
     setExamSubmitted(false);
     setSecondsLeft(60 * 60);
     setSubFilterB('All');
     setExamMode(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const exitExamMode = () => {
@@ -388,10 +445,21 @@ export const AgriFinalView: React.FC = () => {
   };
 
   const retakeB = () => {
-    clearActiveSetAnswersB();
-    setShowAllB(false);
-    setExamSubmitted(false);
-    if (examMode) setSecondsLeft(60 * 60);
+    if (examMode) {
+      const fresh = buildShuffledAgriExam(activeSetB);
+      setShuffledExamB(fresh);
+      setExamAnswersB({});
+      setExamTimeBySubj({});
+      activeExamSubjRef.current = fresh[0]?.subject || 'Biology';
+      setSecondsLeft(60 * 60);
+      setExamSubmitted(false);
+      setShowAllB(false);
+      setSubFilterB('All');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      clearActiveSetAnswersB();
+      setShowAllB(false);
+    }
   };
 
   const retakeA = () => {
@@ -749,11 +817,14 @@ export const AgriFinalView: React.FC = () => {
                 🔥 শুধু 5★ Must-Do
               </button>
               {SUBJECTS.map((sub) => {
-                const cnt = sub === 'All' ? activeSetB.length : activeSetB.filter((q) => q.subject === sub).length;
+                const cnt = sub === 'All' ? workingSetB.length : workingSetB.filter((q) => q.subject === sub).length;
                 return (
                   <button
                     key={sub}
-                    onClick={() => setSubFilterB(sub)}
+                    onClick={() => {
+                      setSubFilterB(sub);
+                      if (examMode && sub !== 'All') activeExamSubjRef.current = sub;
+                    }}
                     className={`px-2.5 py-1 rounded-xl text-xs font-bold whitespace-nowrap border cursor-pointer transition-all ${
                       subFilterB === sub
                         ? 'bg-emerald-600 text-white border-emerald-600'
@@ -767,31 +838,97 @@ export const AgriFinalView: React.FC = () => {
             </div>
           </div>
 
-          {/* Exam Submitted Summary Banner */}
+          {/* Exam Submitted Full Subject-wise Analytics & Time Scorecard */}
           {examMode && examSubmitted && (
-            <div className="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="text-xs font-bold text-emerald-100">কৃষি গুচ্ছ ৬০ মিনিট মডেল টেস্ট ফলাফল (Set {bSetNo})</div>
-                <div className="text-2xl font-black mt-0.5">
-                  নেট স্কোর: {scoreB.net} / 100
+            <div className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/60 shadow-lg overflow-hidden">
+              <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-bold text-emerald-100">
+                      🌾 কৃষি গুচ্ছ মডেল টেস্ট বিশ্লেষণ (Set {bSetNo} · 🔀 শাফেল্ড)
+                    </div>
+                    <div className="text-2xl font-black mt-0.5">
+                      নেট স্কোর: {scoreB.net} / {workingSetB.length}
+                    </div>
+                  </div>
+                  <button
+                    onClick={retakeB}
+                    className="px-3.5 py-2 rounded-xl bg-white text-emerald-700 text-xs font-black cursor-pointer active:scale-95 shadow-sm"
+                  >
+                    🔀 নতুন সিরিয়ালে আবার দাও
+                  </button>
                 </div>
-                <div className="text-xs text-emerald-50 mt-0.5">
-                  সঠিক: {scoreB.correct} (+{scoreB.correct}) · ভুল: {scoreB.wrong} (−{(scoreB.wrong * 0.25).toFixed(2)}) · উত্তরহীন: {100 - scoreB.attempted}
+
+                {/* Top 4 KPI Tiles */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                  <div className="rounded-xl bg-black/20 px-2.5 py-2">
+                    <div className="text-[10px] text-emerald-100">⏱️ মোট সময় লেগেছে</div>
+                    <div className="text-sm font-black text-amber-300">{formatDuration(totalElapsedB)}</div>
+                    <div className="text-[10px] text-emerald-100/80">
+                      গড় {scoreB.attempted > 0 ? Math.round(totalElapsedB / scoreB.attempted) : 0} সে/প্রশ্ন
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-black/20 px-2.5 py-2">
+                    <div className="text-[10px] text-emerald-100">🎯 Accuracy</div>
+                    <div className="text-sm font-black text-white">{scoreB.accuracy}%</div>
+                    <div className="text-[10px] text-emerald-100/80">
+                      সঠিক {scoreB.correct} / দাগানো {scoreB.attempted}
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-black/20 px-2.5 py-2">
+                    <div className="text-[10px] text-emerald-100">❌ ভুল ও নেগেটিভ</div>
+                    <div className="text-sm font-black text-rose-200">
+                      {scoreB.wrong} (−{scoreB.neg})
+                    </div>
+                    <div className="text-[10px] text-emerald-100/80">প্রতি ভুলে −০.২৫</div>
+                  </div>
+                  <div className="rounded-xl bg-black/20 px-2.5 py-2">
+                    <div className="text-[10px] text-emerald-100">⏭️ ছেড়ে দেওয়া</div>
+                    <div className="text-sm font-black text-white">{workingSetB.length - scoreB.attempted}</div>
+                    <div className="text-[10px] text-emerald-100/80">মোট {workingSetB.length} প্রশ্ন</div>
+                  </div>
                 </div>
               </div>
-              <button
-                onClick={retakeB}
-                className="px-4 py-2 rounded-xl bg-white text-emerald-700 text-xs font-black cursor-pointer"
-              >
-                আবার পরীক্ষা দাও
-              </button>
+
+              {/* Subject-wise Breakdown */}
+              <div className="p-3 sm:p-4 space-y-2">
+                <div className="text-xs font-black text-slate-700 dark:text-slate-200">
+                  📊 বিষয়ভিত্তিক পারফরম্যান্স ও সময়
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {examBreakdownB.map((row) => (
+                    <div
+                      key={row.subject}
+                      className="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 p-2.5 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-black text-slate-900 dark:text-white">
+                          {SUB_LABELS[row.subject]} ({row.total})
+                        </span>
+                        <span className="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">
+                          ⏱️ {formatDuration(row.seconds)}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold">
+                        <span className="text-emerald-600 dark:text-emerald-400">✓ {row.correct}</span>
+                        <span className="text-rose-600 dark:text-rose-400">✗ {row.wrong} (−{row.neg})</span>
+                        <span className="text-slate-500 dark:text-slate-400">বাকি {row.skipped}</span>
+                        <span className="text-amber-700 dark:text-amber-300">Acc: {row.accuracy}%</span>
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
+                          নেট: {row.net}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
 
           {/* Question Cards (15 per page in Practice Mode for zero overwhelm) */}
           <div className="space-y-3">
             {visibleB.map((q) => {
-              const picked = answersB[q.id];
+              const picked = activeAnswersB[q.id];
               const isAnswered = picked !== undefined;
               const reveal = examMode ? examSubmitted : showAllB || isAnswered;
 
@@ -856,8 +993,13 @@ export const AgriFinalView: React.FC = () => {
                         <button
                           key={idx}
                           onClick={() => {
-                            if (examMode && examSubmitted) return;
-                            setAnswersB((prev) => ({ ...prev, [q.id]: idx }));
+                            if (examMode) {
+                              if (examSubmitted) return;
+                              activeExamSubjRef.current = q.subject;
+                              setExamAnswersB((prev) => ({ ...prev, [q.id]: idx }));
+                            } else {
+                              setAnswersB((prev) => ({ ...prev, [q.id]: idx }));
+                            }
                           }}
                           className={`text-left px-3.5 py-3 rounded-xl border text-[13.5px] sm:text-sm transition-all flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99] ${cls}`}
                         >

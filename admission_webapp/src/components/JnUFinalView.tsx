@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Landmark,
   CheckCircle2,
@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import rawData from '../data/jnu_final_master_2026.json';
 import { MathText } from './MathText';
+import { shuffleArray, shuffleOptionsAndRemap, formatDuration } from '../lib/examShuffle';
 
 type JnuSubject = 'Physics' | 'Chemistry' | 'Higher Math' | 'Biology';
 type PackTab = 'pack_b' | 'pack_a' | 'pack_c';
@@ -162,6 +163,10 @@ export const JnUFinalView: React.FC = () => {
   const [examSubmitted, setExamSubmitted] = useState(false);
   const [examAns, setExamAns] = useState<Record<string, number>>({});
   const [secondsLeft, setSecondsLeft] = useState(60 * 60);
+  const [shuffledExamQs, setShuffledExamQs] = useState<PackBItem[]>([]);
+  const [examTimeBySubj, setExamTimeBySubj] = useState<Record<string, number>>({});
+  const [examSubjFilter, setExamSubjFilter] = useState<JnuSubject | 'All'>('All');
+  const activeExamSubjRef = useRef<JnuSubject>('Physics');
 
   // Pack A state
   const [aSubject, setASubject] = useState<JnuSubject>('Physics');
@@ -203,7 +208,7 @@ export const JnUFinalView: React.FC = () => {
     }
   }, [knownCards]);
 
-  // 60-min Exam Mode countdown
+  // 60-min Exam Mode countdown + Per-Subject Time Tracker
   useEffect(() => {
     if (!isExamMode || !examStarted || examSubmitted) return;
     const t = setInterval(() => {
@@ -214,6 +219,8 @@ export const JnUFinalView: React.FC = () => {
         }
         return prev - 1;
       });
+      const subj = activeExamSubjRef.current || 'Physics';
+      setExamTimeBySubj((prev) => ({ ...prev, [subj]: (prev[subj] || 0) + 1 }));
     }, 1000);
     return () => clearInterval(t);
   }, [isExamMode, examStarted, examSubmitted]);
@@ -226,13 +233,25 @@ export const JnUFinalView: React.FC = () => {
     [bSetNo, bSubject, only5StarB]
   );
 
-  const examQuestions = useMemo(() => {
-    const allowed: JnuSubject[] =
+  const examAllowedSubjects = useMemo<JnuSubject[]>(
+    () =>
       examTrack === 'math'
         ? ['Physics', 'Chemistry', 'Higher Math']
-        : ['Physics', 'Chemistry', 'Biology'];
-    return DATA.pack_b_model.filter((q) => (q.set_no || 1) === bSetNo && allowed.includes(q.subject));
-  }, [bSetNo, examTrack]);
+        : ['Physics', 'Chemistry', 'Biology'],
+    [examTrack]
+  );
+
+  const baseExamQuestions = useMemo(
+    () => DATA.pack_b_model.filter((q) => (q.set_no || 1) === bSetNo && examAllowedSubjects.includes(q.subject)),
+    [bSetNo, examAllowedSubjects]
+  );
+
+  const examQuestions = shuffledExamQs.length > 0 ? shuffledExamQs : baseExamQuestions;
+
+  const visibleExamQuestions = useMemo(
+    () => (examSubjFilter === 'All' ? examQuestions : examQuestions.filter((q) => q.subject === examSubjFilter)),
+    [examQuestions, examSubjFilter]
+  );
 
   const examScore = useMemo(() => {
     let correct = 0;
@@ -243,10 +262,36 @@ export const JnUFinalView: React.FC = () => {
       if (sel === q.correct_index) correct++;
       else wrong++;
     }
-    const skipped = examQuestions.length - correct - wrong;
-    const marks = correct * 0.75 - wrong * 0.25;
-    return { correct, wrong, skipped, marks: Number(marks.toFixed(2)) };
+    const attempted = correct + wrong;
+    const skipped = examQuestions.length - attempted;
+    const neg = Number((wrong * 0.25).toFixed(2));
+    const marks = Number((correct * 0.75 - neg).toFixed(2));
+    const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    return { correct, wrong, attempted, skipped, neg, marks, accuracy };
   }, [examQuestions, examAns]);
+
+  const examBreakdown = useMemo(() => {
+    return examAllowedSubjects.map((sub) => {
+      const qs = examQuestions.filter((q) => q.subject === sub);
+      let correct = 0;
+      let wrong = 0;
+      for (const q of qs) {
+        const sel = examAns[q.id];
+        if (sel === undefined) continue;
+        if (sel === q.correct_index) correct++;
+        else wrong++;
+      }
+      const attempted = correct + wrong;
+      const skipped = qs.length - attempted;
+      const neg = Number((wrong * 0.25).toFixed(2));
+      const marks = Number((correct * 0.75 - neg).toFixed(2));
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const seconds = examTimeBySubj[sub] || 0;
+      return { subject: sub, total: qs.length, correct, wrong, skipped, attempted, neg, marks, accuracy, seconds };
+    });
+  }, [examAllowedSubjects, examQuestions, examAns, examTimeBySubj]);
+
+  const totalExamElapsed = 60 * 60 - secondsLeft;
 
   const packAFiltered = useMemo(
     () => DATA.pack_a_vault.filter((q) => q.subject === aSubject),
@@ -301,10 +346,23 @@ export const JnUFinalView: React.FC = () => {
   };
 
   const startExam = () => {
+    const shuffled = shuffleArray(baseExamQuestions).map((q) => {
+      const res = shuffleOptionsAndRemap(q.options, q.correct_index);
+      return {
+        ...q,
+        options: res.options,
+        correct_index: res.correctIdx,
+      };
+    });
+    setShuffledExamQs(shuffled);
     setExamAns({});
+    setExamTimeBySubj({});
+    setExamSubjFilter('All');
+    activeExamSubjRef.current = shuffled[0]?.subject || 'Physics';
     setSecondsLeft(60 * 60);
     setExamSubmitted(false);
     setExamStarted(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const bPracticeSolved = Object.keys(bPracticeAns).length;
@@ -676,61 +734,149 @@ export const JnUFinalView: React.FC = () => {
                 </div>
               ) : (
                 <>
-                  {/* Sticky Exam Timer & Submit Bar */}
-                  <div className="sticky top-12 sm:top-14 z-20 rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-lg flex flex-wrap items-center justify-between gap-3 border border-slate-700">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-600 font-black text-sm">
-                        <Clock className="w-4 h-4" /> {fmtTime(secondsLeft)}
-                      </span>
-                      <span className="text-xs sm:text-sm font-bold text-slate-200">
-                        দাগানো: <b className="text-amber-300">{Object.keys(examAns).length}/96</b>
-                      </span>
+                  {/* Sticky Exam Timer, Subject Jump & Submit Bar */}
+                  <div className="sticky top-12 sm:top-14 z-20 rounded-2xl bg-slate-900 text-white px-3.5 py-2.5 shadow-lg space-y-2 border border-slate-700">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-rose-600 font-black text-xs sm:text-sm">
+                          <Clock className="w-3.5 h-3.5" /> {fmtTime(secondsLeft)}
+                        </span>
+                        <span className="text-xs font-bold text-slate-200">
+                          দাগানো: <b className="text-amber-300">{Object.keys(examAns).length}/{examQuestions.length}</b>
+                        </span>
+                      </div>
+                      {!examSubmitted ? (
+                        <button
+                          onClick={() => setExamSubmitted(true)}
+                          className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer"
+                        >
+                          ✅ সাবমিট করো
+                        </button>
+                      ) : (
+                        <button
+                          onClick={startExam}
+                          className="px-3.5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs cursor-pointer"
+                        >
+                          🔀 নতুন সিরিয়ালে আবার দাও
+                        </button>
+                      )}
                     </div>
-                    {!examSubmitted ? (
+
+                    {/* Subject Jump Pills inside Exam Mode */}
+                    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                       <button
-                        onClick={() => setExamSubmitted(true)}
-                        className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm cursor-pointer"
+                        onClick={() => setExamSubjFilter('All')}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap cursor-pointer ${
+                          examSubjFilter === 'All' ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-300'
+                        }`}
                       >
-                        ✅ সাবমিট করো ও ফলাফল দেখো
+                        সব ({examQuestions.length})
                       </button>
-                    ) : (
-                      <button
-                        onClick={() => {
-                          setExamStarted(false);
-                          setExamSubmitted(false);
-                        }}
-                        className="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs sm:text-sm cursor-pointer"
-                      >
-                        🔄 নতুন করে দাও
-                      </button>
-                    )}
+                      {examAllowedSubjects.map((sub) => (
+                        <button
+                          key={sub}
+                          onClick={() => {
+                            setExamSubjFilter(sub);
+                            activeExamSubjRef.current = sub;
+                          }}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap cursor-pointer ${
+                            examSubjFilter === sub ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-300'
+                          }`}
+                        >
+                          {SUBJ_BN[sub]} ({examQuestions.filter((q) => q.subject === sub).length})
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
-                  {/* Exam Scorecard */}
+                  {/* Full Subject-wise Exam Analytics & Time Scorecard */}
                   {examSubmitted && (
-                    <div className="rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-5 sm:p-6 shadow-lg grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                      <div className="rounded-2xl bg-black/20 p-3">
-                        <div className="text-xs text-emerald-100">মোট প্রাপ্ত নম্বর</div>
-                        <div className="text-2xl font-black text-amber-300">{examScore.marks} / 72</div>
+                    <div className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/60 shadow-lg overflow-hidden">
+                      <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <div className="text-[11px] font-bold text-emerald-100">
+                              🏛️ জবি ‘ক’ ইউনিট এক্সাম বিশ্লেষণ (Set {bSetNo} · 🔀 শাফেল্ড)
+                            </div>
+                            <div className="text-2xl font-black mt-0.5">
+                              নেট নম্বর: {examScore.marks} / 72
+                            </div>
+                          </div>
+                          <button
+                            onClick={startExam}
+                            className="px-3.5 py-2 rounded-xl bg-white text-emerald-700 text-xs font-black cursor-pointer active:scale-95 shadow-sm"
+                          >
+                            🔀 নতুন সিরিয়ালে আবার দাও
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                          <div className="rounded-xl bg-black/20 px-2.5 py-2">
+                            <div className="text-[10px] text-emerald-100">⏱️ মোট সময় লেগেছে</div>
+                            <div className="text-sm font-black text-amber-300">{formatDuration(totalExamElapsed)}</div>
+                            <div className="text-[10px] text-emerald-100/80">
+                              গড় {examScore.attempted > 0 ? Math.round(totalExamElapsed / examScore.attempted) : 0} সে/প্রশ্ন
+                            </div>
+                          </div>
+                          <div className="rounded-xl bg-black/20 px-2.5 py-2">
+                            <div className="text-[10px] text-emerald-100">🎯 Accuracy</div>
+                            <div className="text-sm font-black text-white">{examScore.accuracy}%</div>
+                            <div className="text-[10px] text-emerald-100/80">
+                              সঠিক {examScore.correct} / দাগানো {examScore.attempted}
+                            </div>
+                          </div>
+                          <div className="rounded-xl bg-black/20 px-2.5 py-2">
+                            <div className="text-[10px] text-emerald-100">❌ ভুল ও নেগেটিভ</div>
+                            <div className="text-sm font-black text-rose-200">
+                              {examScore.wrong} (−{examScore.neg})
+                            </div>
+                            <div className="text-[10px] text-emerald-100/80">সঠিক +০.৭৫ · ভুল −০.২৫</div>
+                          </div>
+                          <div className="rounded-xl bg-black/20 px-2.5 py-2">
+                            <div className="text-[10px] text-emerald-100">⏭️ ছেড়ে দেওয়া</div>
+                            <div className="text-sm font-black text-white">{examScore.skipped}</div>
+                            <div className="text-[10px] text-emerald-100/80">মোট {examQuestions.length} প্রশ্ন</div>
+                          </div>
+                        </div>
                       </div>
-                      <div className="rounded-2xl bg-black/20 p-3">
-                        <div className="text-xs text-emerald-100">সঠিক (+0.75)</div>
-                        <div className="text-2xl font-black">{examScore.correct}</div>
-                      </div>
-                      <div className="rounded-2xl bg-black/20 p-3">
-                        <div className="text-xs text-emerald-100">ভুল (−0.25)</div>
-                        <div className="text-2xl font-black text-rose-200">{examScore.wrong}</div>
-                      </div>
-                      <div className="rounded-2xl bg-black/20 p-3">
-                        <div className="text-xs text-emerald-100">বাদ দেয়া</div>
-                        <div className="text-2xl font-black">{examScore.skipped}</div>
+
+                      <div className="p-3 sm:p-4 space-y-2">
+                        <div className="text-xs font-black text-slate-700 dark:text-slate-200">
+                          📊 বিষয়ভিত্তিক পারফরম্যান্স ও সময়
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          {examBreakdown.map((row) => (
+                            <div
+                              key={row.subject}
+                              className="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 p-2.5 space-y-1.5"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-xs font-black text-slate-900 dark:text-white">
+                                  {SUBJ_BN[row.subject]} ({row.total})
+                                </span>
+                                <span className="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">
+                                  ⏱️ {formatDuration(row.seconds)}
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold">
+                                <span className="text-emerald-600 dark:text-emerald-400">✓ {row.correct}</span>
+                                <span className="text-rose-600 dark:text-rose-400">✗ {row.wrong} (−{row.neg})</span>
+                                <span className="text-slate-500 dark:text-slate-400">বাকি {row.skipped}</span>
+                                <span className="text-amber-700 dark:text-amber-300">Acc: {row.accuracy}%</span>
+                                <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
+                                  নেট: {row.marks}
+                                </span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   )}
 
-                  {/* All 96 Exam Questions */}
+                  {/* Shuffled Exam Questions */}
                   <div className="space-y-3.5">
-                    {examQuestions.map((q, idx) => {
+                    {visibleExamQuestions.map((q, idx) => {
                       const sel = examAns[q.id];
                       return (
                         <div
@@ -763,7 +909,10 @@ export const JnUFinalView: React.FC = () => {
                                 <button
                                   key={oi}
                                   disabled={examSubmitted}
-                                  onClick={() => setExamAns((prev) => ({ ...prev, [q.id]: oi }))}
+                                  onClick={() => {
+                                    activeExamSubjRef.current = q.subject;
+                                    setExamAns((prev) => ({ ...prev, [q.id]: oi }));
+                                  }}
                                   className={`text-left px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition flex items-center gap-2 ${
                                     examSubmitted ? 'cursor-default' : 'cursor-pointer'
                                   } ${cls}`}
