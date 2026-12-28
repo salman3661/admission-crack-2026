@@ -44,6 +44,7 @@ interface PackBMCQ {
   agri_years_hit?: number;
   agri_total_qs?: number;
   set?: number;
+  set_no?: number;
   rhombus_stars?: number;
   double_verified?: boolean;
   chapter: string;
@@ -106,6 +107,7 @@ interface AgriMasterData {
     };
   };
   pack_a: PackAMCQ[];
+  pack_b_sets?: { set_no: number; short: string; title: string; desc: string }[];
   pack_b: PackBMCQ[];
   pack_c: {
     total_facts: number;
@@ -135,17 +137,17 @@ type TabKey = 'pack_b' | 'pack_a' | 'pack_c';
 
 export const AgriFinalView: React.FC = () => {
   useSEO({
-    title: '🌾 AGRI FINAL 2026–27 | কৃষি গুচ্ছ মাস্টার প্যাক (Anti-Leak Audited)',
+    title: '🌾 AGRI FINAL 2026–27 | কৃষি গুচ্ছ মাস্টার প্যাক (400 MCQs · Anti-Leak Audited)',
     description:
-      '১,৮৯০ আসল কৃষি প্রশ্ন (১৫–২৬), ৩-রাউন্ড ব্লাইন্ড ব্যাকটেস্ট, ১০০ ট্রিকি মডেল MCQ (অ্যান্টি-লিক), ৬০ ভার্ব্যাটিম রিপিট ভল্ট এবং টপ-৮৫% ডিসক্রিমিনেটর ম্যাট্রিক্স।',
+      '১,৮৯০ আসল কৃষি প্রশ্ন (১৫–২৬), ৩-রাউন্ড ব্লাইন্ড ব্যাকটেস্ট, ৪০০ আসল কৃষি-স্টাইল মডেল MCQ (৪ সেট, অ্যান্টি-লিক), ৬০ ভার্ব্যাটিম রিপিট ভল্ট এবং ৪৭৫ ডিসক্রিমিনেটর নোট।',
     path: '/agri-final',
   });
 
   const [activeTab, setActiveTab] = useState<TabKey>('pack_b');
   const [showAgriReport, setShowAgriReport] = useState<boolean>(false);
 
-  // --- PACK B STATE (Set 1: 100 Core + Set 2: 100 Rhombus 5★ Untapped + 60-Min Exam Mode) ---
-  const [bSetNo, setBSetNo] = useState<1 | 2>(1);
+  // --- PACK B STATE (4 Zero-Overlap 100-MCQ Sets = 400 Real-Agri MCQs + 60-Min Exam Mode) ---
+  const [bSetNo, setBSetNo] = useState<1 | 2 | 3 | 4>(1);
   const [only5StarB, setOnly5StarB] = useState<boolean>(false);
   const [subFilterB, setSubFilterB] = useState<string>('All');
   const [pageB, setPageB] = useState<number>(0);
@@ -230,11 +232,22 @@ export const AgriFinalView: React.FC = () => {
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
-  // Pack B active set (Set 1 = 100, Set 2 = 100), filtered & scoring (+1 / -0.25)
+  // Pack B active set (Set 1..4, 100 MCQs each), filtered & scoring (+1 / -0.25)
   const activeSetB = useMemo(
-    () => DATA.pack_b.filter((q) => (q.set ?? 1) === bSetNo),
+    () => DATA.pack_b.filter((q) => (q.set ?? q.set_no ?? 1) === bSetNo),
     [bSetNo]
   );
+
+  const setAttemptCountsB = useMemo(() => {
+    const counts: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    for (const q of DATA.pack_b) {
+      const s = q.set ?? q.set_no ?? 1;
+      if (answersB[q.id] !== undefined) {
+        counts[s] = (counts[s] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [answersB]);
 
   const filteredB = useMemo(() => {
     let list = subFilterB === 'All' ? activeSetB : activeSetB.filter((q) => q.subject === subFilterB);
@@ -349,9 +362,20 @@ export const AgriFinalView: React.FC = () => {
     [memorized]
   );
 
+  const clearActiveSetAnswersB = () => {
+    setAnswersB((prev) => {
+      const next = { ...prev };
+      for (const q of activeSetB) {
+        delete next[q.id];
+      }
+      return next;
+    });
+  };
+
   const startExamMode = () => {
-    setAnswersB({});
+    clearActiveSetAnswersB();
     setShowAllB(false);
+    setOnly5StarB(false);
     setExamSubmitted(false);
     setSecondsLeft(60 * 60);
     setSubFilterB('All');
@@ -364,7 +388,7 @@ export const AgriFinalView: React.FC = () => {
   };
 
   const retakeB = () => {
-    setAnswersB({});
+    clearActiveSetAnswersB();
     setShowAllB(false);
     setExamSubmitted(false);
     if (examMode) setSecondsLeft(60 * 60);
@@ -526,7 +550,7 @@ export const AgriFinalView: React.FC = () => {
         >
           <div className="text-xs sm:text-sm font-black flex items-center justify-center gap-1">
             <Target className="w-3.5 h-3.5 shrink-0" />
-            <span>মডেল (২০০)</span>
+            <span>মডেল ({DATA.pack_b.length})</span>
           </div>
           <div className={`text-[10px] mt-0.5 font-semibold ${activeTab === 'pack_b' ? 'text-emerald-100' : 'text-slate-500 dark:text-slate-400'}`}>
             Set {bSetNo}: {scoreB.attempted}/100
@@ -568,45 +592,80 @@ export const AgriFinalView: React.FC = () => {
         </button>
       </div>
 
-      {/* ==================== TAB 1: PACK B (200 TRICKY MCQs: SET 1 + SET 2) ==================== */}
+      {/* ==================== TAB 1: PACK B (400 REAL-AGRI MCQs: 4 COMPLETE SETS) ==================== */}
       {activeTab === 'pack_b' && (
         <div className="space-y-4">
-          {/* Set 1 vs Set 2 Switcher */}
+          {/* 4-Set Purpose-Built Switcher */}
           <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={() => {
-                if (examMode && !examSubmitted) return;
-                setBSetNo(1);
-                setSubFilterB('All');
-              }}
-              className={`p-3 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99] ${
-                bSetNo === 1
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-emerald-500 shadow-sm'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200'
-              }`}
-            >
-              <div className="text-xs sm:text-sm font-black">📘 Set 1: Core 11-Yr (100)</div>
-              <div className={`text-[11px] mt-0.5 ${bSetNo === 1 ? 'text-emerald-100' : 'text-slate-500 dark:text-slate-400'}`}>
-                0% কপি · ১১ বছরের Next-Rotation
-              </div>
-            </button>
-            <button
-              onClick={() => {
-                if (examMode && !examSubmitted) return;
-                setBSetNo(2);
-                setSubFilterB('All');
-              }}
-              className={`p-3 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99] ${
-                bSetNo === 2
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white border-amber-400 shadow-sm'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200'
-              }`}
-            >
-              <div className="text-xs sm:text-sm font-black">🔥 Set 2: Rhombus 5★ (100)</div>
-              <div className={`text-[11px] mt-0.5 ${bSetNo === 2 ? 'text-amber-50' : 'text-slate-500 dark:text-slate-400'}`}>
-                Untapped + 5★ Booster (কনিক/Eng সহ)
-              </div>
-            </button>
+            {(
+              [
+                {
+                  no: 1 as const,
+                  title: '🌾 Set 1: আসল বোর্ড ১-লাইনার',
+                  sub: 'HSC বোল্ড লাইন ও ১-সূত্র (100)',
+                  activeCls: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-emerald-500 shadow-sm',
+                  subCls: 'text-emerald-100',
+                },
+                {
+                  no: 2 as const,
+                  title: '🔥 Set 2: Rhombus 5★',
+                  sub: 'Untapped 5★ Double-Verified (100)',
+                  activeCls: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white border-amber-400 shadow-sm',
+                  subCls: 'text-amber-50',
+                },
+                {
+                  no: 3 as const,
+                  title: '🎯 Set 3: ১১-বছর রোটেশন',
+                  sub: "'কোনটি নয়?' ও ২৬–২৭ ইকো (100)",
+                  activeCls: 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white border-indigo-500 shadow-sm',
+                  subCls: 'text-indigo-100',
+                },
+                {
+                  no: 4 as const,
+                  title: '🚀 Set 4: ফুল-সিলেবাস বুস্টার',
+                  sub: '২৫ ফুল-সিলেবাস অধ্যায় ও ফর্মুলা (100)',
+                  activeCls: 'bg-gradient-to-r from-teal-600 to-cyan-600 text-white border-teal-500 shadow-sm',
+                  subCls: 'text-cyan-100',
+                },
+              ] as const
+            ).map((s) => {
+              const isAct = bSetNo === s.no;
+              return (
+                <button
+                  key={s.no}
+                  onClick={() => {
+                    if (examMode && !examSubmitted) return;
+                    setBSetNo(s.no);
+                    setSubFilterB('All');
+                  }}
+                  className={`p-3 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99] ${
+                    isAct
+                      ? s.activeCls
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-400'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1.5">
+                    <div className="text-xs sm:text-sm font-black truncate">{s.title}</div>
+                    <span
+                      className={`px-1.5 py-0.5 rounded-md text-[10px] font-black shrink-0 ${
+                        isAct
+                          ? 'bg-black/20 text-white'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      {setAttemptCountsB[s.no] || 0}/100
+                    </span>
+                  </div>
+                  <div
+                    className={`text-[11px] mt-0.5 truncate ${
+                      isAct ? s.subCls : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    {s.sub}
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
           {/* Controls & Live Score Bar */}
