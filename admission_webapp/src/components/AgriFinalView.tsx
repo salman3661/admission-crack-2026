@@ -247,8 +247,12 @@ export const AgriFinalView: React.FC = () => {
   );
 
   const buildShuffledAgriExam = (source: PackBMCQ[]): PackBMCQ[] => {
-    const shuffledQs = shuffleArray(source);
-    return shuffledQs.map((q, idx) => {
+    const subjectOrder = ['Biology', 'Chemistry', 'Physics', 'Higher Math', 'English'];
+    const grouped: PackBMCQ[] = [];
+    for (const sub of subjectOrder) {
+      grouped.push(...shuffleArray(source.filter((q) => q.subject === sub)));
+    }
+    return grouped.map((q, idx) => {
       const res = shuffleOptionsAndRemap(q.options, q.ans, q.optionAnalysis);
       return {
         ...q,

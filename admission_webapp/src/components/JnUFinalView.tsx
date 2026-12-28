@@ -347,7 +347,11 @@ export const JnUFinalView: React.FC = () => {
   };
 
   const startExam = () => {
-    const shuffled = shuffleArray(baseExamQuestions).map((q) => {
+    const grouped: PackBItem[] = [];
+    for (const sub of examAllowedSubjects) {
+      grouped.push(...shuffleArray(baseExamQuestions.filter((q) => q.subject === sub)));
+    }
+    const shuffled = grouped.map((q) => {
       const res = shuffleOptionsAndRemap(q.options, q.correct_index);
       return {
         ...q,
