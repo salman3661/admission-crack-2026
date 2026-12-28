@@ -167,6 +167,7 @@ export const JnUFinalView: React.FC = () => {
   const [shuffledExamQs, setShuffledExamQs] = useState<PackBItem[]>([]);
   const [examTimeBySubj, setExamTimeBySubj] = useState<Record<string, number>>({});
   const [examSubjFilter, setExamSubjFilter] = useState<JnuSubject | 'All'>('All');
+  const [examResultFilter, setExamResultFilter] = useState<'all' | 'correct' | 'wrong' | 'skipped'>('all');
   const activeExamSubjRef = useRef<JnuSubject>('Physics');
 
   // Pack A state
@@ -249,10 +250,18 @@ export const JnUFinalView: React.FC = () => {
 
   const examQuestions = shuffledExamQs.length > 0 ? shuffledExamQs : baseExamQuestions;
 
-  const visibleExamQuestions = useMemo(
-    () => (examSubjFilter === 'All' ? examQuestions : examQuestions.filter((q) => q.subject === examSubjFilter)),
-    [examQuestions, examSubjFilter]
-  );
+  const visibleExamQuestions = useMemo(() => {
+    let list = examSubjFilter === 'All' ? examQuestions : examQuestions.filter((q) => q.subject === examSubjFilter);
+    if (examSubmitted && examResultFilter !== 'all') {
+      list = list.filter((q) => {
+        const sel = examAns[q.id];
+        if (examResultFilter === 'correct') return sel !== undefined && sel === q.correct_index;
+        if (examResultFilter === 'wrong') return sel !== undefined && sel !== q.correct_index;
+        return sel === undefined;
+      });
+    }
+    return list;
+  }, [examQuestions, examSubjFilter, examSubmitted, examResultFilter, examAns]);
 
   const examScore = useMemo(() => {
     let correct = 0;
@@ -363,6 +372,7 @@ export const JnUFinalView: React.FC = () => {
     setExamAns({});
     setExamTimeBySubj({});
     setExamSubjFilter('All');
+    setExamResultFilter('all');
     activeExamSubjRef.current = shuffled[0]?.subject || 'Physics';
     setSecondsLeft(60 * 60);
     setExamSubmitted(false);
@@ -873,6 +883,29 @@ export const JnUFinalView: React.FC = () => {
                                 </span>
                               </div>
                             </div>
+                          ))}
+                        </div>
+
+                        {/* Correct / Wrong / Skipped Review Filter */}
+                        <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+                          <span className="text-[11px] font-black text-slate-500 dark:text-slate-400 mr-1">ফিল্টার:</span>
+                          {([
+                            { key: 'all' as const, label: `সব (${examQuestions.length})`, active: 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white' },
+                            { key: 'correct' as const, label: `✓ সঠিক (${examScore.correct})`, active: 'bg-emerald-600 text-white border-emerald-600' },
+                            { key: 'wrong' as const, label: `✗ ভুল (${examScore.wrong})`, active: 'bg-rose-600 text-white border-rose-600' },
+                            { key: 'skipped' as const, label: `⏭️ বাদ (${examScore.skipped})`, active: 'bg-amber-600 text-white border-amber-600' },
+                          ]).map((f) => (
+                            <button
+                              key={f.key}
+                              onClick={() => setExamResultFilter(f.key)}
+                              className={`px-2.5 py-1.5 rounded-xl text-xs font-black border transition cursor-pointer active:scale-95 ${
+                                examResultFilter === f.key
+                                  ? f.active
+                                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                              }`}
+                            >
+                              {f.label}
+                            </button>
                           ))}
                         </div>
                       </div>

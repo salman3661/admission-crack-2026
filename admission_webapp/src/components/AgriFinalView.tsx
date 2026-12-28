@@ -168,6 +168,7 @@ export const AgriFinalView: React.FC = () => {
   const [shuffledExamB, setShuffledExamB] = useState<PackBMCQ[]>([]);
   const [examAnswersB, setExamAnswersB] = useState<Record<string, number>>({});
   const [examTimeBySubj, setExamTimeBySubj] = useState<Record<string, number>>({});
+  const [examResultFilter, setExamResultFilter] = useState<'all' | 'correct' | 'wrong' | 'skipped'>('all');
   const activeExamSubjRef = useRef<string>('Biology');
 
   // --- PACK A STATE (60 Verbatim Repeat Vault) ---
@@ -281,8 +282,16 @@ export const AgriFinalView: React.FC = () => {
   const filteredB = useMemo(() => {
     let list = subFilterB === 'All' ? workingSetB : workingSetB.filter((q) => q.subject === subFilterB);
     if (!examMode && only5StarB) list = list.filter((q) => q.double_verified);
+    if (examMode && examSubmitted && examResultFilter !== 'all') {
+      list = list.filter((q) => {
+        const picked = activeAnswersB[q.id];
+        if (examResultFilter === 'correct') return picked !== undefined && picked === q.ans;
+        if (examResultFilter === 'wrong') return picked !== undefined && picked !== q.ans;
+        return picked === undefined;
+      });
+    }
     return list;
-  }, [workingSetB, subFilterB, only5StarB, examMode]);
+  }, [workingSetB, subFilterB, only5StarB, examMode, examSubmitted, examResultFilter, activeAnswersB]);
 
   useEffect(() => {
     setPageB(0);
@@ -434,6 +443,7 @@ export const AgriFinalView: React.FC = () => {
     setShuffledExamB(fresh);
     setExamAnswersB({});
     setExamTimeBySubj({});
+    setExamResultFilter('all');
     activeExamSubjRef.current = fresh[0]?.subject || 'Biology';
     setShowAllB(false);
     setOnly5StarB(false);
@@ -447,6 +457,7 @@ export const AgriFinalView: React.FC = () => {
   const exitExamMode = () => {
     setExamMode(false);
     setExamSubmitted(false);
+    setExamResultFilter('all');
   };
 
   const retakeB = () => {
@@ -455,6 +466,7 @@ export const AgriFinalView: React.FC = () => {
       setShuffledExamB(fresh);
       setExamAnswersB({});
       setExamTimeBySubj({});
+      setExamResultFilter('all');
       activeExamSubjRef.current = fresh[0]?.subject || 'Biology';
       setSecondsLeft(60 * 60);
       setExamSubmitted(false);
@@ -924,6 +936,29 @@ export const AgriFinalView: React.FC = () => {
                         </span>
                       </div>
                     </div>
+                  ))}
+                </div>
+
+                {/* Correct / Wrong / Skipped Review Filter */}
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-black text-slate-500 dark:text-slate-400 mr-1">ফিল্টার:</span>
+                  {([
+                    { key: 'all' as const, label: `সব (${workingSetB.length})`, active: 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white' },
+                    { key: 'correct' as const, label: `✓ সঠিক (${scoreB.correct})`, active: 'bg-emerald-600 text-white border-emerald-600' },
+                    { key: 'wrong' as const, label: `✗ ভুল (${scoreB.wrong})`, active: 'bg-rose-600 text-white border-rose-600' },
+                    { key: 'skipped' as const, label: `⏭️ বাদ (${workingSetB.length - scoreB.attempted})`, active: 'bg-amber-600 text-white border-amber-600' },
+                  ]).map((f) => (
+                    <button
+                      key={f.key}
+                      onClick={() => setExamResultFilter(f.key)}
+                      className={`px-2.5 py-1.5 rounded-xl text-xs font-black border transition cursor-pointer active:scale-95 ${
+                        examResultFilter === f.key
+                          ? f.active
+                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
                   ))}
                 </div>
               </div>
