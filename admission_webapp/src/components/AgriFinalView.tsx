@@ -147,6 +147,23 @@ export const AgriFinalView: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<TabKey>('pack_b');
   const [showAgriReport, setShowAgriReport] = useState<boolean>(false);
+  const [showNightPlan, setShowNightPlan] = useState<boolean>(true);
+  const [nightStepsDone, setNightStepsDone] = useState<Record<string, boolean>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('agri_night_plan_2027_v1') || '{}');
+    } catch {
+      return {};
+    }
+  });
+  const toggleNightStep = (key: string) => {
+    setNightStepsDone((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      try {
+        localStorage.setItem('agri_night_plan_2027_v1', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
 
   // --- PACK B STATE (4 Zero-Overlap 100-MCQ Sets = 400 Real-Agri MCQs + 60-Min Exam Mode) ---
   const [bSetNo, setBSetNo] = useState<1 | 2 | 3 | 4>(1);
@@ -623,26 +640,115 @@ export const AgriFinalView: React.FC = () => {
         )}
       </div>
 
-      {/* 1-TAP LIVE JnU 26-27 ECHO FOR TOMORROW'S AGRI EXAM */}
-      <button
-        onClick={() => {
-          setActiveTab('pack_c');
-          setShowEchoList(true);
-        }}
-        className="w-full rounded-2xl bg-gradient-to-r from-rose-600 via-orange-600 to-amber-600 text-white px-4 py-2.5 shadow-sm flex items-center justify-between gap-2 text-left cursor-pointer active:scale-[0.99] transition"
-      >
-        <div className="min-w-0">
-          <div className="text-xs sm:text-sm font-black truncate">
-            🚨 আজকের JnU 26-27 লাইভ ইকো (২০টি হট টপিক)
+      {/* CALM 4-STEP LAST-NIGHT REVISION GUIDE (NOTHING REMOVED — COMPRESSED ROADMAP) */}
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/90 dark:border-emerald-800/70 shadow-xs overflow-hidden">
+        <button
+          onClick={() => setShowNightPlan((v) => !v)}
+          className="w-full px-4 py-3 bg-emerald-50/80 dark:bg-emerald-950/30 flex items-center justify-between gap-2 text-left cursor-pointer"
+        >
+          <div className="min-w-0">
+            <div className="text-xs sm:text-sm font-black text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
+              <span>🌙 আজ রাতের শান্ত রিভিশন গাইড (৪ ধাপ · ~২.৫ ঘণ্টা)</span>
+            </div>
+            <div className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-0.5">
+              সব পড়তে হবে না — শুধু এই ৪টা ধাপ ধীরে ধীরে শেষ করো ({Object.values(nightStepsDone).filter(Boolean).length}/4 ডান)
+            </div>
           </div>
-          <div className="text-[11px] text-amber-100 truncate">
-            কালকের কৃষি এক্সামের আগে ৫ মিনিটে একবার চোখ বুলিয়ে নাও →
+          <span className="px-2.5 py-1 rounded-xl bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 text-[11px] font-black shrink-0">
+            {showNightPlan ? 'ছোট করো' : 'খোলো'}
+          </span>
+        </button>
+
+        {showNightPlan && (
+          <div className="p-3 space-y-2">
+            {[
+              {
+                key: 's1',
+                title: '১) আজকের JnU 26-27 লাইভ ইকো (২০টি)',
+                sub: '১০ মি · কালকের কৃষির জন্য সবচেয়ে হট ২০ পয়েন্ট',
+                action: () => {
+                  setActiveTab('pack_c');
+                  setShowEchoList(true);
+                },
+              },
+              {
+                key: 's2',
+                title: '২) রিপিট ভল্ট (Pack A — ৬০ প্রশ্ন)',
+                sub: '৩০ মি · বিগত কৃষির সবচেয়ে বেশি রিপিট হওয়া প্রশ্ন',
+                action: () => {
+                  setActiveTab('pack_a');
+                  setSubFilterA('All');
+                },
+              },
+              {
+                key: 's3',
+                title: '৩) Bio (৩০) + English (১০) Cheat-Sheet',
+                sub: '৪৫ মি · ৪০ নম্বরের সরাসরি ফ্যাক্ট শুধু চোখ বুলানো',
+                action: () => {
+                  setActiveTab('pack_c');
+                  setPackCMode('sheet');
+                  setMatrixSub('Biology');
+                  setShowEchoList(false);
+                },
+              },
+              {
+                key: 's4',
+                title: '৪) ১টি সেট Exam Mode (ভুল ≤ ১০ টার্গেট!)',
+                sub: '১ ঘণ্টা · না পারলে স্কিপ করার আসল প্র্যাকটিস',
+                action: () => {
+                  setActiveTab('pack_b');
+                  setBSetNo(1);
+                  startExamMode();
+                },
+              },
+            ].map((step) => {
+              const done = !!nightStepsDone[step.key];
+              return (
+                <div
+                  key={step.key}
+                  className={`rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2.5 transition ${
+                    done
+                      ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-300/70 dark:border-emerald-800/60'
+                      : 'bg-slate-50/80 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/70'
+                  }`}
+                >
+                  <button
+                    onClick={() => toggleNightStep(step.key)}
+                    className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 cursor-pointer ${
+                      done
+                        ? 'bg-emerald-600 border-emerald-600 text-white'
+                        : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'
+                    }`}
+                    aria-label="সম্পন্ন চিহ্ন দিন"
+                  >
+                    {done && <Check className="w-3.5 h-3.5" />}
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <div
+                      className={`text-xs font-black ${
+                        done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'
+                      }`}
+                    >
+                      {step.title}
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{step.sub}</div>
+                  </div>
+                  <button
+                    onClick={step.action}
+                    className="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black shrink-0 cursor-pointer active:scale-95"
+                  >
+                    যাও →
+                  </button>
+                </div>
+              );
+            })}
+
+            <div className="rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 px-3 py-2 text-[11px] text-amber-900 dark:text-amber-200 font-semibold leading-relaxed">
+              💡 <b>কালকে হলের ৩ নিয়ম:</b> আগে <b>Bio → Eng → Chem</b> · অচেনা দেখলে ১০ সেকেন্ডেই স্কিপ · আন্দাজে না দাগিয়ে ভুল ≤ ৮ রাখলেই চান্স ইনশাআল্লাহ!
+            </div>
           </div>
-        </div>
-        <span className="px-2.5 py-1 rounded-xl bg-white/20 text-[11px] font-black shrink-0">
-          দেখো
-        </span>
-      </button>
+        )}
+      </div>
 
       {/* CLEAN 1-ROW 3-TAB SWITCHER */}
       <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
