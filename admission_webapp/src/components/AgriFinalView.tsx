@@ -623,6 +623,27 @@ export const AgriFinalView: React.FC = () => {
         )}
       </div>
 
+      {/* 1-TAP LIVE JnU 26-27 ECHO FOR TOMORROW'S AGRI EXAM */}
+      <button
+        onClick={() => {
+          setActiveTab('pack_c');
+          setShowEchoList(true);
+        }}
+        className="w-full rounded-2xl bg-gradient-to-r from-rose-600 via-orange-600 to-amber-600 text-white px-4 py-2.5 shadow-sm flex items-center justify-between gap-2 text-left cursor-pointer active:scale-[0.99] transition"
+      >
+        <div className="min-w-0">
+          <div className="text-xs sm:text-sm font-black truncate">
+            🚨 আজকের JnU 26-27 লাইভ ইকো (২০টি হট টপিক)
+          </div>
+          <div className="text-[11px] text-amber-100 truncate">
+            কালকের কৃষি এক্সামের আগে ৫ মিনিটে একবার চোখ বুলিয়ে নাও →
+          </div>
+        </div>
+        <span className="px-2.5 py-1 rounded-xl bg-white/20 text-[11px] font-black shrink-0">
+          দেখো
+        </span>
+      </button>
+
       {/* CLEAN 1-ROW 3-TAB SWITCHER */}
       <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
         <button
